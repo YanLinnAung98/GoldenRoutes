@@ -1,0 +1,21 @@
+# Changelog
+
+## 2026-12-10
+
+- PC: removed the side panel beside the city; city scenes now fill the full PC width with new 16:9 landscape artwork for all 27 cities (original portrait artwork preserved at center). Phones keep portrait scenes.
+- Repository organized for the future Android app / admin panel / multiplayer plan: `data/game_data.json` as the single source of truth, `assets/` for artwork, `docs/` for the plan and design invariants.
+- Settings: removed duplicated Profile / Level / Log rows (they live in the Profile tab); fixed Myanmar/English spelling and language mixing across all screens; widened the PC layout (large map, centered panels).
+- Warehouse and Business separated into their own panels over the city scene; stat cards (NET WORTH / CASH / REPUTATION / DEBT / CARGO) made compact; Myanmar/English language switch added in Settings.
+- Removed in-game download buttons and texts; city scenes and the intro fill the PC screen.
+- PC layout: full intro artwork on desktop, wider game screens, readable bottom-nav labels.
+- Published on GitHub Pages.
+
+## 2026-12-09 – 2026-12-10 (entry & HUD)
+
+- Golden Routes entry screen with Solo Mode (offline guest play), locked Multiplayer, Option (account login/register), Credit, Exit. Account login lives in Option and in-game Settings; guest progress transfers on registration.
+- Intro artwork displays edge-to-edge (`object-fit: cover`) on all mobile sizes with immersive fullscreen; stat cards fixed to a single compact row.
+
+## 2026-12-09
+
+- Synced the final navy/gold top bar (avatar shield, level + title, VIP progress, hull/savings/DAY pills, NET WORTH / CASH / REPUTATION / DEBT / CARGO cards with real values).
+- Removed city-scene water motion (scenes are still, per design invariants); Myeik made car-inaccessible (island rule); removed web-font links so the downloadable build is fully offline.

@@ -1,0 +1,1316 @@
+{
+  "schema_version": 1,
+  "generated_from": "Golden Routes web build 74324b00",
+  "starting_funds": 60000,
+  "starting_debt": 40000,
+  "cities": [
+    {
+      "id": "yangon",
+      "name_my": "ရန်ကုန်",
+      "name_en": "Yangon",
+      "region_my": "ရန်ကုန်တိုင်း",
+      "lat": 16.78645,
+      "lng": 96.16844,
+      "note_my": "နိုင်ငံ၏ အကြီးဆုံး ဆိပ်ကမ်းနှင့် ကုန်သွယ်ရေးဗဟို",
+      "story_my": "ရွှေတိဂုံစေတီတော်၏ ရွှေရောင်အလင်းက ဆိပ်ကမ်းတစ်ခုလုံးကို လင်းလက်စေသည်။ ဒီနေရာက သင့်ခရီးရဲ့ အစပဲ။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 1
+    },
+    {
+      "id": "mandalay",
+      "name_my": "မန္တလေး",
+      "name_en": "Mandalay",
+      "region_my": "မန္တလေးတိုင်း",
+      "lat": 21.99271,
+      "lng": 96.10028,
+      "note_my": "အထက်မြန်မာ ကုန်သွယ်ရေးမြို့တော်၊ ပတ္တမြားဈေးကွက်",
+      "story_my": "မန္တလေးတောင်ခြေက ဈေးကြီးမှာ ကျောက်မျက်ရတနာ ကုန်သည်တွေ စည်ကားနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 3
+    },
+    {
+      "id": "bagan",
+      "name_my": "ပုဂံ",
+      "name_en": "Bagan",
+      "region_my": "မန္တလေးတိုင်း",
+      "lat": 21.16375,
+      "lng": 94.86656,
+      "note_my": "ရှေးဟောင်းမြို့တော်၊ ယွန်းထည် လက်မှုပညာ ထွန်းကားရာ",
+      "story_my": "စေတီပုထိုးပေါင်း ထောင်ချီကြားမှာ နေဝင်ဆည်းဆာက ပုဂံမြေကို ရွှေရောင်သန်းစေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 3
+    },
+    {
+      "id": "naypyidaw",
+      "name_my": "နေပြည်တော်",
+      "name_en": "Naypyidaw",
+      "region_my": "နေပြည်တော်",
+      "lat": 19.72682,
+      "lng": 96.07529,
+      "note_my": "မြို့တော်သစ်၊ အစိုးရဌာနများနှင့် ဝယ်လိုအား မြင့်ရာ",
+      "story_my": "ကျယ်ပြန့်တဲ့ လမ်းမကြီးတွေနဲ့ ဥပ္ပါတသန္တိစေတီတော်က မြို့တော်သစ်ရဲ့ ဂုဏ်သရေကို ပြနေသည်။",
+      "road": true,
+      "water": false,
+      "airport": true,
+      "island": false,
+      "unlock_level": 2
+    },
+    {
+      "id": "pyay",
+      "name_my": "ပြည်",
+      "name_en": "Pyay",
+      "region_my": "ပဲခူးတိုင်း",
+      "lat": 18.81941,
+      "lng": 95.25044,
+      "note_my": "ဧရာဝတီမြစ်ကမ်းမြို့၊ ကျွန်းသစ်နှင့် ပဲထွက်ရာ",
+      "story_my": "ရွှေဆံတော်စေတီတော် ခြေရင်းက မြစ်ကမ်းဈေးမှာ သစ်လုံးတွေ တန်းစီနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": false,
+      "unlock_level": 2
+    },
+    {
+      "id": "pathein",
+      "name_my": "ပုသိမ်",
+      "name_en": "Pathein",
+      "region_my": "ဧရာဝတီတိုင်း",
+      "lat": 16.78411,
+      "lng": 94.73261,
+      "note_my": "မြစ်ဝကျွန်းပေါ် ဆန်စပါး အဓိကထွက်ရာ",
+      "story_my": "စပါးကျီတွေနဲ့ ပြည့်နေတဲ့ ပုသိမ်ဆိပ်ကမ်းမှာ ဆန်အိတ်တွေ တောင်လိုပုံနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 1
+    },
+    {
+      "id": "mawlamyine",
+      "name_my": "မော်လမြိုင်",
+      "name_en": "Mawlamyine",
+      "region_my": "မွန်ပြည်နယ်",
+      "lat": 16.4609,
+      "lng": 97.63812,
+      "note_my": "သံလွင်မြစ်ဝ ဆိပ်ကမ်း၊ ရာဘာနှင့် လုံချည် ထွက်ရာ",
+      "story_my": "သံလွင်မြစ်ကို ဖြတ်တိုက်လာတဲ့ လေညင်းနဲ့အတူ လုံချည်ရက်လုပ်သံတွေ ကြားနေရသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 1
+    },
+    {
+      "id": "chaungzon",
+      "name_my": "ချောင်းဆုံ",
+      "name_en": "Chaungzon",
+      "region_my": "မွန်ပြည်နယ်",
+      "lat": 16.37183,
+      "lng": 97.54801,
+      "note_my": "ဘီလူးကျွန်းမြို့၊ တံတားဖြင့် မော်လမြိုင်နှင့် ဆက်သွယ်ထားသည်",
+      "story_my": "ဘီလူးကျွန်းတံတားကြီးကို ဖြတ်လာပြီး ကျွန်းပေါ်က လုံချည်ရက်လုပ်ငန်းတွေ စည်ကားနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": true,
+      "unlock_level": 2
+    },
+    {
+      "id": "hpaan",
+      "name_my": "ဘားအံ",
+      "name_en": "Hpa-An",
+      "region_my": "ကရင်ပြည်နယ်",
+      "lat": 16.88904,
+      "lng": 97.63449,
+      "note_my": "သံလွင်မြစ်ကမ်း တောင်တန်းမြို့",
+      "story_my": "ဇွဲကပင်တောင်ကြီး ခြေရင်းက ဘားအံမြို့လေးက အေးချမ်းသာယာသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": false,
+      "unlock_level": 2
+    },
+    {
+      "id": "sittwe",
+      "name_my": "စစ်တွေ",
+      "name_en": "Sittwe",
+      "region_my": "ရခိုင်ပြည်နယ်",
+      "lat": 20.14286,
+      "lng": 92.89909,
+      "note_my": "ရခိုင်ကမ်းရိုးတန်း ဆိပ်ကမ်း၊ ဆန်နှင့် ပင်လယ်စာ",
+      "story_my": "ကုလားတန်မြစ်ဝမှာ ငါးဖမ်းလှေတွေ ပြန်ဝင်လာနေပြီး ပင်လယ်စာဈေး စည်ကားနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 4
+    },
+    {
+      "id": "kyaukphyu",
+      "name_my": "ကျောက်ဖြူ",
+      "name_en": "Kyaukphyu",
+      "region_my": "ရခိုင်ပြည်နယ်",
+      "lat": 19.42838,
+      "lng": 93.54828,
+      "note_my": "ရမ်းဗြဲကျွန်းပေါ်က ရေနက်ဆိပ်ကမ်းမြို့",
+      "story_my": "ရမ်းဗြဲကျွန်းမြောက်ဖျားက ရေနက်ဆိပ်ကမ်းမှာ သင်္ဘောကြီးတွေ ဆိုက်ကပ်နေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": true,
+      "unlock_level": 5
+    },
+    {
+      "id": "ramree",
+      "name_my": "ရမ်းဗြဲ",
+      "name_en": "Ramree",
+      "region_my": "ရခိုင်ပြည်နယ်",
+      "lat": 19.12988,
+      "lng": 93.87712,
+      "note_my": "ရမ်းဗြဲကျွန်းပေါ်က မြို့၊ ငါးဖမ်းလုပ်ငန်း ထွန်းကားရာ",
+      "story_my": "ကျွန်းပေါ်က ငါးဖမ်းရွာတွေနဲ့ ဒီရေတောတွေကြားမှာ ရမ်းဗြဲမြို့လေး တည်ရှိနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": true,
+      "unlock_level": 6
+    },
+    {
+      "id": "manaung",
+      "name_my": "မာန်အောင်",
+      "name_en": "Manaung",
+      "region_my": "ရခိုင်ပြည်နယ်",
+      "lat": 18.82863,
+      "lng": 93.67512,
+      "note_my": "မာန်အောင်ကျွန်း (စေတူဗာကျွန်း) ပေါ်က မြို့၊ သင်္ဘောဖြင့်သာ သွားရသည်",
+      "story_my": "ပင်လယ်ထဲက မာန်အောင်ကျွန်းပေါ်မှာ ငါးဖမ်းလှေတွေ ဆိပ်ကမ်းမှာ တန်းစီနေသည်။",
+      "road": false,
+      "water": true,
+      "airport": false,
+      "island": true,
+      "unlock_level": 6
+    },
+    {
+      "id": "dawei",
+      "name_my": "ထားဝယ်",
+      "name_en": "Dawei",
+      "region_my": "တနင်္သာရီတိုင်း",
+      "lat": 14.07373,
+      "lng": 98.20361,
+      "note_my": "တောင်ပိုင်းကမ်းရိုးတန်း ဆိပ်ကမ်းမြို့၊ ကွမ်းသီးထွက်ရာ",
+      "story_my": "ထားဝယ်ကမ်းခြေက သဲသောင်ပြင်ဖြူဖြူနဲ့ ကွမ်းပင်တန်းတွေက ကြိုဆိုနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 3
+    },
+    {
+      "id": "myeik",
+      "name_my": "မြိတ်",
+      "name_en": "Myeik",
+      "region_my": "တနင်္သာရီတိုင်း",
+      "lat": 12.45476,
+      "lng": 98.61526,
+      "note_my": "မြိတ်ကျွန်းစု၏ ဝင်ပေါက်မြို့၊ ပင်လယ်စာ အပေါဆုံးနေရာ",
+      "story_my": "မြိတ်ကျွန်းစုရဲ့ ကြည်လင်တဲ့ ရေပြင်မှာ ပုလဲငုပ်သမားတွေ အလုပ်များနေသည်။",
+      "road": false,
+      "water": true,
+      "airport": true,
+      "island": true,
+      "unlock_level": 5
+    },
+    {
+      "id": "kawthaung",
+      "name_my": "ကော့သောင်း",
+      "name_en": "Kawthaung",
+      "region_my": "တနင်္သာရီတိုင်း",
+      "lat": 9.98319,
+      "lng": 98.5506,
+      "note_my": "မြန်မာပြည် တောင်ဘက်အစွန်ဆုံး ဆိပ်ကမ်း",
+      "story_my": "တိုင်းပြည်ရဲ့ တောင်ဘက်အစွန်ဆုံးမြို့ ကော့သောင်းမှာ နယ်စပ်ကုန်သွယ်ရေး စည်ကားနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 7
+    },
+    {
+      "id": "taunggyi",
+      "name_my": "တောင်ကြီး",
+      "name_en": "Taunggyi",
+      "region_my": "ရှမ်းပြည်နယ်",
+      "lat": 20.78465,
+      "lng": 97.0362,
+      "note_my": "ရှမ်းတောင်တန်း လက်ဖက်နှင့် ကော်ဖီ ထွက်ရာ",
+      "story_my": "တောင်ပေါ်လေအေးနဲ့အတူ လက်ဖက်နံ့၊ ကော်ဖီနံ့တို့ သင်းပျံ့နေသည်။",
+      "road": true,
+      "water": false,
+      "airport": true,
+      "island": false,
+      "unlock_level": 4
+    },
+    {
+      "id": "kengtung",
+      "name_my": "ကျိုင်းတုံ",
+      "name_en": "Kengtung",
+      "region_my": "ရှမ်းပြည်နယ်",
+      "lat": 21.28871,
+      "lng": 99.60246,
+      "note_my": "ရွှေတြိဂံနယ်စပ် ကုန်သွယ်ရေးမြို့",
+      "story_my": "နောင်တုံကန်ရေပြင်မှာ ရွှေစေတီရဲ့ အရိပ်ထင်နေပြီး နယ်စပ်ကုန်သည်တွေ စုဝေးနေသည်။",
+      "road": true,
+      "water": false,
+      "airport": true,
+      "island": false,
+      "unlock_level": 7
+    },
+    {
+      "id": "monywa",
+      "name_my": "မုံရွာ",
+      "name_en": "Monywa",
+      "region_my": "စစ်ကိုင်းတိုင်း",
+      "lat": 22.1154,
+      "lng": 95.1319,
+      "note_my": "ချင်းတွင်းမြစ်ကမ်း၊ သနပ်ခါးနှင့် ကြက်သွန် ထွက်ရာ",
+      "story_my": "သမ္ဗုဒ္ဓေစေတီတော်ရဲ့ ရွှေစေတီငယ်ပေါင်းများစွာက နေရောင်မှာ လက်လက်ထနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": false,
+      "unlock_level": 4
+    },
+    {
+      "id": "myitkyina",
+      "name_my": "မြစ်ကြီးနား",
+      "name_en": "Myitkyina",
+      "region_my": "ကချင်ပြည်နယ်",
+      "lat": 25.38683,
+      "lng": 97.3939,
+      "note_my": "မြောက်ဖျားမြို့၊ ကျောက်စိမ်းဈေးကွက်",
+      "story_my": "ဧရာဝတီမြစ် စတင်ရာ မြစ်ဆုံအနီးမှာ ကျောက်စိမ်းကုန်သည်တွေ အရောင်းအဝယ် လုပ်နေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 6
+    },
+    {
+      "id": "bago",
+      "name_my": "ပဲခူး",
+      "name_en": "Bago",
+      "region_my": "ပဲခူးတိုင်း",
+      "lat": 17.33825,
+      "lng": 96.48754,
+      "note_my": "ရှေးဟောင်းမြို့တော်၊ ရွှေမောဓောစေတီတော်နှင့် ဆန်ထွက်ရာ",
+      "story_my": "ရွှေမောဓောစေတီတော်ကြီး၏ ရွှေရောင်က ပဲခူးမြို့တစ်ခုလုံးကို လင်းလက်စေသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": false,
+      "unlock_level": 1
+    },
+    {
+      "id": "magway",
+      "name_my": "မကွေး",
+      "name_en": "Magway",
+      "region_my": "မကွေးတိုင်း",
+      "lat": 20.15199,
+      "lng": 94.92288,
+      "note_my": "ဧရာဝတီမြစ်ကမ်းမြို့၊ ပဲနှင့် ကြက်သွန် ထွက်ရာ",
+      "story_my": "မြသလွန်စေတီတော် ခြေရင်းက မြစ်ကမ်းဈေးမှာ ပဲအိတ်တွေ တန်းစီနေသည်။",
+      "road": true,
+      "water": true,
+      "airport": true,
+      "island": false,
+      "unlock_level": 3
+    },
+    {
+      "id": "sagaing",
+      "name_my": "စစ်ကိုင်း",
+      "name_en": "Sagaing",
+      "region_my": "စစ်ကိုင်းတိုင်း",
+      "lat": 21.88235,
+      "lng": 95.98437,
+      "note_my": "ဧရာဝတီမြစ်ကမ်း တောင်ပေါ်စေတီများနှင့် သနပ်ခါး ထွက်ရာ",
+      "story_my": "စစ်ကိုင်းတောင်ရိုးက စေတီပုထိုးတွေက မြစ်ပြင်ပေါ်မှာ အရိပ်ထင်နေသည်။",
+      "road": true,
+      "water": true,
+      "airport": false,
+      "island": false,
+      "unlock_level": 4
+    },
+    {
+      "id": "loikaw",
+      "name_my": "လွိုင်ကော်",
+      "name_en": "Loikaw",
+      "region_my": "ကယားပြည်နယ်",
+      "lat": 19.66809,
+      "lng": 97.21409,
+      "note_my": "ကယားပြည်နယ် မြို့တော်၊ တောင်ကွဲစေတီနှင့် ကော်ဖီ ထွက်ရာ",
+      "story_my": "ကျောက်တောင်ထိပ်က တောင်ကွဲစေတီတော်က လွိုင်ကော်မြို့ကို စောင့်ကြည့်နေသည်။",
+      "road": true,
+      "water": false,
+      "airport": true,
+      "island": false,
+      "unlock_level": 5
+    },
+    {
+      "id": "lashio",
+      "name_my": "လားရှိုး",
+      "name_en": "Lashio",
+      "region_my": "ရှမ်းပြည်နယ်",
+      "lat": 22.94538,
+      "lng": 97.75228,
+      "note_my": "ရှမ်းမြောက်ပိုင်း ကုန်သွယ်ရေးမြို့၊ လက်ဖက်နှင့် ကော်ဖီ ထွက်ရာ",
+      "story_my": "တောင်တန်းကြားက လားရှိုးဈေးကြီးမှာ နယ်စပ်ကုန်သည်တွေ စည်ကားနေသည်။",
+      "road": true,
+      "water": false,
+      "airport": true,
+      "island": false,
+      "unlock_level": 5
+    },
+    {
+      "id": "putao",
+      "name_my": "ပူတာအို",
+      "name_en": "Putao",
+      "region_my": "ကချင်ပြည်နယ်",
+      "lat": 27.32644,
+      "lng": 97.4215,
+      "note_my": "မြောက်ဖျားဆုံး တောင်ပေါ်မြို့၊ နှင်းတောင်များနှင့် လက်ဖက် ထွက်ရာ",
+      "story_my": "နှင်းဖုံးတောင်ထိပ်တွေအောက်က ပူတာအိုမြို့လေးက အေးချမ်းသာယာသည်။",
+      "road": true,
+      "water": false,
+      "airport": true,
+      "island": false,
+      "unlock_level": 8
+    },
+    {
+      "id": "hakha",
+      "name_my": "ဟားခါး",
+      "name_en": "Hakha",
+      "region_my": "ချင်းပြည်နယ်",
+      "lat": 22.64301,
+      "lng": 93.61433,
+      "note_my": "ချင်းပြည်နယ် မြို့တော်၊ တောင်ပေါ်မြို့နှင့် ကော်ဖီ ထွက်ရာ",
+      "story_my": "ချင်းတောင်တန်းပေါ်က ဟားခါးမြို့မှာ တိမ်တွေက အိမ်ခေါင်မိုးတွေကို ထိနေသည်။",
+      "road": true,
+      "water": false,
+      "airport": false,
+      "island": false,
+      "unlock_level": 8
+    }
+  ],
+  "goods": [
+    {
+      "id": "rice",
+      "name_my": "ဆန်",
+      "name_en": "Rice",
+      "base_price": null,
+      "base": 900,
+      "home": [
+        "pathein",
+        "sittwe",
+        "chaungzon",
+        "bago"
+      ],
+      "dear": [
+        "myitkyina",
+        "taunggyi",
+        "myeik",
+        "kawthaung",
+        "manaung",
+        "ramree",
+        "putao",
+        "hakha"
+      ]
+    },
+    {
+      "id": "beans",
+      "name_my": "ပဲ",
+      "name_en": "Beans",
+      "base_price": null,
+      "base": 1400,
+      "home": [
+        "mandalay",
+        "pyay",
+        "monywa",
+        "magway"
+      ],
+      "dear": [
+        "myeik",
+        "dawei",
+        "sittwe",
+        "kawthaung",
+        "manaung",
+        "putao"
+      ]
+    },
+    {
+      "id": "onion",
+      "name_my": "ကြက်သွန်",
+      "name_en": "Onion",
+      "base_price": null,
+      "base": 650,
+      "home": [
+        "monywa",
+        "naypyidaw",
+        "magway"
+      ],
+      "dear": [
+        "sittwe",
+        "kawthaung",
+        "myeik",
+        "hakha"
+      ]
+    },
+    {
+      "id": "tea",
+      "name_my": "လက်ဖက်",
+      "name_en": "Tea leaves",
+      "base_price": null,
+      "base": 2200,
+      "home": [
+        "taunggyi",
+        "lashio",
+        "putao"
+      ],
+      "dear": [
+        "yangon",
+        "myeik",
+        "sittwe",
+        "naypyidaw",
+        "bago"
+      ]
+    },
+    {
+      "id": "coffee",
+      "name_my": "ကော်ဖီ",
+      "name_en": "Coffee",
+      "base_price": null,
+      "base": 3200,
+      "home": [
+        "taunggyi",
+        "kengtung",
+        "lashio",
+        "loikaw",
+        "hakha"
+      ],
+      "dear": [
+        "yangon",
+        "mandalay",
+        "naypyidaw"
+      ]
+    },
+    {
+      "id": "teak",
+      "name_my": "ကျွန်းသစ်",
+      "name_en": "Teak",
+      "base_price": null,
+      "base": 4500,
+      "home": [
+        "pyay",
+        "mawlamyine",
+        "bagan",
+        "bago"
+      ],
+      "dear": [
+        "yangon",
+        "myitkyina",
+        "taunggyi",
+        "naypyidaw",
+        "putao"
+      ]
+    },
+    {
+      "id": "thanaka",
+      "name_my": "သနပ်ခါး",
+      "name_en": "Thanaka",
+      "base_price": null,
+      "base": 1100,
+      "home": [
+        "monywa",
+        "sagaing",
+        "magway"
+      ],
+      "dear": [
+        "yangon",
+        "dawei",
+        "kawthaung",
+        "lashio"
+      ]
+    },
+    {
+      "id": "betel",
+      "name_my": "ကွမ်းသီး",
+      "name_en": "Betel nut",
+      "base_price": null,
+      "base": 850,
+      "home": [
+        "dawei",
+        "kawthaung"
+      ],
+      "dear": [
+        "mandalay",
+        "myitkyina",
+        "monywa"
+      ]
+    },
+    {
+      "id": "longyi",
+      "name_my": "လုံချည်",
+      "name_en": "Longyi",
+      "base_price": null,
+      "base": 2800,
+      "home": [
+        "mawlamyine",
+        "chaungzon"
+      ],
+      "dear": [
+        "myitkyina",
+        "taunggyi",
+        "kengtung",
+        "manaung",
+        "putao",
+        "hakha"
+      ]
+    },
+    {
+      "id": "lacquer",
+      "name_my": "ယွန်းထည်",
+      "name_en": "Lacquerware",
+      "base_price": null,
+      "base": 3500,
+      "home": [
+        "bagan"
+      ],
+      "dear": [
+        "yangon",
+        "myeik",
+        "kawthaung",
+        "lashio"
+      ]
+    },
+    {
+      "id": "seafood",
+      "name_my": "ပင်လယ်စာ",
+      "name_en": "Seafood",
+      "base_price": null,
+      "base": 1800,
+      "home": [
+        "myeik",
+        "dawei",
+        "sittwe",
+        "kawthaung",
+        "kyaukphyu",
+        "manaung",
+        "ramree"
+      ],
+      "dear": [
+        "mandalay",
+        "taunggyi",
+        "myitkyina",
+        "naypyidaw",
+        "bagan",
+        "putao",
+        "hakha",
+        "lashio",
+        "loikaw"
+      ]
+    },
+    {
+      "id": "rubber",
+      "name_my": "ရာဘာ",
+      "name_en": "Rubber",
+      "base_price": null,
+      "base": 2600,
+      "home": [
+        "mawlamyine",
+        "hpaan"
+      ],
+      "dear": [
+        "mandalay",
+        "myitkyina",
+        "sittwe",
+        "kengtung",
+        "hakha"
+      ]
+    },
+    {
+      "id": "jade",
+      "name_my": "ကျောက်စိမ်း",
+      "name_en": "Jade",
+      "base_price": null,
+      "base": 12000,
+      "home": [
+        "myitkyina"
+      ],
+      "dear": [
+        "yangon",
+        "mandalay",
+        "myeik",
+        "kengtung",
+        "lashio"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name_my": "ပတ္တမြား",
+      "name_en": "Ruby",
+      "base_price": null,
+      "base": 20000,
+      "home": [
+        "mandalay"
+      ],
+      "dear": [
+        "yangon",
+        "myeik",
+        "sittwe",
+        "kawthaung"
+      ]
+    },
+    {
+      "id": "gold",
+      "name_my": "ရွှေ",
+      "name_en": "Gold",
+      "base_price": null,
+      "base": 28000,
+      "home": [
+        "kengtung",
+        "monywa",
+        "sagaing"
+      ],
+      "dear": [
+        "yangon",
+        "mandalay",
+        "naypyidaw",
+        "putao"
+      ]
+    }
+  ],
+  "businesses": [
+    {
+      "id": "biz-yangon-0",
+      "city_id": "yangon",
+      "name_my": "ဆိပ်ကမ်း ကုန်တင်ကုန်ချ လုပ်ငန်း",
+      "good_id": "rice",
+      "base_price": 4200,
+      "risk": 1
+    },
+    {
+      "id": "biz-yangon-1",
+      "city_id": "yangon",
+      "name_my": "မြို့ပြ လက်ဖက်ရည်ဆိုင်ကွင်းဆက်",
+      "good_id": "tea",
+      "base_price": 2600,
+      "risk": 2
+    },
+    {
+      "id": "biz-mandalay-0",
+      "city_id": "mandalay",
+      "name_my": "ပတ္တမြား ကျောက်မျက်ဆိုင်",
+      "good_id": "ruby",
+      "base_price": 6500,
+      "risk": 3
+    },
+    {
+      "id": "biz-mandalay-1",
+      "city_id": "mandalay",
+      "name_my": "ပဲကုန်သည် ကုမ္ပဏီ",
+      "good_id": "beans",
+      "base_price": 2200,
+      "risk": 1
+    },
+    {
+      "id": "biz-bagan-0",
+      "city_id": "bagan",
+      "name_my": "ယွန်းထည် လက်မှုအလုပ်ရုံ",
+      "good_id": "lacquer",
+      "base_price": 3100,
+      "risk": 2
+    },
+    {
+      "id": "biz-bagan-1",
+      "city_id": "bagan",
+      "name_my": "ခရီးသွား ဧည့်ရိပ်သာ",
+      "good_id": "lacquer",
+      "base_price": 3800,
+      "risk": 2
+    },
+    {
+      "id": "biz-naypyidaw-0",
+      "city_id": "naypyidaw",
+      "name_my": "ဟိုတယ်နှင့် အစည်းအဝေးခန်းမ",
+      "good_id": "tea",
+      "base_price": 4800,
+      "risk": 1
+    },
+    {
+      "id": "biz-naypyidaw-1",
+      "city_id": "naypyidaw",
+      "name_my": "ဆောက်လုပ်ရေးပစ္စည်းဆိုင်",
+      "good_id": "teak",
+      "base_price": 2900,
+      "risk": 2
+    },
+    {
+      "id": "biz-pyay-0",
+      "city_id": "pyay",
+      "name_my": "ကျွန်းသစ်စက်ရုံ",
+      "good_id": "teak",
+      "base_price": 3400,
+      "risk": 2
+    },
+    {
+      "id": "biz-pyay-1",
+      "city_id": "pyay",
+      "name_my": "ပဲခွဲစက်ရုံ",
+      "good_id": "beans",
+      "base_price": 1800,
+      "risk": 1
+    },
+    {
+      "id": "biz-pathein-0",
+      "city_id": "pathein",
+      "name_my": "ဆန်စက်ရုံ",
+      "good_id": "rice",
+      "base_price": 2400,
+      "risk": 1
+    },
+    {
+      "id": "biz-pathein-1",
+      "city_id": "pathein",
+      "name_my": "ပုသိမ်ထီး လက်မှုလုပ်ငန်း",
+      "good_id": "rice",
+      "base_price": 1500,
+      "risk": 2
+    },
+    {
+      "id": "biz-mawlamyine-0",
+      "city_id": "mawlamyine",
+      "name_my": "ရာဘာစက်ရုံ",
+      "good_id": "rubber",
+      "base_price": 3000,
+      "risk": 2
+    },
+    {
+      "id": "biz-mawlamyine-1",
+      "city_id": "mawlamyine",
+      "name_my": "လုံချည် ရက်လုပ်ငန်း",
+      "good_id": "longyi",
+      "base_price": 2100,
+      "risk": 1
+    },
+    {
+      "id": "biz-chaungzon-0",
+      "city_id": "chaungzon",
+      "name_my": "ဘီလူးကျွန်း လုံချည်ရက်စက်",
+      "good_id": "longyi",
+      "base_price": 1600,
+      "risk": 2
+    },
+    {
+      "id": "biz-chaungzon-1",
+      "city_id": "chaungzon",
+      "name_my": "ဆန် သိုလှောင်လုပ်ငန်း",
+      "good_id": "rice",
+      "base_price": 1400,
+      "risk": 1
+    },
+    {
+      "id": "biz-hpaan-0",
+      "city_id": "hpaan",
+      "name_my": "ရာဘာခြံ",
+      "good_id": "rubber",
+      "base_price": 1900,
+      "risk": 2
+    },
+    {
+      "id": "biz-hpaan-1",
+      "city_id": "hpaan",
+      "name_my": "တောင်တန်း ခရီးသွားလုပ်ငန်း",
+      "good_id": "tea",
+      "base_price": 1700,
+      "risk": 3
+    },
+    {
+      "id": "biz-sittwe-0",
+      "city_id": "sittwe",
+      "name_my": "ငါး အေးခဲစက်ရုံ",
+      "good_id": "seafood",
+      "base_price": 2700,
+      "risk": 2
+    },
+    {
+      "id": "biz-sittwe-1",
+      "city_id": "sittwe",
+      "name_my": "ဆန် တင်ပို့လုပ်ငန်း",
+      "good_id": "rice",
+      "base_price": 2000,
+      "risk": 1
+    },
+    {
+      "id": "biz-kyaukphyu-0",
+      "city_id": "kyaukphyu",
+      "name_my": "ရေနက်ဆိပ်ကမ်း ဝန်ဆောင်မှု",
+      "good_id": "seafood",
+      "base_price": 5200,
+      "risk": 2
+    },
+    {
+      "id": "biz-kyaukphyu-1",
+      "city_id": "kyaukphyu",
+      "name_my": "သင်္ဘော ပြုပြင်လုပ်ငန်း",
+      "good_id": "teak",
+      "base_price": 3300,
+      "risk": 2
+    },
+    {
+      "id": "biz-ramree-0",
+      "city_id": "ramree",
+      "name_my": "ငါးခြောက် လုပ်ငန်း",
+      "good_id": "seafood",
+      "base_price": 1300,
+      "risk": 2
+    },
+    {
+      "id": "biz-ramree-1",
+      "city_id": "ramree",
+      "name_my": "ပုစွန် မွေးမြူရေးကန်",
+      "good_id": "seafood",
+      "base_price": 1800,
+      "risk": 3
+    },
+    {
+      "id": "biz-manaung-0",
+      "city_id": "manaung",
+      "name_my": "ငါးဖမ်းလှေစု",
+      "good_id": "seafood",
+      "base_price": 1200,
+      "risk": 3
+    },
+    {
+      "id": "biz-manaung-1",
+      "city_id": "manaung",
+      "name_my": "အုန်းသီးဆီ လုပ်ငန်း",
+      "good_id": "betel",
+      "base_price": 1100,
+      "risk": 2
+    },
+    {
+      "id": "biz-dawei-0",
+      "city_id": "dawei",
+      "name_my": "ကွမ်းသီးခြံ",
+      "good_id": "betel",
+      "base_price": 1600,
+      "risk": 2
+    },
+    {
+      "id": "biz-dawei-1",
+      "city_id": "dawei",
+      "name_my": "ကမ်းခြေ ဧည့်ရိပ်သာ",
+      "good_id": "seafood",
+      "base_price": 2500,
+      "risk": 3
+    },
+    {
+      "id": "biz-myeik-0",
+      "city_id": "myeik",
+      "name_my": "ပုလဲ မွေးမြူရေးလုပ်ငန်း",
+      "good_id": "seafood",
+      "base_price": 4600,
+      "risk": 3
+    },
+    {
+      "id": "biz-myeik-1",
+      "city_id": "myeik",
+      "name_my": "ပင်လယ်စာ တင်ပို့လုပ်ငန်း",
+      "good_id": "seafood",
+      "base_price": 3200,
+      "risk": 2
+    },
+    {
+      "id": "biz-kawthaung-0",
+      "city_id": "kawthaung",
+      "name_my": "နယ်စပ် ကုန်သွယ်ရေးဆိုင်",
+      "good_id": "betel",
+      "base_price": 2800,
+      "risk": 3
+    },
+    {
+      "id": "biz-kawthaung-1",
+      "city_id": "kawthaung",
+      "name_my": "ငါးဈေးကွက် လုပ်ငန်း",
+      "good_id": "seafood",
+      "base_price": 2000,
+      "risk": 2
+    },
+    {
+      "id": "biz-taunggyi-0",
+      "city_id": "taunggyi",
+      "name_my": "လက်ဖက်ခြံ",
+      "good_id": "tea",
+      "base_price": 2300,
+      "risk": 1
+    },
+    {
+      "id": "biz-taunggyi-1",
+      "city_id": "taunggyi",
+      "name_my": "ကော်ဖီခြံ",
+      "good_id": "coffee",
+      "base_price": 2900,
+      "risk": 2
+    },
+    {
+      "id": "biz-kengtung-0",
+      "city_id": "kengtung",
+      "name_my": "ရွှေဆိုင်ကွင်းဆက်",
+      "good_id": "gold",
+      "base_price": 5800,
+      "risk": 2
+    },
+    {
+      "id": "biz-kengtung-1",
+      "city_id": "kengtung",
+      "name_my": "ကော်ဖီ လှော်စက်ရုံ",
+      "good_id": "coffee",
+      "base_price": 2100,
+      "risk": 2
+    },
+    {
+      "id": "biz-monywa-0",
+      "city_id": "monywa",
+      "name_my": "သနပ်ခါး စက်ရုံ",
+      "good_id": "thanaka",
+      "base_price": 1900,
+      "risk": 1
+    },
+    {
+      "id": "biz-monywa-1",
+      "city_id": "monywa",
+      "name_my": "ကြက်သွန် သိုလှောင်လုပ်ငန်း",
+      "good_id": "onion",
+      "base_price": 1500,
+      "risk": 2
+    },
+    {
+      "id": "biz-myitkyina-0",
+      "city_id": "myitkyina",
+      "name_my": "ကျောက်စိမ်း အချောထည်လုပ်ငန်း",
+      "good_id": "jade",
+      "base_price": 6200,
+      "risk": 3
+    },
+    {
+      "id": "biz-myitkyina-1",
+      "city_id": "myitkyina",
+      "name_my": "မြစ်ဆုံ ခရီးသွားလုပ်ငန်း",
+      "good_id": "jade",
+      "base_price": 2400,
+      "risk": 3
+    },
+    {
+      "id": "biz-bago-0",
+      "city_id": "bago",
+      "name_my": "ဆန် သိုလှောင်လုပ်ငန်း",
+      "good_id": "rice",
+      "base_price": 1900,
+      "risk": 1
+    },
+    {
+      "id": "biz-bago-1",
+      "city_id": "bago",
+      "name_my": "ကျွန်းသစ် အလုပ်ရုံ",
+      "good_id": "teak",
+      "base_price": 2600,
+      "risk": 2
+    },
+    {
+      "id": "biz-magway-0",
+      "city_id": "magway",
+      "name_my": "ပဲကုန်သည် လုပ်ငန်း",
+      "good_id": "beans",
+      "base_price": 1800,
+      "risk": 1
+    },
+    {
+      "id": "biz-magway-1",
+      "city_id": "magway",
+      "name_my": "ကြက်သွန် ဈေးကွက်လုပ်ငန်း",
+      "good_id": "onion",
+      "base_price": 1400,
+      "risk": 2
+    },
+    {
+      "id": "biz-sagaing-0",
+      "city_id": "sagaing",
+      "name_my": "သနပ်ခါး လုပ်ငန်း",
+      "good_id": "thanaka",
+      "base_price": 1700,
+      "risk": 1
+    },
+    {
+      "id": "biz-sagaing-1",
+      "city_id": "sagaing",
+      "name_my": "မြစ်ကမ်း ကုန်တင်လုပ်ငန်း",
+      "good_id": "beans",
+      "base_price": 2000,
+      "risk": 2
+    },
+    {
+      "id": "biz-loikaw-0",
+      "city_id": "loikaw",
+      "name_my": "ကော်ဖီခြံ",
+      "good_id": "coffee",
+      "base_price": 2200,
+      "risk": 2
+    },
+    {
+      "id": "biz-loikaw-1",
+      "city_id": "loikaw",
+      "name_my": "တောင်ကွဲ ခရီးသွားလုပ်ငန်း",
+      "good_id": "coffee",
+      "base_price": 2500,
+      "risk": 3
+    },
+    {
+      "id": "biz-lashio-0",
+      "city_id": "lashio",
+      "name_my": "လက်ဖက်ခြံ",
+      "good_id": "tea",
+      "base_price": 2400,
+      "risk": 1
+    },
+    {
+      "id": "biz-lashio-1",
+      "city_id": "lashio",
+      "name_my": "နယ်စပ် ကုန်သွယ်ရေးဆိုင်",
+      "good_id": "coffee",
+      "base_price": 3400,
+      "risk": 3
+    },
+    {
+      "id": "biz-putao-0",
+      "city_id": "putao",
+      "name_my": "တောင်ပေါ် လက်ဖက်လုပ်ငန်း",
+      "good_id": "tea",
+      "base_price": 2800,
+      "risk": 2
+    },
+    {
+      "id": "biz-putao-1",
+      "city_id": "putao",
+      "name_my": "နှင်းတောင် ခရီးသွားလုပ်ငန်း",
+      "good_id": "tea",
+      "base_price": 3600,
+      "risk": 3
+    },
+    {
+      "id": "biz-hakha-0",
+      "city_id": "hakha",
+      "name_my": "ချင်းကော်ဖီ လုပ်ငန်း",
+      "good_id": "coffee",
+      "base_price": 2600,
+      "risk": 2
+    },
+    {
+      "id": "biz-hakha-1",
+      "city_id": "hakha",
+      "name_my": "တောင်ပေါ် ဧည့်ရိပ်သာ",
+      "good_id": "tea",
+      "base_price": 2100,
+      "risk": 3
+    }
+  ],
+  "festivals": [
+    {
+      "id": "thingyan",
+      "name_my": "သင်္ကြန်ပွဲတော်",
+      "good_id": "longyi",
+      "cycle_days": 60
+    },
+    {
+      "id": "kason",
+      "name_my": "ကဆုန်ညောင်ရေသွန်းပွဲ",
+      "good_id": "thanaka",
+      "cycle_days": 60
+    },
+    {
+      "id": "waso",
+      "name_my": "ဝါဆိုပွဲတော်",
+      "good_id": "lacquer",
+      "cycle_days": 60
+    },
+    {
+      "id": "thadingyut",
+      "name_my": "သီတင်းကျွတ်မီးထွန်းပွဲ",
+      "good_id": "tea",
+      "cycle_days": 60
+    },
+    {
+      "id": "balloon",
+      "name_my": "တောင်ကြီးမီးပုံးပျံပွဲတော်",
+      "good_id": "coffee",
+      "cycle_days": 60
+    },
+    {
+      "id": "tazaungdaing",
+      "name_my": "တန်ဆောင်တိုင်ပွဲတော်",
+      "good_id": "jade",
+      "cycle_days": 60
+    },
+    {
+      "id": "kathina",
+      "name_my": "ကထိန်ပွဲတော်",
+      "good_id": "rice",
+      "cycle_days": 60
+    },
+    {
+      "id": "newyear",
+      "name_my": "နှစ်သစ်ကူးပွဲတော်",
+      "good_id": "gold",
+      "cycle_days": 60
+    },
+    {
+      "id": "shwemawdaw",
+      "name_my": "ရွှေမောဓောပွဲတော်",
+      "good_id": "rice",
+      "cycle_days": 60
+    },
+    {
+      "id": "myathalun",
+      "name_my": "မြသလွန်ပွဲတော်",
+      "good_id": "beans",
+      "cycle_days": 60
+    },
+    {
+      "id": "lashiofest",
+      "name_my": "လားရှိုး လက်ဖက်ပွဲတော်",
+      "good_id": "tea",
+      "cycle_days": 60
+    },
+    {
+      "id": "chinday",
+      "name_my": "ချင်းအမျိုးသားနေ့ ပွဲတော်",
+      "good_id": "coffee",
+      "cycle_days": 60
+    },
+    {
+      "id": "manau",
+      "name_my": "မနောပွဲတော်",
+      "good_id": "tea",
+      "cycle_days": 60
+    }
+  ],
+  "ranks": [
+    {
+      "title_my": "အလုပ်သင် ကုန်သည်",
+      "min_net_worth": 0
+    },
+    {
+      "title_my": "ခရီးသွား ကုန်သည်",
+      "min_net_worth": 60000
+    },
+    {
+      "title_my": "ကုန်သည်",
+      "min_net_worth": 120000
+    },
+    {
+      "title_my": "နာမည်ရ ကုန်သည်",
+      "min_net_worth": 200000
+    },
+    {
+      "title_my": "ကုန်သည်ကြီး",
+      "min_net_worth": 300000
+    },
+    {
+      "title_my": "သူဌေးလောင်း",
+      "min_net_worth": 450000
+    },
+    {
+      "title_my": "သူဌေးကြီး",
+      "min_net_worth": 600000
+    },
+    {
+      "title_my": "မဟာသူဌေး",
+      "min_net_worth": 800000
+    },
+    {
+      "title_my": "ကုန်သည်မင်းသား",
+      "min_net_worth": 1000000
+    },
+    {
+      "title_my": "ကုန်သည်ဧကရာဇ်",
+      "min_net_worth": 1500000
+    },
+    {
+      "title_my": "ဒဏ္ဍာရီ ကုန်သည်ကြီး",
+      "min_net_worth": 2500000
+    }
+  ],
+  "chapters": [
+    {
+      "title_my": "အခန်း ၁ · ရန်ကုန်မှ အစပြုခြင်း",
+      "text_my": "ဖခင်ချန်ထားခဲ့တဲ့ ကုန်သွယ်ရေးလုပ်ငန်းနဲ့ ဘဏ်ချေးငွေကို အမွေဆက်ခံပြီး မိသားစုကုန်သွယ်ရေးလုပ်ငန်းကို ပြန်လည်ထူထောင်ဖို့ ခရီးစတင်ပြီ။",
+      "goal_net_worth": 0
+    },
+    {
+      "title_my": "အခန်း ၂ · မြစ်ကြောင်းတစ်လျှောက် နာမည်ရလာခြင်း",
+      "text_my": "ဆိပ်ကမ်းတိုင်းမှာ သင့်နာမည်ကို ကြားဖူးလာကြပြီ။ ကုန်သည်အသိုင်းအဝိုင်းက သင့်ကို စောင့်ကြည့်နေသည်။",
+      "goal_net_worth": 150000
+    },
+    {
+      "title_my": "အခန်း ၃ · ကုန်သည်ကြီး ဖြစ်လာခြင်း",
+      "text_my": "သင့်ယာဥ်ရောက်လာရင် ဈေးကွက်တစ်ခုလုံး လှုပ်ရှားသွားသည်။ ဖခင်ရဲ့ အိပ်မက် နီးကပ်လာပြီ။",
+      "goal_net_worth": 300000
+    },
+    {
+      "title_my": "အခန်း ၄ · သူဌေးကြီး၏ လမ်းကြောင်း",
+      "text_my": "ဘဏ်သူဌေးတွေကတောင် သင့်ကို လေးစားလာကြပြီ။ ပန်းတိုင်က လက်တစ်ကမ်းအလိုမှာပဲ။",
+      "goal_net_worth": 600000
+    },
+    {
+      "title_my": "အခန်း ၅ · ကုန်သည်မင်းသား",
+      "text_my": "ပိုင်ဆိုင်မှု ၁,၀၀၀,၀၀၀ ကျပ် ပြည့်ပြီ။ မိသားစုလုပ်ငန်း ပြန်လည်ထူထောင်နိုင်ခဲ့ပြီး သင်သည် ကုန်သည်မင်းသား ဖြစ်သွားပြီ။",
+      "goal_net_worth": 1000000
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "car",
+      "name_my": "ကား",
+      "name_en": "Car",
+      "price": 20000,
+      "hold": 25,
+      "default_name_my": "ရွှေကား",
+      "pirate_chance": 0.16
+    },
+    {
+      "id": "ship",
+      "name_my": "သင်္ဘော",
+      "name_en": "Ship",
+      "price": 45000,
+      "hold": 60,
+      "default_name_my": "ရွှေသင်္ဘော",
+      "pirate_chance": 0.2
+    },
+    {
+      "id": "plane",
+      "name_my": "လေယာဥ်",
+      "name_en": "Plane",
+      "price": 500000,
+      "hold": 40,
+      "default_name_my": "ရွှေလေယာဥ်",
+      "pirate_chance": 0
+    }
+  ]
+}
