@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- Vehicle selection screen redesigned in international game style: new painterly river-harbor backdrop (`assets/intro/vehicle-backdrop.webp`), large hero vehicle with gold glow, glass panel with premium vehicle cards and gold selected state, styled name input and start button, PC-centered panel. English text fixes on that screen (cost/day, name label, continue-journey button, cash messages, subtitle spacing) and a Repair label fix in the shipyard.
 - New Golden Routes intro: original key art in portrait (phones) and landscape (PC), gold logo, real HTML menu buttons with bilingual labels (Solo Mode, locked Multiplayer, Option, Credit, Exit), full-bleed on both phone and PC. Game-wide design polish in international game style (HUD/nav gold detailing, refined cards and panels, button feedback, panel animations, PC hover states).
 - PC: removed the side panel beside the city; city scenes now fill the full PC width with new 16:9 landscape artwork for all 27 cities (original portrait artwork preserved at center). Phones keep portrait scenes.
 - Repository organized for the future Android app / admin panel / multiplayer plan: `data/game_data.json` as the single source of truth, `assets/` for artwork, `docs/` for the plan and design invariants.
