@@ -36,6 +36,9 @@
 
 # Changelog
 
+## fix31 — 2026-12-11
+- Top HUD redesigned to Yan's chosen Design 4 (Minimal Slim) matching the floating-glass bottom nav: floating translucent navy glass bar with gold border, gold-ring avatar, glass pills, five slim glass stat chips, thin gold goal-progress line with ship marker. Plus Design 1's cash-glow: when cash increases (e.g. selling goods), the CASH chip flashes gold with a pop and a gold "+N" amount floats up from it.
+
 ## fix30 — 2026-12-11
 - Bottom navigation redesigned to Yan's chosen Design 3 (Modern Floating Glass): floating rounded translucent navy glass bar with gold border and soft shadow, active tab as a horizontal gold gradient pill, raised glowing gold compass center button (stronger glow when Map is active), gold line icons for inactive tabs.
 
