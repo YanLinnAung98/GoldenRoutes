@@ -973,6 +973,27 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .tw-skin-gallery .tw-skin-thumb img{height:24px!important}
   .tw-ship-cards .tw-ship-card img{height:32px!important}
 }
+
+/* fix47 shipyard fit v7 */
+.tw-ship-act{padding:4px 6px!important}
+.tw-ship-act span,.tw-ship-act small{font-size:9px!important;line-height:1.1!important}
+.tw-ship-actions::before{padding:5px!important;font-size:12px!important}
+.tw-skin-gallery .tw-skin-thumb img{height:32px!important}
+.tw-skin-gallery .tw-skin-thumb{padding:4px 2px!important}
+.tw-ship-cards .tw-ship-card img{height:40px!important}
+.anim-scene-in:has(.tw-ship-hero)>section{row-gap:6px!important}
+.anim-scene-in:has(.tw-ship-hero)>section>button{padding:5px!important}
+@media (max-width:1023px){
+  .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child{grid-template-columns:1fr!important;gap:6px!important}
+  .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-columns:repeat(5,1fr)!important}
+  .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child>p{grid-column:1/6!important}
+  .tw-ship-row{padding:4px 2px!important;text-align:center}
+  .tw-ship-row::before{display:none!important}
+  .tw-ship-actions{grid-template-columns:1fr 1fr 1fr!important}
+  .tw-ship-actions>button:first-child{grid-column:1/4!important}
+  .tw-ship-actions>div{grid-column:1/4!important}
+  .tw-skin-gallery .tw-skin-thumb img{height:24px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
