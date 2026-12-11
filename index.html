@@ -598,6 +598,35 @@ input:focus,select:focus{outline:2px solid rgba(255,217,104,.6)!important;outlin
 .hud-bar .tw-cash-flash{animation:twCashFlash 1.3s ease-out}
 @keyframes twCashFloat{0%{opacity:0;transform:translate(-50%,6px) scale(.9)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
 #tw-cash-float{position:fixed;z-index:90;pointer-events:none;font-weight:900;font-size:17px;color:#ffd968;text-shadow:0 2px 8px rgba(0,0,0,.7),0 0 12px rgba(255,217,104,.6);animation:twCashFloat 1.5s ease-out forwards;font-variant-numeric:tabular-nums}
+
+/* ===== fix32 Phase 1: glass screen alignment (Market/Bank/Profile/Missions/Shipyard) ===== */
+/* Market category bar + pct badges */
+#tw-cat-bar{position:fixed;z-index:65;display:flex;gap:6px;padding:6px;border-radius:999px;background:linear-gradient(180deg,rgba(18,46,84,.92),rgba(6,20,40,.95));border:1px solid rgba(255,217,104,.4);box-shadow:0 10px 26px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#tw-cat-bar button{border:0;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#cfe0f5;font-weight:700;font-size:12.5px;white-space:nowrap}
+#tw-cat-bar button.tw-cat-on{background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#d29a33);color:#2a1c02;box-shadow:0 4px 14px rgba(232,182,76,.45)}
+.tw-cat-hide{display:none!important}
+.tw-market-panel.tw-cat-on .tw-mrow:first-of-type{margin-top:48px}
+.tw-price-pct::after{content:attr(data-pct);margin-left:6px;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:middle}
+.tw-pct-cheap::after{background:rgba(74,222,128,.18);color:#4ade80;border:1px solid rgba(74,222,128,.5)}
+.tw-pct-dear::after{background:rgba(248,113,113,.16);color:#f87171;border:1px solid rgba(248,113,113,.5)}
+.tw-pct-flat::after{background:rgba(255,255,255,.08);color:#b9cbe4;border:1px solid rgba(255,255,255,.25)}
+.tw-mrow{background:linear-gradient(180deg,rgba(18,46,84,.55),rgba(8,24,48,.65))!important;border:1px solid rgba(255,217,104,.22)!important;border-radius:16px!important}
+/* Bank glass */
+.tw-bank .rounded-\[var\(--radius\)\]{border-radius:18px!important}
+.tw-bank .bg-\[var\(--surface\)\]{background:linear-gradient(180deg,rgba(18,46,84,.9),rgba(6,20,40,.94))!important;border:1px solid rgba(255,217,104,.3)!important;color:#eaf2ff!important;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.tw-bank .text-\[var\(--dim\)\]{color:#b9cbe4!important}
+.tw-bank .bg-\[var\(--accent\)\]{background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#d29a33)!important;color:#2a1c02!important;box-shadow:0 4px 14px rgba(232,182,76,.45)}
+.tw-bank .bg-\[var\(--jade\)\]{background:linear-gradient(180deg,#34d399,#059669)!important;box-shadow:0 4px 14px rgba(16,185,129,.4)}
+.tw-bank button.rounded-full{border-radius:999px!important}
+/* Missions glass */
+.tw-missions .bg-\[var\(--surface\)\]{background:linear-gradient(180deg,rgba(18,46,84,.9),rgba(6,20,40,.94))!important;border:1px solid rgba(255,217,104,.3)!important;border-left:3px solid #e8b64c!important;color:#eaf2ff!important;border-radius:16px!important;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.tw-missions .text-\[var\(--dim\)\]{color:#b9cbe4!important}
+.tw-missions .bg-\[var\(--accent\)\]{background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#d29a33)!important;color:#2a1c02!important}
+/* Profile polish */
+.premium-hero{border:1px solid rgba(255,217,104,.45)!important;box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.premium-card{border:1px solid rgba(255,217,104,.3)!important;box-shadow:0 10px 26px rgba(0,0,0,.35)!important}
+/* Shipyard glass alignment */
+.tw-ship-details,.tw-ship-actions{background:linear-gradient(180deg,rgba(18,46,84,.88),rgba(6,20,40,.93))!important;border:1px solid rgba(255,217,104,.35)!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1180,6 +1209,92 @@ function twCashWatch(){
   window.__twCashPrev=num;
 }
 
+
+var TW_GOODS_CAT={rice:["food",900],beans:["food",1400],onion:["food",650],seafood:["food",1800],jade:["gems",12000],ruby:["gems",20000],gold:["gems",28000],tea:["luxury",2200],coffee:["luxury",3200],thanaka:["luxury",1100],betel:["luxury",850],longyi:["luxury",2800],lacquer:["luxury",3500],teak:["materials",4500],rubber:["materials",2600]};
+var TW_GOOD_NAMES=[["rice","ဆန်","Rice"],["beans","ပဲ","Beans"],["onion","ကြက်သွန်","Onion"],["tea","လက်ဖက်","Tea"],["coffee","ကော်ဖီ","Coffee"],["teak","ကျွန်းသစ်","Teak"],["thanaka","သနပ်ခါး","Thanaka"],["betel","ကွမ်းသီး","Betel"],["longyi","လုံချည်","Longyi"],["lacquer","ယွန်းထည်","Lacquerware"],["seafood","ပင်လယ်စာ","Seafood"],["rubber","ရာဘာ","Rubber"],["jade","ကျောက်စိမ်း","Jade"],["ruby","ပတ္တမြား","Ruby"],["gold","ရွှေ","Gold"]];
+function twGoodOf(row){
+  var t=(row.textContent||"");
+  for(var i=0;i<TW_GOOD_NAMES.length;i++){ var g=TW_GOOD_NAMES[i];
+    if(t.indexOf(g[1])===0 || t.indexOf(g[2])>=0 && t.indexOf(g[2])<24) return g[0];
+    if(t.indexOf(g[1])>=0 && t.indexOf(g[1])<8) return g[0];
+  }
+  return null;
+}
+function twMarketCat(){
+  var panel=document.querySelector(".tw-market-panel");
+  var bar=document.getElementById("tw-cat-bar");
+  if(!panel){ if(bar) bar.style.display="none"; return; }
+  var buys=panel.querySelectorAll(".tw-buy");
+  if(!buys.length){ if(bar) bar.style.display="none"; return; }
+  var rowSet=[];
+  buys.forEach(function(b){
+    var el=b;
+    while(el && el!==panel){
+      var parent=el.parentElement; if(!parent) break;
+      if(parent.querySelectorAll(".tw-buy").length>1) break;
+      el=parent;
+    }
+    if(el && el!==panel && rowSet.indexOf(el)<0){ rowSet.push(el); if(!el.classList.contains("tw-mrow")) el.classList.add("tw-mrow"); }
+  });
+  var rows=rowSet;
+  if(!rows.length){ if(bar) bar.style.display="none"; return; }
+  if(!bar){
+    bar=document.createElement("div"); bar.id="tw-cat-bar";
+    var cats=[["all","အားလုံး","All"],["food","အစားအစာ","Food"],["gems","ကျောက်မျက်","Gems"],["luxury","ဇိမ်ခံ","Luxury"],["materials","ကုန်ကြမ်း","Materials"]];
+    var en=(typeof twGetLang==="function" && twGetLang()==="en");
+    cats.forEach(function(c){
+      var b=document.createElement("button"); b.type="button"; b.textContent=en?c[2]:c[1]; b.setAttribute("data-cat",c[0]);
+      b.addEventListener("click",function(){ window.__twCat=c[0]; twMarketCat(); });
+      bar.appendChild(b);
+    });
+    document.body.appendChild(bar);
+  }
+  bar.style.display="flex";
+  var chipsRow=panel.querySelector(".grid-cols-4");
+  var pr=panel.getBoundingClientRect();
+  var top=pr.top+70;
+  if(chipsRow){ var cr=chipsRow.getBoundingClientRect(); top=cr.bottom+6; }
+  bar.style.top=top+"px"; bar.style.left=(pr.left+10)+"px"; bar.style.maxWidth=(pr.width-20)+"px"; bar.style.overflowX="auto";
+  if(!panel.classList.contains("tw-cat-on")) panel.classList.add("tw-cat-on");
+  var cat=window.__twCat||"all";
+  var btns=bar.querySelectorAll("button");
+  for(var bi=0;bi<btns.length;bi++){ var on=btns[bi].getAttribute("data-cat")===cat; if(on!==btns[bi].classList.contains("tw-cat-on")) btns[bi].classList.toggle("tw-cat-on",on); }
+  rows.forEach(function(row){
+    var gid=twGoodOf(row); if(!gid) return;
+    var info=TW_GOODS_CAT[gid];
+    if(row.getAttribute("data-cat")!==info[0]) row.setAttribute("data-cat",info[0]);
+    var hide=(cat!=="all" && info[0]!==cat);
+    if(hide!==row.classList.contains("tw-cat-hide")) row.classList.toggle("tw-cat-hide",hide);
+    // pct badge vs base price
+    var spans=row.querySelectorAll("span,p,div");
+    for(var si=0;si<spans.length;si++){
+      var tx=(spans[si].textContent||"").trim();
+      var m=tx.match(/^([\d,]+)\s*(ကျပ်|kyat)$/);
+      if(!m && spans[si].children.length===0 && /^[\d,]{3,}$/.test(tx) && spans[si].parentElement && /(ကျပ်|kyat)/.test(spans[si].parentElement.textContent||"")) m=[tx,tx];
+      if(m && spans[si].children.length===0){
+        var price=parseInt(m[1].replace(/,/g,""),10);
+        if(price>0){
+          var pct=Math.round((price-info[1])/info[1]*100);
+          var label=(pct>0?"+":"")+pct+"%";
+          if(spans[si].getAttribute("data-pct")!==label) spans[si].setAttribute("data-pct",label);
+          var cls=pct<=-3?"tw-pct-cheap":(pct>=3?"tw-pct-dear":"tw-pct-flat");
+          if(!spans[si].classList.contains("tw-price-pct")) spans[si].classList.add("tw-price-pct");
+          ["tw-pct-cheap","tw-pct-dear","tw-pct-flat"].forEach(function(c2){ var want=c2===cls; if(want!==spans[si].classList.contains(c2)) spans[si].classList.toggle(c2,want); });
+        }
+        break;
+      }
+    }
+  });
+}
+function twScreenTags(){
+  var secs=document.querySelectorAll("section");
+  secs.forEach(function(sec){
+    var t=(sec.textContent||"").slice(0,60);
+    if(/မြန်မာကုန်သွယ်ဘဏ်|Trading Bank|Bank/.test(t) && /ဘဏ်ခွဲ|branch/.test(sec.textContent||"")){ if(!sec.classList.contains("tw-bank")) sec.classList.add("tw-bank"); }
+    if(/မစ်ရှင်များ|Missions/.test(t) && /လက်ခံထား|accepted/.test(sec.textContent||"")){ if(!sec.classList.contains("tw-missions")) sec.classList.add("tw-missions"); }
+  });
+}
+
 function twPolish(){
   try{
     document.querySelectorAll(".premium-card.max-w-md").forEach(function(mc){ if(mc.parentElement)mc.parentElement.classList.add("tw-settings-wrap"); });
@@ -1406,7 +1521,7 @@ function signinVisible(){
   return false;
 }
 var obs=new MutationObserver(function(){
-  injectGear(); twPcSide(); twVehicleScreen(); twShipyard(); twBattle(); twPolish(); twShipyard(); twUiTag(); twCashWatch();
+  injectGear(); twPcSide(); twVehicleScreen(); twShipyard(); twBattle(); twPolish(); twShipyard(); twUiTag(); twCashWatch(); twScreenTags(); twMarketCat();
   if(!transitioning&&document.getElementById("tw-entry").style.display==="none"&&signinVisible()){showEntry()}
 });
 function twEntryLabels(){
