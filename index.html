@@ -1027,6 +1027,15 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-rows:minmax(0,1fr) auto!important}
   .tw-ship-actions{grid-template-rows:auto repeat(3,minmax(0,1fr))!important}
 }
+
+/* fix50 phone fit + market row clip */
+.tw-mrow{max-width:100%!important;box-sizing:border-box!important;padding-right:8px!important}
+.tw-mrow .tw-sell{flex:0 0 auto!important}
+.tw-mrow .tw-step{min-width:0!important}
+@media (max-width:1023px){
+  .anim-scene-in:has(.tw-ship-hero)>section{grid-template-rows:auto auto auto auto auto auto auto!important}
+  .tw-ship-hero{min-height:92px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1876,13 +1885,15 @@ function twShipFit(){
   if(sec.getAttribute("data-fit")===sig)return;
   sec.setAttribute("data-fit",sig);
   sec.style.height=avail+"px";
-  if(hero)hero.style.height=mid+"px";
+  var heroH=pc?mid:Math.max(92,Math.round(mid*0.3));
+  var cardH=pc?mid:Math.max(150,mid-heroH);
+  if(hero)hero.style.height=heroH+"px";
   if(card){
-    card.style.height=mid+"px";
+    card.style.height=cardH+"px";
     var gal=card.querySelector(".tw-skin-gallery");
     var inner=card.querySelector(":scope > div:first-child");
     if(inner&&gal){
-      var ih=Math.max(80,mid-gal.getBoundingClientRect().height-24);
+      var ih=Math.max(80,cardH-gal.getBoundingClientRect().height-24);
       inner.style.height=ih+"px";
     }
   }
