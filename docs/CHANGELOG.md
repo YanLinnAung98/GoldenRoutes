@@ -36,6 +36,9 @@
 
 # Changelog
 
+## fix30 — 2026-12-11
+- Bottom navigation redesigned to Yan's chosen Design 3 (Modern Floating Glass): floating rounded translucent navy glass bar with gold border and soft shadow, active tab as a horizontal gold gradient pill, raised glowing gold compass center button (stronger glow when Map is active), gold line icons for inactive tabs.
+
 ## 2026-12-10
 
 - Vehicle selection screen rebuilt to the reference design: the full background scene changes with the selected vehicle (river ship, road truck, sky plane; portrait scenes on phones, landscape on PC), painted vehicle card illustrations, SELECTED badge, RECOMMENDED ribbon on the ship, lock on the unaffordable plane, and a selected-vehicle info chip with cargo/speed/cost and the 1,000,000 kyat goal. Vehicle assets in `assets/intro/veh-*.webp`.
