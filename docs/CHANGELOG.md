@@ -1,3 +1,9 @@
+## 2026-12-11 — Podium vehicle layer (fix40)
+
+- Vehicle layer redesigned to Yan's chosen "Podium" design: vehicles stand on a glowing golden podium stage (navy backdrop with golden rings) on both the vehicle-selection screen and the Shipyard.
+- Skin gallery: five thumbnails with names and prices; tap to buy any tier directly or equip an owned skin. The selection screen previews skins on the vehicle before starting.
+- No-scroll layouts: both screens fit one viewport on phone and PC (flex layouts with dvh sizing; PC shipyard uses a stage + control-panel grid).
+
 ## 2026-12-11 — Vehicle skins
 
 - Every vehicle now has 5 skins: the standard look plus four purchasable designs, from teak-and-gold trim up to a fully gilded Golden Royal edition.
