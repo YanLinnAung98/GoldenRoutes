@@ -1341,6 +1341,19 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 .tw-ship-act{padding-left:24px!important}
 .tw-ship-act::before{left:5px!important;width:14px!important;height:14px!important}
 .tw-ship-act>span{font-size:10.5px!important;white-space:nowrap!important;overflow:hidden!important}
+
+/* fix71 shipyard internals v6 */
+@media (min-width:1024px){
+ .tw-ship-cards button{padding:6px 8px!important}
+ .tw-ship-cards button img{height:26px!important}
+ .tw-ship-cards button p,.tw-ship-cards button span{font-size:10px!important;line-height:1.1!important}
+ .tw-ship-row svg{width:10px!important;height:10px!important}
+ .tw-ship-row>span:first-child{font-size:10px!important;line-height:1.05!important}
+ .tw-ship-row>span:nth-child(2){font-size:12px!important;line-height:1.05!important}
+ .tw-ship-act>span{line-height:1.05!important}
+ .tw-ship-act>span>span{font-size:8px!important;line-height:1.05!important}
+ .tw-skin-thumb>span{height:10px!important;line-height:10px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -2250,7 +2263,7 @@ function twShipFit(){
           act.style.setProperty("grid-template-rows","auto repeat("+rowsN+","+aRow+"px)","important");
           act.querySelectorAll(".tw-ship-act").forEach(function(b){ b.style.setProperty("height",aRow+"px","important"); b.style.setProperty("box-sizing","border-box","important"); });
         }
-        gal.querySelectorAll(".tw-skin-thumb").forEach(function(th){ th.style.setProperty("height",pc?"52px":"60px","important"); var im=th.querySelector("img"); if(im)im.style.setProperty("height",pc?"20px":"24px","important"); });
+        gal.querySelectorAll(".tw-skin-thumb").forEach(function(th){ th.style.setProperty("height",pc?"46px":"60px","important"); var im=th.querySelector("img"); if(im)im.style.setProperty("height",pc?"16px":"24px","important"); });
       }catch(e){}
       if(!window.__twShipFitRO&&window.ResizeObserver){window.__twShipFitRO=new ResizeObserver(function(){twShipFit();});window.__twShipFitRO.observe(gal);}
     }
