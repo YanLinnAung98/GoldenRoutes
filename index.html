@@ -605,7 +605,7 @@ input:focus,select:focus{outline:2px solid rgba(255,217,104,.6)!important;outlin
 #tw-cat-bar button{border:0;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#cfe0f5;font-weight:700;font-size:12.5px;white-space:nowrap}
 #tw-cat-bar button.tw-cat-on{background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#d29a33);color:#2a1c02;box-shadow:0 4px 14px rgba(232,182,76,.45)}
 .tw-cat-hide{display:none!important}
-.tw-market-panel.tw-cat-on .tw-mrow.tw-first-vis{margin-top:48px}
+.tw-market-panel.tw-cat-on .tw-mrow.tw-first-vis{margin-top:58px}
 .tw-price-pct::after{content:attr(data-pct);margin-left:6px;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:middle}
 .tw-pct-cheap::after{background:rgba(74,222,128,.18);color:#4ade80;border:1px solid rgba(74,222,128,.5)}
 .tw-pct-dear::after{background:rgba(248,113,113,.16);color:#f87171;border:1px solid rgba(248,113,113,.5)}
@@ -1340,8 +1340,14 @@ function twMapArcs(){
   // unlocked set from city list rows
   var unlocked={};
   sec.querySelectorAll(".tw-cityrow").forEach(function(r){
-    var t=r.textContent||""; var locked=/a5 5 0 0 1 10 0v2/.test(r.innerHTML||"") || /သော့|Lv\.\s*\d+\s*လို|unlock/i.test(t);
-    for(var j=0;j<TW_CITY_NAMES.length;j++){ if(t.indexOf(TW_CITY_NAMES[j][1])>=0 || t.indexOf(TW_CITY_NAMES[j][2])>=0){ if(!locked) unlocked[TW_CITY_NAMES[j][0]]=true; break; } }
+    var t=r.textContent||""; var locked=/Unlocks|ဖွင့်ရန်|သော့/.test(t);
+    var best=null,bestPos=1e9;
+    for(var j=0;j<TW_CITY_NAMES.length;j++){
+      var p1=t.indexOf(TW_CITY_NAMES[j][1]), p2=t.indexOf(TW_CITY_NAMES[j][2]);
+      var pos=p1>=0?p1:(p2>=0?p2:-1);
+      if(pos>=0 && pos<bestPos){ bestPos=pos; best=TW_CITY_NAMES[j][0]; }
+    }
+    if(best && !locked) unlocked[best]=true;
   });
   // pins: elements inside surface whose text matches a city name (small elements)
   var pins={};
@@ -1353,7 +1359,13 @@ function twMapArcs(){
     for(var k=0;k<TW_CITY_NAMES.length;k++){
       if(t===TW_CITY_NAMES[k][1] || t===TW_CITY_NAMES[k][2] || t.indexOf(TW_CITY_NAMES[k][1])===0 || t.indexOf(TW_CITY_NAMES[k][2])===0){
         var r=el.getBoundingClientRect();
-        if(r.width>0 && r.width<140 && r.height>0 && r.height<80){ pins[TW_CITY_NAMES[k][0]]={x:r.left+r.width/2,y:r.top+r.height/2}; }
+        if(r.width>0 && r.width<160 && r.height>0 && r.height<90){
+          var icon=el.querySelector("svg,img");
+          var cx=r.left+r.width/2, cy=r.top+r.height/2, area=r.width*r.height;
+          if(icon){ var ir=icon.getBoundingClientRect(); if(ir.width>0){ cx=ir.left+ir.width/2; cy=ir.top+ir.height/2; } }
+          var prev=pins[TW_CITY_NAMES[k][0]];
+          if(!prev || area<prev.a) pins[TW_CITY_NAMES[k][0]]={x:cx,y:cy,a:area};
+        }
         break;
       }
     }
@@ -1376,6 +1388,7 @@ function twMapArcs(){
     var mx=(x1+x2)/2, my=(y1+y2)/2 - Math.max(24, Math.hypot(x2-x1,y2-y1)*0.18);
     paths+='<path d="M'+x1+','+y1+' Q'+mx+','+my+' '+x2+','+y2+'"/><circle cx="'+x2+'" cy="'+y2+'" r="3"/>';
   });
+  if(!window.__twArcTimer){ window.__twArcTimer=setInterval(function(){ if(document.querySelector(".tw-map-sec")) twMapArcs(); },140); }
   var inner='<defs><linearGradient id="tw-arc-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98f2b"/><stop offset="0.5" stop-color="#ffd968"/><stop offset="1" stop-color="#c98f2b"/></linearGradient></defs>'+paths;
   if(svg.getAttribute("data-p")!==paths){ svg.innerHTML=inner; svg.setAttribute("data-p",paths); }
 }
