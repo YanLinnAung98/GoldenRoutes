@@ -957,6 +957,22 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .tw-ship-hero{grid-row:2/4!important}
   .tw-ship-row{padding:5px 5px 5px 28px!important}
 }
+
+/* fix46 shipyard fit v6 */
+.anim-scene-in:has(.tw-ship-hero)>section{height:calc(100dvh - 254px)!important}
+.anim-scene-in:has(.tw-ship-hero) .premium-card{display:flex!important;flex-direction:column!important;min-height:0!important}
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child{flex:1 1 auto!important;min-height:0!important}
+.tw-skin-gallery{flex:0 0 auto!important}
+.tw-ship-actions::before{padding:6px!important}
+.tw-ship-act{padding:5px 7px!important}
+.tw-ship-act span,.tw-ship-act small{font-size:9.5px!important}
+.tw-skin-gallery .tw-skin-thumb img{height:36px!important}
+.tw-ship-cards .tw-ship-card img{height:44px!important}
+@media (max-width:1023px){
+  .anim-scene-in:has(.tw-ship-hero)>section{height:calc(100dvh - 200px)!important}
+  .tw-skin-gallery .tw-skin-thumb img{height:24px!important}
+  .tw-ship-cards .tw-ship-card img{height:32px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
