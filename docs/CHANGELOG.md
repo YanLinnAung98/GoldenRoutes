@@ -1,3 +1,8 @@
+## 2026-12-11 — UI Phase 3: battle scenes
+
+- Pirate battles now open with a painted battle scene: a sea battle for ship voyages and a road ambush for car voyages, framed in gold at the top of the battle screen.
+- The scene shakes briefly when a hit lands; Fire / Flee / Pay buttons are larger and easier to tap.
+
 ## 2026-12-11 — UI Phase 2: goods icons, city framing, map route arcs
 
 - Market: every goods row now shows a round golden icon medallion (rice sack, jade, ruby, gold bars, and 11 more).
