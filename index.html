@@ -947,6 +947,16 @@ body:has(.tw-ship-hero){overflow:hidden!important}
 @media (max-height:700px){
   .anim-scene-in:has(.tw-ship-hero)>section{overflow-y:auto!important}
 }
+
+/* fix45 shipyard fit v5 */
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;align-content:start}
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child>p{grid-column:1/3!important}
+.tw-ship-act span,.tw-ship-act small{white-space:normal!important;text-overflow:clip!important;line-height:1.15!important;font-size:10px!important}
+@media (min-width:1024px){
+  .anim-scene-in:has(.tw-ship-hero)>section{grid-template-rows:auto 1fr auto auto auto auto auto!important}
+  .tw-ship-hero{grid-row:2/4!important}
+  .tw-ship-row{padding:5px 5px 5px 28px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
