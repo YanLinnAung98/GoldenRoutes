@@ -605,7 +605,7 @@ input:focus,select:focus{outline:2px solid rgba(255,217,104,.6)!important;outlin
 #tw-cat-bar button{border:0;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#cfe0f5;font-weight:700;font-size:12.5px;white-space:nowrap}
 #tw-cat-bar button.tw-cat-on{background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#d29a33);color:#2a1c02;box-shadow:0 4px 14px rgba(232,182,76,.45)}
 .tw-cat-hide{display:none!important}
-.tw-market-panel.tw-cat-on .tw-mrow:first-of-type{margin-top:48px}
+.tw-market-panel.tw-cat-on .tw-mrow.tw-first-vis{margin-top:48px}
 .tw-price-pct::after{content:attr(data-pct);margin-left:6px;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:middle}
 .tw-pct-cheap::after{background:rgba(74,222,128,.18);color:#4ade80;border:1px solid rgba(74,222,128,.5)}
 .tw-pct-dear::after{background:rgba(248,113,113,.16);color:#f87171;border:1px solid rgba(248,113,113,.5)}
@@ -1244,7 +1244,7 @@ function twMarketCat(){
     var en=(typeof twGetLang==="function" && twGetLang()==="en");
     cats.forEach(function(c){
       var b=document.createElement("button"); b.type="button"; b.textContent=en?c[2]:c[1]; b.setAttribute("data-cat",c[0]);
-      b.addEventListener("click",function(){ window.__twCat=c[0]; twMarketCat(); });
+      b.addEventListener("click",function(){ window.__twCat=c[0]; twMarketCat(); var sc=document.querySelector(".tw-market-panel .tw-mrow"); var anc=sc; while(anc && anc!==document.body){ if(anc.scrollHeight>anc.clientHeight+4 && /(auto|scroll)/.test(getComputedStyle(anc).overflowY)){ anc.scrollTop=0; break; } anc=anc.parentElement; } });
       bar.appendChild(b);
     });
     document.body.appendChild(bar);
@@ -1259,12 +1259,15 @@ function twMarketCat(){
   var cat=window.__twCat||"all";
   var btns=bar.querySelectorAll("button");
   for(var bi=0;bi<btns.length;bi++){ var on=btns[bi].getAttribute("data-cat")===cat; if(on!==btns[bi].classList.contains("tw-cat-on")) btns[bi].classList.toggle("tw-cat-on",on); }
+  var firstVisDone=false;
   rows.forEach(function(row){
     var gid=twGoodOf(row); if(!gid) return;
     var info=TW_GOODS_CAT[gid];
     if(row.getAttribute("data-cat")!==info[0]) row.setAttribute("data-cat",info[0]);
     var hide=(cat!=="all" && info[0]!==cat);
     if(hide!==row.classList.contains("tw-cat-hide")) row.classList.toggle("tw-cat-hide",hide);
+    var isFirst=!hide && !firstVisDone; if(isFirst) firstVisDone=true;
+    if(isFirst!==row.classList.contains("tw-first-vis")) row.classList.toggle("tw-first-vis",isFirst);
     // pct badge vs base price
     var spans=row.querySelectorAll("span,p,div");
     for(var si=0;si<spans.length;si++){
