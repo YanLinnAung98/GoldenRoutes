@@ -1296,6 +1296,19 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
   .tw-ship-actions{grid-template-rows:auto repeat(5,32px)!important}
   .tw-ship-act{height:32px!important}
 }
+
+/* fix66 shipyard internals: border-box 28px actions, tile padding/icon, skin names */
+@media (min-width:1024px){
+  .tw-ship-actions{grid-template-rows:auto repeat(5,28px)!important;gap:4px!important}
+  .tw-ship-act{box-sizing:border-box!important;min-height:0!important;height:28px!important;padding:2px 6px 2px 32px!important;font-size:11.5px!important;line-height:1.15!important}
+  .tw-ship-act span{font-size:8.5px!important;line-height:1.15!important}
+  .tw-ship-act::before{left:7px!important;width:16px!important;height:16px!important}
+  .tw-ship-row{padding:3px 8px 3px 32px!important}
+  .tw-ship-row::before{left:7px!important;width:16px!important;height:16px!important}
+  .tw-ship-row span{font-size:10.5px!important}
+  .tw-ship-row span:last-child{font-size:13px!important;font-weight:800!important}
+  .tw-skin-thumb span{font-size:8.5px!important;height:12px!important;line-height:12px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
