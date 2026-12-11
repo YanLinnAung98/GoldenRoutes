@@ -1036,6 +1036,11 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .anim-scene-in:has(.tw-ship-hero)>section{grid-template-rows:auto auto auto auto auto auto auto!important}
   .tw-ship-hero{min-height:92px!important}
 }
+
+/* fix51 */
+.tw-skin-thumb{height:74px!important}
+.tw-skin-thumb span:first-of-type{white-space:normal!important;line-height:1.1!important}
+@media (max-width:1023px){.tw-skin-thumb{height:64px!important}}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1871,30 +1876,35 @@ function twShipFit(){
   var bot=nav?nav.getBoundingClientRect().top:window.innerHeight;
   var avail=Math.max(320,Math.floor(bot-top-6));
   var pc=window.innerWidth>=1024;
-  var head=sec.querySelector(".tw-ship-head");
+  function setH(el,v){if(el&&el.style.height!==v+"px")el.style.height=v+"px";}
+  setH(sec,avail);
   var hero=sec.querySelector(".tw-ship-hero");
   var card=sec.querySelector(".premium-card");
-  var title=sec.querySelector(".tw-ship-choose-title");
-  var cards=sec.querySelector(".tw-ship-cards");
-  var det=sec.querySelector("details");
-  var btns=sec.querySelectorAll(":scope > button");
-  function h(el){return el?el.getBoundingClientRect().height:0;}
-  var fixed=h(head)+h(title)+h(cards)+(pc?Math.max(h(det),h(btns[0])+h(btns[1])+6):h(det)+Math.max(h(btns[0]),h(btns[1])))+30;
-  var mid=Math.max(150,avail-fixed);
-  var sig=avail+":"+Math.round(mid)+":"+(pc?"pc":"ph");
-  if(sec.getAttribute("data-fit")===sig)return;
-  sec.setAttribute("data-fit",sig);
-  sec.style.height=avail+"px";
-  var heroH=pc?mid:Math.max(92,Math.round(mid*0.3));
-  var cardH=pc?mid:Math.max(150,mid-heroH);
-  if(hero)hero.style.height=heroH+"px";
+  var heroH,cardH;
+  if(pc){
+    var rows=getComputedStyle(sec).gridTemplateRows.split(" ").map(function(x){return parseFloat(x)||0;});
+    var row2=rows.length>1?rows[1]:300;
+    heroH=cardH=Math.max(150,Math.round(row2));
+  }else{
+    var head=sec.querySelector(".tw-ship-head");
+    var title=sec.querySelector(".tw-ship-choose-title");
+    var cards=sec.querySelector(".tw-ship-cards");
+    var det=sec.querySelector("details");
+    var btns=sec.querySelectorAll(":scope > button");
+    function h(el){return el?el.getBoundingClientRect().height:0;}
+    var fixed=h(head)+h(title)+h(cards)+h(det)+Math.max(h(btns[0]),h(btns[1]))+42;
+    var mid=Math.max(200,avail-fixed);
+    heroH=Math.max(92,Math.round(mid*0.3));
+    cardH=Math.max(150,mid-heroH);
+  }
+  setH(hero,heroH);
+  setH(card,cardH);
   if(card){
-    card.style.height=cardH+"px";
     var gal=card.querySelector(".tw-skin-gallery");
     var inner=card.querySelector(":scope > div:first-child");
     if(inner&&gal){
-      var ih=Math.max(80,cardH-gal.getBoundingClientRect().height-24);
-      inner.style.height=ih+"px";
+      var ih=Math.max(90,cardH-Math.round(gal.getBoundingClientRect().height)-22);
+      setH(inner,ih);
     }
   }
 }
