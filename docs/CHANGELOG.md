@@ -1,3 +1,14 @@
+## 2026-12-11 — UI Phase 2: goods icons, city framing, map route arcs
+
+- Market: every goods row now shows a round golden icon medallion (rice sack, jade, ruby, gold bars, and 11 more).
+- City scenes get an elegant gold frame with a thin inner gold line; building taps and labels unchanged.
+- Map: golden curved route arcs connect your current city to every unlocked city, following the pins as you zoom and pan, clipped neatly at the map edge.
+
+## 2026-12-11 — UI Phase 1: market filters + glass screens
+
+- Market: new floating category filter (All / Food / Gems / Luxury / Materials) and price badges showing how far each price sits from its base price (green = cheaper, red = dearer).
+- Bank, Missions, Profile and Shipyard screens restyled in navy glass with gold accents, matching the floating top HUD and bottom navigation.
+
 ## 2026-12-11 — Half-price refunds, natural crew, design polish
 
 - New "Cannon −1" action: selling a cannon refunds half of its purchase price (refund shown on the button). Dismissing crew refunds 1,500 kyat (half the hire cost).
