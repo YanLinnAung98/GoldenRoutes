@@ -2200,7 +2200,7 @@ function twShipFit(){
     function h(el){return el?el.getBoundingClientRect().height:0;}
     var fixed=h(head)+h(title)+h(cards)+h(det)+Math.max(h(btns[0]),h(btns[1]))+42;
     var mid=Math.max(200,avail-fixed);
-    heroH=Math.min(84,Math.max(56,Math.round(mid*0.18)));
+    heroH=Math.min(64,Math.max(52,Math.round(mid*0.16)));
     cardH=Math.max(150,mid-heroH);
   }
   setH(hero,heroH);
@@ -2213,6 +2213,31 @@ function twShipFit(){
       galH=Math.max(60,Math.min(galH,150));
       var ih=Math.max(pc?160:140,cardH-galH-22);
       setH(inner,ih);
+      try{
+        var iTop=inner.getBoundingClientRect().top;
+        var gTop=gal.getBoundingClientRect().top;
+        var ih2=Math.max(120,Math.round(gTop-iTop-6));
+        if(Math.abs(ih2-ih)>2){ setH(inner,ih2); ih=ih2; }
+        var wrap=inner.querySelector(".tw-ship-tiles")||inner.querySelector(".grid-cols-2");
+        var det=inner.children[0];
+        var act=inner.children[1];
+        if(pc&&wrap&&det){
+          var headEl=det.children[0]; var dailyEl=det.children[det.children.length-1];
+          var dh=det.getBoundingClientRect().height;
+          var used=(headEl?headEl.getBoundingClientRect().height:0)+(dailyEl&&dailyEl!==headEl?dailyEl.getBoundingClientRect().height:0)+16;
+          var tRow=Math.max(30,Math.min(48,Math.floor((dh-used)/3)));
+          wrap.style.setProperty("grid-template-rows","repeat(3,"+tRow+"px)","important");
+          wrap.querySelectorAll(".tw-ship-row").forEach(function(t){ t.style.setProperty("height",tRow+"px","important"); });
+        }
+        if(act){
+          var rowsN=4;
+          var availA=ih-25-4-(rowsN*4);
+          var aRow=Math.max(24,Math.min(34,Math.floor(availA/rowsN)));
+          act.style.setProperty("grid-template-rows","auto repeat("+rowsN+","+aRow+"px)","important");
+          act.querySelectorAll(".tw-ship-act").forEach(function(b){ b.style.setProperty("height",aRow+"px","important"); b.style.setProperty("box-sizing","border-box","important"); });
+        }
+        gal.querySelectorAll(".tw-skin-thumb img").forEach(function(im){ im.style.setProperty("height",pc?"20px":"24px","important"); });
+      }catch(e){}
       if(!window.__twShipFitRO&&window.ResizeObserver){window.__twShipFitRO=new ResizeObserver(function(){twShipFit();});window.__twShipFitRO.observe(gal);}
     }
   }
