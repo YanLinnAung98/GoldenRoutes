@@ -1054,6 +1054,40 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child>p:first-child{grid-column:1/6!important}
   .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child>p:last-child{grid-column:1/6!important}
 }
+
+/* fix53 travel map + phone compression */
+section.flex.h-full>div.relative.flex-1{min-height:46dvh!important}
+.tw-battle>div.relative{min-height:300px!important}
+@media (max-width:1023px){
+  .anim-scene-in:has(.tw-ship-hero)>section{row-gap:4px!important}
+  .tw-ship-head{padding:2px 0!important}
+  .tw-ship-choose-title{font-size:15px!important;margin:2px 0!important}
+  .tw-ship-cards .tw-ship-card{padding:4px 2px!important}
+  .tw-ship-cards .tw-ship-card img{height:26px!important}
+  .tw-skin-thumb{height:56px!important}
+  .tw-skin-thumb img{height:22px!important}
+  .tw-skin-gallery .tw-skin-thumb span{font-size:8px!important}
+  .tw-ship-row{padding:3px 2px!important}
+  .tw-ship-act{padding:3px 4px!important}
+  .tw-ship-act span,.tw-ship-act small{font-size:8.5px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  .anim-scene-in:has(.tw-ship-hero)>section>button{padding:4px!important;font-size:12px!important}
+  .anim-scene-in:has(.tw-ship-hero)>section>details{padding:4px!important}
+  .tw-va-stage{left:66%!important}
+}
+
+/* fix54 details wrapper + actions grid */
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;grid-template-rows:none!important}
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child>div{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;flex:1 1 auto!important;min-height:0!important;gap:5px!important}
+.tw-ship-row{height:auto!important}
+.tw-ship-actions{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto repeat(5,minmax(0,1fr))!important;height:100%!important}
+.tw-ship-actions::before{grid-column:1/3!important}
+.tw-ship-actions>button:first-of-type{grid-column:1/3!important}
+@media (max-width:1023px){
+  .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child>div{grid-template-columns:repeat(5,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+  .tw-ship-actions{grid-template-columns:1fr 1fr 1fr!important;grid-template-rows:auto repeat(4,minmax(0,1fr))!important}
+  .tw-ship-actions::before{grid-column:1/4!important}
+  .tw-ship-actions>button:first-of-type{grid-column:1/4!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1748,7 +1782,7 @@ function twMapArcs(){
   // unlocked set from city list rows
   var unlocked={};
   sec.querySelectorAll(".tw-cityrow").forEach(function(r){
-    var t=r.textContent||""; var locked=/Unlocks|ဖွင့်ရန်|သော့/.test(t);
+    var t=r.textContent||""; var locked=/ပွင့်မည်|Unlocks|ဖွင့်ရန်|သော့/.test(t);
     var best=null,bestPos=1e9;
     for(var j=0;j<TW_CITY_NAMES.length;j++){
       var p1=t.indexOf(TW_CITY_NAMES[j][1]), p2=t.indexOf(TW_CITY_NAMES[j][2]);
@@ -1907,7 +1941,7 @@ function twShipFit(){
     function h(el){return el?el.getBoundingClientRect().height:0;}
     var fixed=h(head)+h(title)+h(cards)+h(det)+Math.max(h(btns[0]),h(btns[1]))+42;
     var mid=Math.max(200,avail-fixed);
-    heroH=Math.max(92,Math.round(mid*0.3));
+    heroH=Math.min(110,Math.max(64,Math.round(mid*0.22)));
     cardH=Math.max(150,mid-heroH);
   }
   setH(hero,heroH);
@@ -1922,6 +1956,7 @@ function twShipFit(){
   }
 }
 if(!window.__twShipFitHook){window.__twShipFitHook=true;window.addEventListener("resize",function(){twShipFit();});}
+if(!window.__twShipFitTick){window.__twShipFitTick=true;setInterval(function(){if(document.querySelector('.tw-ship-screen'))twShipFit();},900);}
 
 function twPolish(){
   try{
