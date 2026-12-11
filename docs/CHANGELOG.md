@@ -1,3 +1,8 @@
+## 2026-12-11 — Map scroll fix + vehicle entrance animations
+
+- Map: scrolling the city list no longer scrolls the whole screen; city names are bright and readable; wider list column on PC.
+- Vehicles now arrive with motion: the truck drives in and idles with exhaust smoke, the ship sails in and bobs on the water with reflection and ripples, the plane flies in nose-first and hovers — in both the shipyard and the vehicle selection screen, grounded in their scenes.
+
 ## 2026-12-11 — Shipyard preview fix + whole-game bug hunt
 
 - Shipyard scene now follows the selected/previewed vehicle (Car → truck scene, Plane → plane scene, Ship → ship scene) in both Myanmar and English; the CURRENT VEHICLE pill shows only for the current vehicle and sits fully inside the scene.
