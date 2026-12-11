@@ -555,8 +555,11 @@ input:focus,select:focus{outline:2px solid rgba(255,217,104,.6)!important;outlin
 .tw-label-pill{text-shadow:0 1px 2px rgba(0,0,0,.5)}
 
 /* fix27: contrast polish */
-:root{--dim:#b9cbe4}
-.premium-card .text-\[var\(--dim\)\]{color:#c3d4ec!important}
+@media (prefers-color-scheme:dark){:root{--dim:#b9cbe4}.premium-card .text-\[var\(--dim\)\]{color:#c3d4ec!important}}
+@media (prefers-color-scheme:light){:root{--dim:#3f5468}}
+.tw-city-sec span[role="img"]{background:rgba(4,18,36,.62)!important;border-radius:999px;padding:3px 9px}
+.tw-city-sec span[role="img"] span{color:#b8f5d2!important}
+.premium-hero .rounded-full{color:#5f3a00!important}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
