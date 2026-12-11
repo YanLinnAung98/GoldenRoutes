@@ -2235,8 +2235,9 @@ function twShipFit(){
   }
   setH(hero,heroH);
   setH(card,cardH);
-  if(pc&&card&&title){
-    var tTop=title.getBoundingClientRect().top;
+  var titleEl=pc?sec.querySelector(".tw-ship-choose-title"):title;
+  if(pc&&card&&titleEl){
+    var tTop=titleEl.getBoundingClientRect().top;
     var cTop=card.getBoundingClientRect().top;
     var avail2=Math.round(tTop-cTop-8);
     if(avail2>cardH+4){ cardH=avail2; setH(card,cardH); setH(hero,cardH); }
@@ -2269,9 +2270,9 @@ function twShipFit(){
           var rowsN=4;
           var availA=ih-54;
           var aRow=Math.max(24,Math.min(28,Math.floor(availA/rowsN)));
-          act.style.setProperty("gap","3px","important");
+          act.style.setProperty("gap","3px","important"); act.style.setProperty("row-gap","3px","important");
           act.style.setProperty("grid-template-rows","auto repeat("+rowsN+","+aRow+"px)","important");
-          act.querySelectorAll(".tw-ship-act").forEach(function(b){ b.style.setProperty("height",aRow+"px","important"); b.style.setProperty("box-sizing","border-box","important"); });
+          act.querySelectorAll(".tw-ship-act").forEach(function(b){ b.style.setProperty("height",aRow+"px","important"); b.style.setProperty("box-sizing","border-box","important"); var sp=b.querySelector("span"); if(sp){ sp.style.setProperty("white-space","nowrap","important"); var ss=sp.querySelector("span"); if(ss){ ss.style.setProperty("white-space","nowrap","important"); ss.style.setProperty("overflow","hidden","important"); ss.style.setProperty("text-overflow","ellipsis","important"); } } });
         }
         gal.querySelectorAll(".tw-skin-thumb").forEach(function(th){ th.style.setProperty("height",pc?"54px":"60px","important"); var im=th.querySelector("img"); if(im)im.style.setProperty("height",pc?"16px":"24px","important"); });
       }catch(e){}
