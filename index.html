@@ -1230,6 +1230,18 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 /* fix61 shipyard row2 budget */
 @media (min-width:1024px){.tw-ship-screen{grid-template-rows:auto 1fr auto auto auto!important}}
 .tw-ship-screen .premium-card>div:first-child{flex:1 1 auto!important;min-height:0!important}
+
+/* fix62 shipyard inner widths + actions fit + assets panel */
+.tw-ship-screen .premium-card>div:first-child>div:first-child{flex:1.08 1 0!important;min-width:0!important}
+.tw-ship-screen .premium-card>div:first-child>div:last-child{flex:0.92 1 0!important;min-width:0!important}
+.tw-ship-act[data-kind="current"]{display:none!important}
+.tw-ship-act[data-kind="buy"]{grid-column:1/-1!important}
+.tw-ship-actions{gap:5px!important}
+.tw-ship-act{padding:4px 6px!important;font-size:12px!important;line-height:1.25!important}
+.tw-ship-act span{font-size:9px!important}
+.tw-ship-actions::before{padding:3px 8px!important;font-size:11px!important}
+.tw-skin-thumb img{height:30px!important}
+#tw-assets-panel{z-index:80!important;min-height:120px}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1736,7 +1748,9 @@ function twShipyard(){
       if(!root.contains(b))return;
       var t=b.textContent||"";
       var kind=null;
-      if(/Skin ဝယ်မည်|Buy skin|Skin အကုန်ပိုင်ပြီး|All skins owned/.test(t))kind="skinbuy";
+      if(/လက်ရှိယာဉ်|Current vehicle/.test(t))kind="current";
+      else if(/ဝယ်မည်|Buy/.test(t)&&!/Skin/.test(t))kind="buy";
+      else if(/Skin ဝယ်မည်|Buy skin|Skin အကုန်ပိုင်ပြီး|All skins owned/.test(t))kind="skinbuy";
       else if(/Skin ပြောင်းမည်|Change skin/.test(t))kind="skincycle";
       else if(/ပြင်မည်|Repair/.test(t))kind="repair";
       else if(/တင်ခန်း \+|Upgrade hold|Expand/.test(t))kind="hold";
@@ -2272,8 +2286,9 @@ function twPlayerLayer(){
   if(window.__twSfx)window.__twSfx("open");
 }
 function twAssetsPanel(){
-  var rankBtn=[...document.querySelectorAll("button")].find(function(b){return /အဆင့်ဇယား|ကိုယ့်အဆင့်/.test(b.textContent);});
+  var rankBtn=[...document.querySelectorAll("button")].find(function(b){return /အဆင့်ဇယား|ကိုယ့်အဆင့်|Ranking/.test(b.textContent);});
   var sec=rankBtn?rankBtn.closest("section"):null;
+  if(!sec){ var secs=document.querySelectorAll("section"); for(var si=0;si<secs.length;si++){ if(/^Profile/.test(secs[si].textContent.trim())){sec=secs[si];break;} } }
   var panel=document.getElementById("tw-assets-panel");
   if(!sec){ if(panel)panel.style.display="none"; return; }
   if(!sec.classList.contains("tw-profile-sec"))sec.classList.add("tw-profile-sec");
