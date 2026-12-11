@@ -1,3 +1,9 @@
+## 2026-12-11 — Half-price refunds, natural crew, design polish
+
+- New "Cannon −1" action: selling a cannon refunds half of its purchase price (refund shown on the button). Dismissing crew refunds 1,500 kyat (half the hire cost).
+- Crew figures redrawn in the ship's painterly style and placed naturally on deck / on the ground; cannons sit on the deck rail.
+- Whole-game design polish: unified navy/gold panels, buttons and cards with soft shadows, plus theme-aware text contrast fixes.
+
 ## 2026-12-11 — Bigger vehicles + upgrade visuals
 
 - Shipyard vehicles are bigger and centered in their scenes with natural grounding (shadow, warm halo, water reflection).
