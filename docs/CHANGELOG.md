@@ -1,3 +1,9 @@
+## 2026-12-11 — Shipyard preview fix + whole-game bug hunt
+
+- Shipyard scene now follows the selected/previewed vehicle (Car → truck scene, Plane → plane scene, Ship → ship scene) in both Myanmar and English; the CURRENT VEHICLE pill shows only for the current vehicle and sits fully inside the scene.
+- Fixed English vehicle detection (concatenated card text), market duplicate product names, warehouse/business heading contrast, holdings sentence, map city-list readability, travel panel visibility and "1 day" grammar, settings dialog layout, card label wrapping, and funds-message overlap/contrast.
+- Full-game screenshot bug hunt across all screens; final checks pass live on PC.
+
 ## 2026-12-11 — Vehicle hero fix and business bottom sheet
 
 - Vehicle selection: selecting the Car no longer shows a second vehicle image over the scene; the scene and info chip always match the selected vehicle (Car / Ship / Plane).
