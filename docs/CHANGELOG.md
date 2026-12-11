@@ -1,3 +1,9 @@
+## fix65–82 (2026-12-12)
+- Shipyard one-screen fit completed on PC (10/10): details tiles, all actions incl. Crew −/+ side by side, skin gallery readable; shipyard footer buttons removed (New Game moved to the Player Layer).
+- Cinematic vehicle selection: full-screen scene per vehicle, large animated vehicle left-of-center, vertical card rail on the right.
+- Departure transition: buttons slide away, then a video of the vehicle traveling into the city (car and ship), fading into the game.
+- Phone fixes: resume goes straight into the game, city scene fills the screen with aligned building taps, phone shipyard fits one screen.
+
 ## 2026-12-11 — Shipyard true no-scroll (fix42)
 
 - Shipyard now fits one viewport without scrolling on phone and PC (fixed-height flex layout; podium stage flexes, gallery and choose cards always visible, sprite clipped to the podium).
