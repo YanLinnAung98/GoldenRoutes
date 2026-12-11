@@ -994,6 +994,23 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .tw-ship-actions>div{grid-column:1/4!important}
   .tw-skin-gallery .tw-skin-thumb img{height:24px!important}
 }
+
+/* fix48 shipyard fit v8: shrink-safe */
+.anim-scene-in:has(.tw-ship-hero) .premium-card{min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-rows:repeat(3,minmax(0,1fr)) auto!important;min-height:0!important;overflow:hidden!important}
+.tw-ship-row{overflow:hidden!important;min-height:0!important}
+.tw-ship-actions{min-height:0!important;overflow:hidden!important}
+.tw-ship-act{min-height:0!important}
+@media (min-width:1024px){
+  .anim-scene-in:has(.tw-ship-hero)>section{grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto!important}
+  .tw-ship-hero{min-height:0!important}
+}
+@media (max-width:1023px){
+  .anim-scene-in:has(.tw-ship-hero)>section{grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto!important}
+  .tw-ship-hero{min-height:76px!important}
+  .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-rows:minmax(0,1fr) auto!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1819,6 +1836,19 @@ function twSfxHooks(){
 }
 if(!window.__twShipScrollHook){window.__twShipScrollHook=true;document.addEventListener("scroll",function(){if(window.__twShipScrollRaf)return;window.__twShipScrollRaf=true;requestAnimationFrame(function(){window.__twShipScrollRaf=false;if(document.querySelector(".tw-ship-hero"))twShipyard();});},true);}
 
+
+function twShipFit(){
+  var sec=document.querySelector(".tw-ship-screen");
+  if(!sec)return;
+  var hud=document.querySelector("header.hud-bar");
+  var nav=document.querySelector("nav.nav-bar");
+  var top=hud?hud.getBoundingClientRect().bottom:0;
+  var bot=nav?nav.getBoundingClientRect().top:window.innerHeight;
+  var avail=Math.max(320,Math.floor(bot-top-6));
+  if(sec.getAttribute("data-fit")!==String(avail)){sec.setAttribute("data-fit",String(avail));sec.style.height=avail+"px";}
+}
+if(!window.__twShipFitHook){window.__twShipFitHook=true;window.addEventListener("resize",function(){twShipFit();});}
+
 function twPolish(){
   try{
     document.querySelectorAll(".premium-card.max-w-md").forEach(function(mc){ if(mc.parentElement)mc.parentElement.classList.add("tw-settings-wrap"); });
@@ -2048,7 +2078,7 @@ function signinVisible(){
   return false;
 }
 var obs=new MutationObserver(function(){
-  injectGear(); twPcSide(); twVehicleScreen(); twShipyard(); twBattle(); twPolish(); twShipyard(); twUiTag(); twCashWatch(); twScreenTags(); twMarketCat(); twMapArcs(); twBattleScene(); twSkinPreview(); twSfxHooks();
+  injectGear(); twPcSide(); twVehicleScreen(); twShipyard(); twBattle(); twPolish(); twShipyard(); twUiTag(); twCashWatch(); twScreenTags(); twMarketCat(); twMapArcs(); twBattleScene(); twSkinPreview(); twSfxHooks(); twShipFit();
   if(!transitioning&&document.getElementById("tw-entry").style.display==="none"&&signinVisible()){showEntry()}
 });
 function twEntryLabels(){
