@@ -1,3 +1,17 @@
+## 2026-12-11 — Vehicle hero fix and business bottom sheet
+
+- Vehicle selection: selecting the Car no longer shows a second vehicle image over the scene; the scene and info chip always match the selected vehicle (Car / Ship / Plane).
+- Business and Warehouse sheets on phones are now proper bottom sheets: anchored to the bottom, full width, with a sticky header and safe-area padding.
+
+## 2026-12-11 — Professional phone polish
+
+- Top bar: avatar shield and pill icons restored to clean sizes; compact bar kept, stat labels fully readable.
+- City scene now fills the screen height down to the bottom navigation; festival banner wraps fully and is never overlapped by building labels.
+- Market: filter chips fully readable (2×2 on phones); sheet fills 88% of screen height; first goods row fully visible with controls.
+- Map on phones: map on top at a fixed height with the city list full-width below; terrain, pins, and zoom render correctly.
+- Business sheet header no longer clipped; card subtitles wrap instead of truncating.
+- Vehicle panel corners cleaned; RECOMMENDED ribbon sits inside the ship card.
+
 # Changelog
 
 ## 2026-12-10
