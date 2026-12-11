@@ -1280,6 +1280,22 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
   .tw-ship-actions{grid-template-rows:auto repeat(4,30px)!important}
   .tw-ship-act{height:30px!important;overflow:hidden!important}
 }
+
+/* fix65 PC shipyard height gains: cards/gallery compact, tiles two-line, actions 32px */
+@media (min-width:1024px){
+  .tw-ship-card{padding:8px 6px!important}
+  .tw-ship-card img{height:34px!important}
+  .tw-ship-screen .premium-card{padding:10px 12px!important}
+  .tw-skin-gallery h3,.tw-skin-gallery p{margin:2px 0!important}
+  .tw-skin-thumb{padding:4px 3px!important}
+  .tw-skin-thumb img{height:24px!important}
+  .tw-skin-thumb span{font-size:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+  .tw-ship-screen .premium-card>div:first-child>div:first-child>div{flex:none!important}
+  .tw-ship-row{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:1px!important;padding:4px 8px!important}
+  .tw-ship-row span{white-space:nowrap!important;line-height:1.25!important}
+  .tw-ship-actions{grid-template-rows:auto repeat(5,32px)!important}
+  .tw-ship-act{height:32px!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
