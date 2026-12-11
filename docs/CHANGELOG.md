@@ -1,3 +1,8 @@
+## 2026-12-11 — Bigger vehicles + upgrade visuals
+
+- Shipyard vehicles are bigger and centered in their scenes with natural grounding (shadow, warm halo, water reflection).
+- Upgrades now change the vehicle's look: Cannon +1 adds a visible cannon with a golden ring-and-sparkle animation, Hull +25 adds a bronze/silver/gold trim band, Hold +10 adds crate stacks, Crew +1 adds crew figures; damaged hulls smoke until repaired.
+
 ## 2026-12-11 — Map scroll fix + vehicle entrance animations
 
 - Map: scrolling the city list no longer scrolls the whole screen; city names are bright and readable; wider list column on PC.
