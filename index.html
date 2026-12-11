@@ -1891,8 +1891,8 @@ function twShipyard(){
       else if(/ကိုယ်ထည် \+|Reinforce/.test(t))kind="reinforce";
       else if(/လက်နက် −1|Cannon −1/.test(t))kind="cannonsell";
        else if(/လက်နက်|အမြောက်|Cannon|Weapon/.test(t))kind="cannon";
-      else if(/အဖွဲ့သား \+1|Hire/.test(t))kind="hire";
-      else if(/အဖွဲ့သား −1|အဖွဲ့သား -1|Dismiss/.test(t))kind="dismiss";
+      else if(/အဖွဲ့သား \+1|Hire|Crew\s*\+\s*1/.test(t))kind="hire";
+      else if(/အဖွဲ့သား −1|အဖွဲ့သား -1|Dismiss|Crew\s*[−-]\s*1/.test(t))kind="dismiss";
       if(kind){ b.classList.add("tw-ship-act"); b.setAttribute("data-kind",kind); if(!actParent)actParent=b.parentElement; }
     });
     if(actParent)actParent.classList.add("tw-ship-actions");
