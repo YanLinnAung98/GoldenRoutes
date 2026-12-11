@@ -1,3 +1,9 @@
+## 2026-12-11 — Vehicle skins
+
+- Every vehicle now has 5 skins: the standard look plus four purchasable designs, from teak-and-gold trim up to a fully gilded Golden Royal edition.
+- Buy skins in the Shipyard (ship 15,000–180,000 kyat, car 8,000–90,000, plane 60,000–600,000); owned skins are saved per vehicle and can be swapped any time with Change skin.
+- Cannons, crates, crew and hull trim still show on top of your chosen skin.
+
 ## 2026-12-11 — UI Phase 3: battle scenes
 
 - Pirate battles now open with a painted battle scene: a sea battle for ship voyages and a road ambush for car voyages, framed in gold at the top of the battle screen.
