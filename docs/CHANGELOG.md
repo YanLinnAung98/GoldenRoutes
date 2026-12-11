@@ -1,3 +1,12 @@
+## 2026-12-11 — Shipyard true no-scroll (fix42)
+
+- Shipyard now fits one viewport without scrolling on phone and PC (fixed-height flex layout; podium stage flexes, gallery and choose cards always visible, sprite clipped to the podium).
+
+## 2026-12-11 — Shipyard no-scroll fix + professional SFX (fix41)
+
+- Fixed the Shipyard layout so the whole screen fits one viewport without scrolling on phone and PC (skin gallery is a proper 5-thumbnail row; sprite stays on the podium).
+- Professional sound effects: layered synthesized SFX (coin clinks, cash register, upgrade/skin sparkle chimes, cannon boom, pirate sting, ship horn, arrival bell, mission/level fanfares, UI ticks and whooshes) with reverb and compression, following the game's sound on/off and volume settings. All synthesized in code — the game stays a single offline file.
+
 ## 2026-12-11 — Podium vehicle layer (fix40)
 
 - Vehicle layer redesigned to Yan's chosen "Podium" design: vehicles stand on a glowing golden podium stage (navy backdrop with golden rings) on both the vehicle-selection screen and the Shipyard.
