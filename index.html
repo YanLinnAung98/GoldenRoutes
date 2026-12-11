@@ -1335,6 +1335,12 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 .tw-ship-actions::before{height:18px!important;line-height:15px!important}
 .tw-ship-act{align-items:center!important}
 .tw-ship-act>span{margin:0!important;padding:0!important;display:block!important}
+
+/* fix70 shipyard internals v5 */
+.tw-ship-actions>p{margin:0!important;font-size:12px!important;line-height:14px!important}
+.tw-ship-act{padding-left:24px!important}
+.tw-ship-act::before{left:5px!important;width:14px!important;height:14px!important}
+.tw-ship-act>span{font-size:10.5px!important;white-space:nowrap!important;overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -2232,14 +2238,15 @@ function twShipFit(){
           var dailyEl=det.children[det.children.length-1];
           var wTop=wrap.getBoundingClientRect().top;
           var dTop=dailyEl?dailyEl.getBoundingClientRect().top:(wTop+120);
-          var tRow=Math.max(28,Math.min(44,Math.floor((dTop-wTop-10)/3)));
+          var tRow=Math.max(28,Math.min(44,Math.floor((dTop-wTop-16)/3)));
           wrap.style.setProperty("grid-template-rows","repeat(3,"+tRow+"px)","important");
           wrap.querySelectorAll(".tw-ship-row").forEach(function(t){ t.style.setProperty("height",tRow+"px","important"); });
         }
         if(act){
           var rowsN=4;
-          var availA=ih-42-(rowsN*3);
-          var aRow=Math.max(24,Math.min(30,Math.floor(availA/rowsN)));
+          var availA=ih-54;
+          var aRow=Math.max(24,Math.min(28,Math.floor(availA/rowsN)));
+          act.style.setProperty("gap","3px","important");
           act.style.setProperty("grid-template-rows","auto repeat("+rowsN+","+aRow+"px)","important");
           act.querySelectorAll(".tw-ship-act").forEach(function(b){ b.style.setProperty("height",aRow+"px","important"); b.style.setProperty("box-sizing","border-box","important"); });
         }
