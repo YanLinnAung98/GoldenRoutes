@@ -1011,6 +1011,22 @@ body:has(.tw-ship-hero){overflow:hidden!important}
   .tw-ship-hero{min-height:76px!important}
   .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-rows:minmax(0,1fr) auto!important}
 }
+
+/* fix49 measured fit */
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child{flex:none!important;height:auto}
+.anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-rows:repeat(3,minmax(0,1fr)) auto!important;height:100%!important}
+.tw-ship-row{padding:4px 4px 4px 26px!important}
+.tw-ship-row span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block}
+.tw-ship-actions{height:100%!important;grid-template-rows:auto repeat(4,minmax(0,1fr))!important}
+.tw-skin-thumb{height:64px!important;overflow:hidden!important}
+.tw-skin-thumb span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tw-market-panel{width:min(720px,94vw)!important}
+.tw-sheet{max-height:calc(100dvh - 210px)!important}
+@media (max-width:1023px){
+  .tw-skin-thumb{height:56px!important}
+  .anim-scene-in:has(.tw-ship-hero) .premium-card>div:first-child>div:first-child{grid-template-rows:minmax(0,1fr) auto!important}
+  .tw-ship-actions{grid-template-rows:auto repeat(3,minmax(0,1fr))!important}
+}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 
 /* ===== contrast & readability fixes ===== */
@@ -1797,7 +1813,7 @@ function twSkinPreview(){
   var scr=document.querySelector(".tw-veh-screen");
   var bar=document.getElementById("tw-skin-preview");
   if(!scr){ if(bar)bar.style.display="none"; return; }
-  var key=window.__twVehKey||"ship";
+  var sel=scr.querySelector("[aria-pressed=\"true\"]"); var key=window.__twVehKey||"ship"; if(sel){var st=sel.textContent||""; if(/သင်္ဘော|Ship/.test(st))key="ship"; else if(/လေယာဉ်|Plane/.test(st))key="plane"; else if(/ကား|Car(?![a-zA-Z])/.test(st))key="car";}
   if(!bar){ bar=document.createElement("div"); bar.id="tw-skin-preview"; document.body.appendChild(bar); }
   var panel=scr.querySelector(".tw-veh-panel")||scr.lastElementChild;
   if(panel){ var pr=panel.getBoundingClientRect(); bar.style.left=pr.left+"px"; bar.style.width=pr.width+"px"; bar.style.top=(pr.top-66)+"px"; }
@@ -1845,7 +1861,31 @@ function twShipFit(){
   var top=hud?hud.getBoundingClientRect().bottom:0;
   var bot=nav?nav.getBoundingClientRect().top:window.innerHeight;
   var avail=Math.max(320,Math.floor(bot-top-6));
-  if(sec.getAttribute("data-fit")!==String(avail)){sec.setAttribute("data-fit",String(avail));sec.style.height=avail+"px";}
+  var pc=window.innerWidth>=1024;
+  var head=sec.querySelector(".tw-ship-head");
+  var hero=sec.querySelector(".tw-ship-hero");
+  var card=sec.querySelector(".premium-card");
+  var title=sec.querySelector(".tw-ship-choose-title");
+  var cards=sec.querySelector(".tw-ship-cards");
+  var det=sec.querySelector("details");
+  var btns=sec.querySelectorAll(":scope > button");
+  function h(el){return el?el.getBoundingClientRect().height:0;}
+  var fixed=h(head)+h(title)+h(cards)+(pc?Math.max(h(det),h(btns[0])+h(btns[1])+6):h(det)+Math.max(h(btns[0]),h(btns[1])))+30;
+  var mid=Math.max(150,avail-fixed);
+  var sig=avail+":"+Math.round(mid)+":"+(pc?"pc":"ph");
+  if(sec.getAttribute("data-fit")===sig)return;
+  sec.setAttribute("data-fit",sig);
+  sec.style.height=avail+"px";
+  if(hero)hero.style.height=mid+"px";
+  if(card){
+    card.style.height=mid+"px";
+    var gal=card.querySelector(".tw-skin-gallery");
+    var inner=card.querySelector(":scope > div:first-child");
+    if(inner&&gal){
+      var ih=Math.max(80,mid-gal.getBoundingClientRect().height-24);
+      inner.style.height=ih+"px";
+    }
+  }
 }
 if(!window.__twShipFitHook){window.__twShipFitHook=true;window.addEventListener("resize",function(){twShipFit();});}
 
