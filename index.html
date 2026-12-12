@@ -1838,6 +1838,12 @@ html,body{background:#04122a!important}
  .hud-bar,.nav-bar{background-size:auto 100%!important;background-repeat:no-repeat!important;background-position:center!important;background-color:rgba(6,24,52,.92)!important}
 }
 </style>
+<style>
+/* fix102 compass overlap + bar alignment */
+.nav-bar .compass-btn svg{display:none!important}
+.nav-bar .compass-btn{background:transparent!important;border:none!important;box-shadow:none!important}
+</style>
+
 
 
 
@@ -2819,7 +2825,9 @@ function twExactFit(){ var hud=document.querySelector("header.hud-bar"); var nav
   var inner=sec.firstElementChild; if(inner){ var W=window.innerWidth,H=window.innerHeight; var ratio=(W/H>1.05)?1.7778:0.5625;
    var iw=Math.max(W,H*ratio), ih=iw/ratio; if(ih<H){ih=H;iw=ih*ratio;}
    inner.style.setProperty("width",iw+"px","important"); inner.style.setProperty("height",ih+"px","important");
-   inner.style.setProperty("left",((W-iw)/2)+"px","important"); inner.style.setProperty("top",((H-ih)/2)+"px","important");
+   var hudB=hud.getBoundingClientRect().bottom, navT=nav.getBoundingClientRect().top;
+   inner.style.setProperty("left",((W-iw)/2)+"px","important");
+   inner.style.setProperty("top",Math.min(0,Math.max(H-ih,(hudB+navT)/2-ih/2))+"px","important");
    inner.style.setProperty("right","auto","important"); inner.style.setProperty("bottom","auto","important"); } } }
 function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); twShipHeroBg(); twExactFit(); }
 function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
