@@ -1784,6 +1784,15 @@ html,body{width:100%;height:100dvh;overflow:hidden}
  .nav-bar .compass-btn svg{width:36px!important;height:36px!important}
 }
 </style>
+<style>
+/* fix91 exact fill between bars + panel inset */
+[data-hatch-one-screen]>div{display:flex!important;flex-direction:column!important;height:100dvh!important;padding-bottom:0!important}
+.anim-scene-in{flex:1 1 auto!important;min-height:0!important;height:auto!important}
+.tw-city-sec,.tw-map-sec{height:100%!important;min-height:0!important}
+.tw-market-panel{height:calc(100dvh - 226px)!important;max-height:calc(100dvh - 226px)!important;margin-top:6px!important}
+@media (max-width:820px){.tw-market-panel{height:calc(100dvh - 196px)!important;max-height:calc(100dvh - 196px)!important}}
+</style>
+
 
 
 <div id="tw-entry" role="dialog" aria-label="Golden Routes အဝင်">
