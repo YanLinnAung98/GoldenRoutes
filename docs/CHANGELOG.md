@@ -1,3 +1,10 @@
+## fix83–84 (2026-12-12)
+- Map: golden route arcs hidden (cleaner map).
+- Departure videos now HD 1280px, streamed from assets/ with embedded fallback.
+- Yangon city scene redesigned: golden pagoda, colonial bank, teak shophouse, red-roof market, warehouse, boat shed — six clear tappable buildings.
+- Profile fits one screen without scrolling; Ranking and Log moved to trophy/scroll icons in the top bar.
+- Character traits now work: Merchant sell +3%, Gem Trader gem sell +5%, Market Trader food buy −3%, Adventurer mission rewards +15%, Captain repairs −20% and fewer sea pirates, Pilot plane travel −15%.
+
 ## fix65–82 (2026-12-12)
 - Shipyard one-screen fit completed on PC (10/10): details tiles, all actions incl. Crew −/+ side by side, skin gallery readable; shipyard footer buttons removed (New Game moved to the Player Layer).
 - Cinematic vehicle selection: full-screen scene per vehicle, large animated vehicle left-of-center, vertical card rail on the right.
