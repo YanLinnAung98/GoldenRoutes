@@ -1798,6 +1798,10 @@ html,body{width:100%;height:100dvh;overflow:hidden}
 .tw-market-panel{height:calc(var(--tw-mid-h,88dvh) - 158px)!important;max-height:calc(var(--tw-mid-h,88dvh) - 158px)!important}
 .anim-scene-in>section{max-width:none!important}
 </style>
+<style>
+.tw-market-panel{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;top:var(--tw-hud-bottom,180px)!important;height:calc(var(--tw-mid-h,88dvh) - 16px)!important;max-height:calc(var(--tw-mid-h,88dvh) - 16px)!important;z-index:70!important;margin:0!important}
+</style>
+
 
 
 
@@ -2765,7 +2769,7 @@ function twMissionChip(){
   chip.style.display="block"; chip.style.top=top+"px";
 }
 function twShipHeroBg(){ var hero=document.querySelector(".tw-ship-hero"); if(!hero)return; var key=window.__twShipKey||"ship"; var src=(window.__TW_VEH_FREE||{})[key]; if(src&&hero.dataset.twBg!==key){ hero.dataset.twBg=key; hero.style.setProperty("background-image","url("+src+")","important"); } }
-function twExactFit(){ var hud=document.querySelector("header.hud-bar"); var nav=document.querySelector(".nav-bar"); if(!hud||!nav)return; var h=Math.max(280,nav.getBoundingClientRect().top-hud.getBoundingClientRect().bottom-14); document.documentElement.style.setProperty("--tw-mid-h",h+"px"); }
+function twExactFit(){ var hud=document.querySelector("header.hud-bar"); var nav=document.querySelector(".nav-bar"); if(!hud||!nav)return; var h=Math.max(280,nav.getBoundingClientRect().top-hud.getBoundingClientRect().bottom-14); document.documentElement.style.setProperty("--tw-mid-h",h+"px"); document.documentElement.style.setProperty("--tw-hud-bottom",(hud.getBoundingClientRect().bottom+8)+"px"); }
 function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); twShipHeroBg(); twExactFit(); }
 function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
 
