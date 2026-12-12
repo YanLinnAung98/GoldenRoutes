@@ -1877,6 +1877,15 @@ html,body{background:#04122a!important}
  .nav-bar .compass-btn svg{width:50px!important;height:50px!important}
 }
 </style>
+<style>
+/* fix105 nav alignment + pills */
+.nav-bar button:not(.compass-btn){flex:1 1 0!important;max-width:220px!important;margin-inline:auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;background:transparent!important;box-shadow:none!important;border:none!important;color:#e8c97a!important;font-size:12px!important;letter-spacing:.08em!important;text-transform:uppercase}
+.nav-bar button[aria-current="page"]:not(.compass-btn){background:transparent!important;color:#ffd968!important;text-shadow:0 0 14px rgba(255,217,104,.8)}
+.nav-bar button[aria-current="page"]:not(.compass-btn) svg{color:#ffd968!important;filter:drop-shadow(0 0 8px rgba(255,217,104,.8))}
+.nav-bar .compass-btn+span{color:#ffd968!important;font-weight:800!important;font-size:12px!important;letter-spacing:.1em!important;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.hud-bar .tw-card{max-width:210px!important;margin-inline:auto!important;width:100%!important}
+</style>
+
 
 
 
