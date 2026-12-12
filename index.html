@@ -1820,6 +1820,10 @@ html,body{background:#04122a!important}
 [data-hatch-one-screen]{background:#04122a!important}
 .tw-city-sec{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;z-index:0!important}
 </style>
+<style>
+.hud-bar{padding-left:34px!important;padding-right:34px!important}
+</style>
+
 
 
 
@@ -2794,7 +2798,12 @@ function twShipHeroBg(){ var hero=document.querySelector(".tw-ship-hero"); if(!h
 function twExactFit(){ var hud=document.querySelector("header.hud-bar"); var nav=document.querySelector(".nav-bar"); if(!hud||!nav)return; var h=Math.max(280,nav.getBoundingClientRect().top-hud.getBoundingClientRect().bottom-14); document.documentElement.style.setProperty("--tw-mid-h",h+"px"); document.documentElement.style.setProperty("--tw-hud-bottom",(hud.getBoundingClientRect().bottom+8)+"px");
  var sec=document.querySelector(".tw-city-sec"); if(sec){ var anc=sec.parentElement; while(anc&&anc!==document.body){ anc.style.setProperty("transform","none","important"); anc=anc.parentElement; } var pr=sec.offsetParent?sec.offsetParent.getBoundingClientRect():{left:0,top:0};
   sec.style.setProperty("width",window.innerWidth+"px","important"); sec.style.setProperty("height",window.innerHeight+"px","important");
-  sec.style.setProperty("left",(-pr.left)+"px","important"); sec.style.setProperty("top",(-pr.top)+"px","important"); } }
+  sec.style.setProperty("left",(-pr.left)+"px","important"); sec.style.setProperty("top",(-pr.top)+"px","important");
+  var inner=sec.firstElementChild; if(inner){ var W=window.innerWidth,H=window.innerHeight; var ratio=(W/H>1.05)?1.7778:0.5625;
+   var iw=Math.max(W,H*ratio), ih=iw/ratio; if(ih<H){ih=H;iw=ih*ratio;}
+   inner.style.setProperty("width",iw+"px","important"); inner.style.setProperty("height",ih+"px","important");
+   inner.style.setProperty("left",((W-iw)/2)+"px","important"); inner.style.setProperty("top",((H-ih)/2)+"px","important");
+   inner.style.setProperty("right","auto","important"); inner.style.setProperty("bottom","auto","important"); } } }
 function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); twShipHeroBg(); twExactFit(); }
 function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
 
