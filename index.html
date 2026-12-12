@@ -1741,6 +1741,13 @@ html,body{overflow:hidden!important}
 .tw-ship-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,42,.18),transparent 45%,rgba(4,18,42,.55));pointer-events:none}
 #tw-veh-anim.tw-va-plane .tw-va-crew{display:none!important}
 #tw-veh-anim{overflow:hidden}
+
+@media (min-width:1024px){
+ [data-hatch-one-screen]{background:linear-gradient(180deg,#071a38,#04122a)!important}
+ .tw-city-sec{display:flex!important;flex-direction:column!important}
+ .tw-city-sec>*{flex:0 0 auto}
+ .tw-city-sec .tw-scene-wrap,.tw-city-sec [class*="scene"]{flex:1 1 auto!important;min-height:0!important}
+}
 </style>
 
 <div id="tw-entry" role="dialog" aria-label="Golden Routes အဝင်">
@@ -2705,7 +2712,7 @@ function twMissionChip(){
   var top=hud?hud.getBoundingClientRect().bottom+8:120;
   chip.style.display="block"; chip.style.top=top+"px";
 }
-function twShipHeroBg(){ var hero=document.querySelector(".tw-ship-hero"); if(!hero)return; var key=window.__twShipKey||"ship"; var src=(window.__TW_VEH_FREE||{})[key]; if(src&&hero.dataset.twBg!==key){ hero.dataset.twBg=key; hero.style.backgroundImage="url("+src+")"; } }
+function twShipHeroBg(){ var hero=document.querySelector(".tw-ship-hero"); if(!hero)return; var key=window.__twShipKey||"ship"; var src=(window.__TW_VEH_FREE||{})[key]; if(src&&hero.dataset.twBg!==key){ hero.dataset.twBg=key; hero.style.setProperty("background-image","url("+src+")","important"); } }
 function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); twShipHeroBg(); }
 function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
 
