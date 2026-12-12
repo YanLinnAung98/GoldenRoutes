@@ -2136,7 +2136,7 @@ function twMarketCat(){
   var __tt={ "merchant-m":__en2?"Merchant trait: sell +3%":"ကုန်သည် trait: ရောင်းဈေး +3%", "merchant-f":__en2?"Merchant trait: sell +3%":"ကုန်သည် trait: ရောင်းဈေး +3%", "gemtrader":__en2?"Gem Trader trait: gem sell +5%":"ရတနာကုန်သည် trait: ကျောက်မျက်ရောင်းဈေး +5%", "markettrader":__en2?"Market Trader trait: food buy −3%":"ဈေးသည် trait: အစားအစာ ဝယ်ဈေး −3%" }[__char];
   if(__tt){
     if(!ttag){ ttag=document.createElement("div"); ttag.id="tw-trait-tag"; document.body.appendChild(ttag); }
-    if(ttag.textContent!==__tt)ttag.textContent="✦ "+__tt;
+    if(ttag.dataset.twTxt!==__tt){ ttag.dataset.twTxt=__tt; ttag.textContent="✦ "+__tt; }
     ttag.style.display="block";
   } else if(ttag) ttag.style.display="none";
   var chipsRow=panel.querySelector(".grid-cols-4");
@@ -2618,14 +2618,14 @@ function twHudIcons(){
 }
 function twOpenProfileMenu(rx){
   var btns=[...document.querySelectorAll("button")];
-  var target=btns.find(function(b){return rx.test(b.textContent)&&b.closest("section");});
+  var target=btns.find(function(b){return rx.test(b.textContent)&&b.closest(".tw-profile-sec");});
   if(target){ target.classList.remove("tw-prof-hide"); target.click(); setTimeout(function(){ target.classList.add("tw-prof-hide"); },400); return; }
   var prof=btns.find(function(b){return /Profile/.test(b.textContent);});
   if(prof)prof.click();
   var tries=0;
   var iv=setInterval(function(){
     tries++;
-    var t=[...document.querySelectorAll("button")].find(function(b){return rx.test(b.textContent)&&b.closest("section");});
+    var t=[...document.querySelectorAll("button")].find(function(b){return rx.test(b.textContent)&&b.closest(".tw-profile-sec");});
     if(t){ clearInterval(iv); t.classList.remove("tw-prof-hide"); t.click(); setTimeout(function(){ t.classList.add("tw-prof-hide"); },400); }
     if(tries>20)clearInterval(iv);
   },120);
