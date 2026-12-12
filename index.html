@@ -1246,8 +1246,8 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 #tw-hud-icons{position:fixed;z-index:90;display:flex;gap:8px}
 #tw-hud-icons button{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,217,104,.55);background:linear-gradient(180deg,rgba(24,58,102,.92),rgba(8,26,52,.95));font-size:17px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0}
 .tw-prof-hide{display:none!important}
-.tw-profile-sec{padding-top:226px!important}.tw-profile-sec>*{margin-top:8px!important}
-@media (max-width:820px){ .tw-profile-sec{padding-top:244px!important} #tw-assets-panel{max-height:232px!important} }
+.tw-profile-sec{padding-top:0!important}.tw-profile-sec>*{margin-top:8px!important}.tw-profile-sec>p{margin-top:222px!important}
+@media (max-width:820px){ .tw-profile-sec>p{margin-top:240px!important} #tw-assets-panel{max-height:232px!important} }
 
 /* fix63: city full-bleed phone, intro buttons pro, corner ornaments removed, phone shipyard v2, assets panel phone */
 .tw-veh-panel::before,.tw-ship-now::before{background-image:none!important}
@@ -1269,7 +1269,7 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
   .tw-skin-thumb img{height:24px!important}
   .tw-ship-row{font-size:11px!important;padding:4px 6px!important}
   #tw-assets-panel{max-height:252px!important}
-  .tw-profile-sec>p{margin-top:266px!important}
+  .tw-profile-sec>p{margin-top:240px!important}
 }
 
 /* fix64 PC shipyard tiles/actions explicit rows + assets panel height */
@@ -1279,8 +1279,8 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
   .tw-ship-actions{grid-template-rows:auto repeat(5,34px)!important}
   .tw-ship-act{height:34px!important;overflow:hidden!important}
   .tw-skin-thumb img{height:26px!important}
-  #tw-assets-panel{max-height:262px!important}
-  .tw-profile-sec>p{margin-top:284px!important}
+  #tw-assets-panel{max-height:214px!important}
+  .tw-profile-sec>p{margin-top:222px!important}
 }
 @media (max-width:720px){
   .tw-ship-actions{grid-template-rows:auto repeat(4,30px)!important}
@@ -2619,14 +2619,14 @@ function twHudIcons(){
 function twOpenProfileMenu(rx){
   var btns=[...document.querySelectorAll("button")];
   var target=btns.find(function(b){return rx.test(b.textContent)&&b.closest("section");});
-  if(target){ target.click(); return; }
+  if(target){ target.classList.remove("tw-prof-hide"); target.click(); setTimeout(function(){ target.classList.add("tw-prof-hide"); },400); return; }
   var prof=btns.find(function(b){return /Profile/.test(b.textContent);});
   if(prof)prof.click();
   var tries=0;
   var iv=setInterval(function(){
     tries++;
     var t=[...document.querySelectorAll("button")].find(function(b){return rx.test(b.textContent)&&b.closest("section");});
-    if(t){ clearInterval(iv); t.click(); }
+    if(t){ clearInterval(iv); t.classList.remove("tw-prof-hide"); t.click(); setTimeout(function(){ t.classList.add("tw-prof-hide"); },400); }
     if(tries>20)clearInterval(iv);
   },120);
 }
@@ -2686,7 +2686,7 @@ function twMissionChip(){
   chip.style.display="block"; chip.style.top=top+"px";
 }
 function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); }
-function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="auto"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
+function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
 
 
 function twCityFit(){
@@ -2957,7 +2957,7 @@ function twDepart(btn){
         ov.innerHTML='<video src="'+(hdSrc||vidSrc)+'" autoplay muted playsinline></video><div class="tw-dep-vshade"></div>';
         document.body.appendChild(ov);
         var vd=ov.querySelector("video");
-        if(hdSrc&&vidSrc){ vd.addEventListener("error",function(){ if(vd.src!==vidSrc){vd.src=vidSrc; try{vd.playbackRate=1.6;vd.play();}catch(e){}} }); setTimeout(function(){ if(vd.readyState<2&&vd.src!==vidSrc){vd.src=vidSrc; try{vd.playbackRate=1.6;vd.play();}catch(e){}} },1600); }
+        if(hdSrc&&vidSrc){ vd.addEventListener("error",function(){ if(vd.src!==vidSrc){vd.src=vidSrc; try{vd.playbackRate=1.6;vd.play();}catch(e){}} }); setTimeout(function(){ if(vd.readyState<2&&vd.src!==vidSrc){vd.src=vidSrc; try{vd.playbackRate=1.6;vd.play();}catch(e){}} },2600); }
         try{ vd.playbackRate=1.6; var pr=vd.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){}
         requestAnimationFrame(function(){ ov.classList.add("tw-dep-in"); });
         setTimeout(function(){ window.__twDepartGo=1; try{btn.click();}catch(e){} },3400);
