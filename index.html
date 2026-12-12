@@ -2144,7 +2144,7 @@ function twMarketCat(){
   var top=pr.top+70;
   if(chipsRow){ var cr=chipsRow.getBoundingClientRect(); top=cr.bottom+6; }
   bar.style.top=top+"px"; bar.style.left=(pr.left+10)+"px"; bar.style.maxWidth=(pr.width-20)+"px"; bar.style.overflowX="auto";
-  var __ttg=document.getElementById("tw-trait-tag"); if(__ttg&&__ttg.style.display!=="none"){ __ttg.style.top=(top+48)+"px"; __ttg.style.left=(pr.left+12)+"px"; }
+  var __ttg=document.getElementById("tw-trait-tag"); if(__ttg&&__ttg.style.display!=="none"){ __ttg.style.top=(top+2)+"px"; __ttg.style.left="auto"; __ttg.style.right=(window.innerWidth-pr.right+12)+"px"; }
   if(!panel.classList.contains("tw-cat-on")) panel.classList.add("tw-cat-on");
   var cat=window.__twCat||"all";
   var btns=bar.querySelectorAll("button");
@@ -2590,7 +2590,7 @@ function twPlayerLayer(){
       setTimeout(function(){ location.reload(); },1300);
     }catch(e){}
   });
-  ov.querySelector("#tw-pl-rank").addEventListener("click",function(){ openProfileMenu(/အဆင့်ဇယား|အဆင့်|Ranking/); });
+  ov.querySelector("#tw-pl-rank").addEventListener("click",function(){ openProfileMenu(/အဆင့်ဇယား|အဆင့်|Ranking|Account leaderboard/); });
   ov.querySelector("#tw-pl-log").addEventListener("click",function(){ openProfileMenu(/မှတ်တမ်း|Log/); });
   ov.querySelector("#tw-pl-set").addEventListener("click",function(){
     close();
@@ -2608,7 +2608,7 @@ function twHudIcons(){
     var en=(typeof twGetLang==="function"&&twGetLang()==="en");
     wrap.innerHTML='<button type="button" id="tw-hud-rank" aria-label="'+(en?"Ranking":"အဆင့်")+'">🏆</button><button type="button" id="tw-hud-log" aria-label="'+(en?"Log":"မှတ်တမ်း")+'">📜</button>';
     document.body.appendChild(wrap);
-    wrap.querySelector("#tw-hud-rank").addEventListener("click",function(){ twOpenProfileMenu(/အဆင့်ဇယား|ကိုယ့်အဆင့်|Ranking/); });
+    wrap.querySelector("#tw-hud-rank").addEventListener("click",function(){ twOpenProfileMenu(/အဆင့်ဇယား|ကိုယ့်အဆင့်|Ranking|Account leaderboard/); });
     wrap.querySelector("#tw-hud-log").addEventListener("click",function(){ twOpenProfileMenu(/မှတ်တမ်း|Log/); });
   }
   var gr=gear.getBoundingClientRect();
@@ -2631,7 +2631,7 @@ function twOpenProfileMenu(rx){
   },120);
 }
 function twAssetsPanel(){
-  var rankBtn=[...document.querySelectorAll("button")].find(function(b){return /အဆင့်ဇယား|ကိုယ့်အဆင့်|Ranking/.test(b.textContent);});
+  var rankBtn=[...document.querySelectorAll("button")].find(function(b){return /အဆင့်ဇယား|ကိုယ့်အဆင့်|Ranking|Account leaderboard/.test(b.textContent);});
   var sec=rankBtn?rankBtn.closest("section"):null;
   if(!sec){ var secs=document.querySelectorAll("section"); for(var si=0;si<secs.length;si++){ if(/^Profile/.test(secs[si].textContent.trim())){sec=secs[si];break;} } }
   var panel=document.getElementById("tw-assets-panel");
