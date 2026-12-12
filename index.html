@@ -1823,6 +1823,12 @@ html,body{background:#04122a!important}
 <style>
 .hud-bar{padding-left:34px!important;padding-right:34px!important}
 </style>
+<style>
+/* fix99 phone settings exit + city cover center */
+.tw-settings-wrap{z-index:200!important;padding-top:calc(var(--tw-hud-bottom,150px) + 6px)!important}
+.tw-settings-wrap .premium-card.max-w-md{max-height:calc(100dvh - var(--tw-hud-bottom,150px) - 96px)!important;overflow-y:auto!important}
+</style>
+
 
 
 
@@ -2808,8 +2814,7 @@ function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartP
 function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
 
 
-function twCityFit(){
-  try{
+function twCityFit(){ return; try{
     var sec=document.querySelector(".tw-city-sec");
     if(!sec||window.innerWidth>=820)return;
     var hud=document.querySelector("header.hud-bar");
