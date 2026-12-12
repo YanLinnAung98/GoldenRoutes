@@ -1792,6 +1792,13 @@ html,body{width:100%;height:100dvh;overflow:hidden}
 .tw-market-panel{height:calc(100dvh - 226px)!important;max-height:calc(100dvh - 226px)!important;margin-top:6px!important}
 @media (max-width:820px){.tw-market-panel{height:calc(100dvh - 196px)!important;max-height:calc(100dvh - 196px)!important}}
 </style>
+<style>
+/* fix92 measured exact fit */
+.tw-city-sec,.tw-map-sec{height:var(--tw-mid-h,100%)!important;max-height:var(--tw-mid-h,100%)!important}
+.tw-market-panel{height:calc(var(--tw-mid-h,88dvh) - 14px)!important;max-height:calc(var(--tw-mid-h,88dvh) - 14px)!important}
+.anim-scene-in>section{max-width:none!important}
+</style>
+
 
 
 
@@ -2758,7 +2765,8 @@ function twMissionChip(){
   chip.style.display="block"; chip.style.top=top+"px";
 }
 function twShipHeroBg(){ var hero=document.querySelector(".tw-ship-hero"); if(!hero)return; var key=window.__twShipKey||"ship"; var src=(window.__TW_VEH_FREE||{})[key]; if(src&&hero.dataset.twBg!==key){ hero.dataset.twBg=key; hero.style.setProperty("background-image","url("+src+")","important"); } }
-function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); twShipHeroBg(); }
+function twExactFit(){ var hud=document.querySelector("header.hud-bar"); var nav=document.querySelector(".nav-bar"); if(!hud||!nav)return; var h=Math.max(280,nav.getBoundingClientRect().top-hud.getBoundingClientRect().bottom-14); document.documentElement.style.setProperty("--tw-mid-h",h+"px"); }
+function twOrgWatch(){ twAssetsPanel(); twMissionChip(); twHudIcons(); twDepartPreload(); twShipHeroBg(); twExactFit(); }
 function twDepartPreload(){ if(window.__twDepPre)return; if(!document.querySelector(".tw-veh-screen"))return; window.__twDepPre=1; ["car","ship"].forEach(function(k){ var v=document.createElement("video"); v.preload="metadata"; v.muted=true; v.src="https://yanlinnaung98.github.io/GoldenRoutes/assets/depart-"+k+".mp4"; v.style.display="none"; document.body.appendChild(v); }); }
 
 
