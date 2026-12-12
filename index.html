@@ -2668,7 +2668,7 @@ function twPlayerLayer(){
   var stats=st.stats||{};
   var ov=document.createElement("div"); ov.id="tw-player-layer";
   ov.innerHTML='<div class="tw-pl-card"><button type="button" class="tw-pl-close" aria-label="close">✕</button>'
-  +'<div class="tw-pl-top"><img class="tw-pl-img" src="'+c.img+'" alt=""><div class="tw-pl-id"><h3>'+(st.playerName||"")+'</h3><div class="tw-pl-rank">Lv.'+lv+' · '+rank+'</div><div class="tw-pl-vip"><div class="tw-pl-vipbar"><i style="width:'+vip+'%"></i></div><span>VIP '+vip+'%'+(xp?' · '+xp:'')+'</span></div><span class="tw-pl-trait">◆ '+(en?c.ten:c.tmy)+'</span><div class="tw-pl-chapter">'+(en?"Chapter ":"အခန်း ")+((st.chapter||0)+1)+' / 5</div></div></div>'
+  +'<div class="tw-pl-top"><img class="tw-pl-img" src="'+c.img+'" alt=""><div class="tw-pl-id"><h3>'+String(st.playerName||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")+'</h3><div class="tw-pl-rank">Lv.'+lv+' · '+rank+'</div><div class="tw-pl-vip"><div class="tw-pl-vipbar"><i style="width:'+vip+'%"></i></div><span>VIP '+vip+'%'+(xp?' · '+xp:'')+'</span></div><span class="tw-pl-trait">◆ '+(en?c.ten:c.tmy)+'</span><div class="tw-pl-chapter">'+(en?"Chapter ":"အခန်း ")+((st.chapter||0)+1)+' / 5</div></div></div>'
   +'<div class="tw-pl-grid">'
   +'<div><span>'+(en?"Net Worth":"ပိုင်ဆိုင်မှု")+'</span><b>'+nw+'</b></div>'
   +'<div><span>'+(en?"Cash":"ငွေသား")+'</span><b>'+twFmt(st.cash)+'</b></div>'
