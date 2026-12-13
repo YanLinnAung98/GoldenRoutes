@@ -2170,6 +2170,13 @@ nav{visibility:hidden!important}
 body.tw-npc-on [role=dialog]{display:block!important;visibility:visible!important}
 #tw-npc{display:none!important}
 </style>
+<script>
+setInterval(function(){
+ document.querySelectorAll("[data-tw-cat-hide]").forEach(function(el){el.removeAttribute("data-tw-cat-hide");el.style.display="";});
+},600);
+</script>
+<style>[data-tw-cat-hide]{display:block!important}</style>
+
 
 <script>
 setInterval(function(){
