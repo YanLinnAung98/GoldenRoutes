@@ -2068,6 +2068,14 @@ button:disabled{opacity:.55}
 #tw-toast{z-index:999!important;bottom:170px!important}
 #tw-goods h3{color:#5a3d0e!important}
 </style>
+<script>
+setInterval(function(){
+ var t=document.getElementById("tw-toast"),el=document.getElementById("tw-npc");
+ if(t&&el&&el.classList.contains("on")&&t.parentNode!==el){el.appendChild(t);
+  t.style.position="sticky";t.style.bottom="10px";t.style.left="auto";t.style.transform="none";t.style.textAlign="center";}
+},600);
+</script>
+
 
 <script>
 (function(){
