@@ -2169,12 +2169,13 @@ nav{visibility:hidden!important}
 <script>
 setInterval(function(){
  if(!window.__twEntered)return;
- document.querySelectorAll("section,div").forEach(function(el){
-  var t=el.textContent||"";
-  if(t.indexOf("Myanmar Trade Journey")>-1&&t.indexOf("PIN")>-1&&t.indexOf("Cargo")<0&&t.indexOf("SELECTED")<0&&el.querySelector("input[type=password]")&&el.textContent.length<900){el.style.display="none";}
+ document.querySelectorAll("button").forEach(function(b){
+  var t=b.textContent||"";
+  if(/vehicle Select/i.test(t)&&b.offsetParent){b.click();}
  });
-},500);
+},700);
 </script>
+
 
 <script>
 document.addEventListener("click",function(e){
