@@ -2186,6 +2186,17 @@ body:not(.tw-in-city) #tw-compass{display:none}
 </style>
 <script>
 setInterval(function(){
+ document.querySelectorAll("section,div,form").forEach(function(el){
+  var t=el.textContent||"";
+  if(t.indexOf("PIN")>-1&&t.indexOf("Myanmar Tradewinds")>-1&&el.querySelector("input[type=password]")&&t.length<1200){el.style.display="none";}
+ });
+ var c=document.getElementById("tw-compass");
+ if(c&&(document.body.textContent||"").indexOf("PIN")>-1)c.style.display="none";
+},400);
+</script>
+
+<script>
+setInterval(function(){
  var c=document.getElementById("tw-compass");
  var signin=(document.body.textContent||"").indexOf("Account to enter")>-1;
  if(c)c.style.display=signin?"none":"block";
