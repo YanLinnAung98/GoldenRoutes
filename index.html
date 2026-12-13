@@ -2091,6 +2091,11 @@ button:disabled{opacity:.55}
 #tw-npc .choices button{background-size:100% 100%!important;background-position:center!important}
 #tw-npc .choices button span{display:inline-block;transform:translateY(10px)}
 </style>
+<style>
+#tw-npc .choices button{line-height:1.2!important}
+#tw-npc .choices button span{transform:translateY(16px)!important}
+</style>
+
 <script>
 setInterval(function(){document.querySelectorAll("#tw-npc .choices button").forEach(function(b){
  if(!b.querySelector("span")&&b.textContent.trim()){var sp=document.createElement("span");sp.textContent=b.textContent;b.textContent="";b.appendChild(sp);}
