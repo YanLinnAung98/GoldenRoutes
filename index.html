@@ -1993,7 +1993,7 @@ html,body{background:#04122a!important}
   var orig=null;
   document.querySelectorAll("button").forEach(function(b){
    var t=(b.textContent||"").trim();
-   if(t.indexOf("သွား")>=0||/travel/i.test(t)) orig=b;
+   if(b.id!=="tw-travel-proxy"&&(t.indexOf("သွား")>=0||/travel/i.test(t))) orig=b;
   });
   var proxy=document.getElementById("tw-travel-proxy");
   if(orig){
