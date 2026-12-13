@@ -1990,16 +1990,20 @@ html,body{background:#04122a!important}
    strip.querySelector("b").textContent=cond; strip.querySelector(".lv").textContent=nm.replace("• ","");
    strip.classList.add("on");
   } else strip.classList.remove("on");
+  var orig=null;
   document.querySelectorAll("button").forEach(function(b){
    var t=(b.textContent||"").trim();
-   if(t.indexOf("သွား")>=0||/travel/i.test(t)){
-    if(b.parentNode!==document.body)document.body.appendChild(b); b.style.setProperty("position","fixed","important");
-    b.style.setProperty("left","50%","important"); b.style.setProperty("right","auto","important");
-    b.style.setProperty("transform","translateX(-50%)","important");
-    b.style.setProperty("bottom","118px","important"); b.style.setProperty("z-index","95","important");
-    b.style.setProperty("padding","12px 44px","important");
-   }
+   if(t.indexOf("သွား")>=0||/travel/i.test(t)) orig=b;
   });
+  var proxy=document.getElementById("tw-travel-proxy");
+  if(orig){
+   if(!proxy){proxy=document.createElement("button");proxy.id="tw-travel-proxy";
+    proxy.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:128px;z-index:95;padding:14px 52px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#c98f2b);color:#2a1c02;font-weight:900;font-size:17px;border:2px solid #f5dc9a;box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 30px rgba(255,217,104,.5);cursor:pointer";
+    document.body.appendChild(proxy);}
+   proxy.textContent=orig.textContent.trim();
+   proxy.onclick=function(){orig.click();};
+   proxy.style.display="block";
+  } else if(proxy) proxy.style.display="none";
  },700);
 })();
 </script>
