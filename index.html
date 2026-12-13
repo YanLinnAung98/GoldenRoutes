@@ -2087,6 +2087,16 @@ button:disabled{opacity:.55}
 #tw-npc .choices button{height:58px!important;line-height:58px!important;padding:0 12px!important}
 #tw-npc{max-height:96dvh!important;overflow-y:auto!important}
 </style>
+<style>
+#tw-npc .choices button{background-size:100% 100%!important;background-position:center!important}
+#tw-npc .choices button span{display:inline-block;transform:translateY(10px)}
+</style>
+<script>
+setInterval(function(){document.querySelectorAll("#tw-npc .choices button").forEach(function(b){
+ if(!b.querySelector("span")&&b.textContent.trim()){var sp=document.createElement("span");sp.textContent=b.textContent;b.textContent="";b.appendChild(sp);}
+});},600);
+</script>
+
 <script>
 (function(){
  var ICONS={"ဆန်":"🌾 ","Rice":"🌾 ","ပဲ":"🫘 ","Beans":"🫘 ","လက်ဖက်":"🍵 ","Tea":"🍵 ","ကျောက်စိမ်း":"💚 ","Jade":"💚 ","ပတ္တမြား":"❤️ ","Ruby":"❤️ ","ပင်လယ်စာ":"🐟 ","Seafood":"🐟 ","ရာဘာ":"🧤 ","Rubber":"🧤 ","ကြက်သွန်":"🧅 ","Onion":"🧅 ","ကော်ဖီ":"☕ ","Coffee":"☕ ","သနပ်ခါး":"🌿 ","Thanaka":"🌿 ","ကွမ်း":"🍃 ","Betel":"🍃 ","လုံချည်":"🧵 ","Longyi":"🧵 ","ယွန်းထည်":"🏺 ","Lacquer":"🏺 ","ရွှေ":"🪙 ","Gold":"🪙 ","ကျွန်းသစ်":"🪵 ","Teak":"🪵 "};
