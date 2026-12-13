@@ -2180,6 +2180,21 @@ setInterval(function(){
 #tw-compass{display:block!important;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;z-index:9998;background:url("") center/contain no-repeat,radial-gradient(circle,#123a6b,#04182f);border:3px solid #e3b34c;color:#ffe9a8;font-weight:900;cursor:pointer}
 body:not(.tw-in-city) #tw-compass{display:none}
 </style>
+<style>
+#tw-compass{width:64px!important;height:64px!important;bottom:14px!important;font-size:28px}
+@media(max-width:600px){.tw-city-sec{width:100vw!important;height:100dvh!important;max-width:none!important}}
+</style>
+<script>
+setInterval(function(){
+ var c=document.getElementById("tw-compass");
+ var signin=(document.body.textContent||"").indexOf("Account to enter")>-1;
+ if(c)c.style.display=signin?"none":"block";
+ document.querySelectorAll("button").forEach(function(b){
+  if(/vehicle Select/i.test(b.textContent||"")&&window.__twEntered)b.click();
+ });
+},600);
+</script>
+
 <script>
 setInterval(function(){
  document.body.classList.toggle("tw-in-city",!!window.__twEntered);
