@@ -1962,6 +1962,12 @@ html,body{background:#04122a!important}
 #tw-hud2 .sq button{width:clamp(38px,10vw,46px);height:clamp(38px,10vw,46px);border-radius:10px;background:rgba(6,20,40,.9);border:1px solid rgba(232,201,122,.7);color:#ffd968;font-size:19px;cursor:pointer}
 @media(min-width:821px){#tw-hud2{left:50%;right:auto;transform:translateX(-50%);width:min(1100px,96vw)}}
 </style>
+<style>
+/* fix114 slim nav PC + no duplicate icons */
+#tw-hud-icons{display:none!important}
+@media(min-width:821px){.nav-bar{max-width:1100px!important;margin:0 auto 14px!important;min-height:76px!important}}
+</style>
+
 <script>
 (function(){
  var el=document.createElement("div"); el.id="tw-hud2";
