@@ -2176,6 +2176,13 @@ setInterval(function(){
 },600);
 </script>
 <style>[data-tw-cat-hide]{display:block!important}</style><style>#tw-npc{z-index:99999!important}</style><style>body.tw-npc-on #tw-npc{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(4,20,40,.92)!important}</style>
+<script>
+setInterval(function(){
+ var t=document.body.textContent||"";
+ if(t.indexOf("trait:")>-1)document.body.classList.add("tw-npc-on");
+},500);
+</script>
+
 
 
 <script>
