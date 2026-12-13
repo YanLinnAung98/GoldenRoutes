@@ -2176,6 +2176,21 @@ setInterval(function(){
 },600);
 </script>
 <style>[data-tw-cat-hide]{display:block!important}</style><style>#tw-npc{z-index:99999!important}</style><style>body.tw-npc-on #tw-npc{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(4,20,40,.92)!important}</style>
+<style>
+#tw-compass{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;z-index:9998;background:url("") center/contain no-repeat,radial-gradient(circle,#123a6b,#04182f);border:3px solid #e3b34c;color:#ffe9a8;font-weight:900;cursor:pointer}
+body:not(.tw-in-city) #tw-compass{display:none}
+</style>
+<script>
+setInterval(function(){
+ document.body.classList.toggle("tw-in-city",!!document.querySelector(".tw-city-sec"));
+ if(!document.getElementById("tw-compass")){
+  var b=document.createElement("button");b.id="tw-compass";b.textContent="🧭";b.setAttribute("aria-label","Map");
+  b.onclick=function(){document.dispatchEvent(new KeyboardEvent("keydown",{key:"m",bubbles:true}));};
+  document.body.appendChild(b);
+ }
+},800);
+</script>
+
 <script>
 setInterval(function(){
  var t=document.body.textContent||"";
