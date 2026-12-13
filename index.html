@@ -2042,6 +2042,23 @@ body.tw-npc-on [role="dialog"],body.tw-npc-on .tw-market-panel{visibility:hidden
 #tw-npc .choices button{display:flex!important;align-items:center;justify-content:center;min-height:58px;padding:14px 20px!important;line-height:1.4!important;background-position:center!important}
 #tw-npc{z-index:130!important}
 </style>
+<style>
+#tw-npc{box-shadow:0 0 0 100vmax rgba(10,8,4,.88)!important}
+#tw-npc .choices button{padding-top:22px!important;min-height:64px!important}
+</style>
+<script>
+setInterval(function(){
+ var g=document.getElementById("tw-goods"); if(!g)return;
+ var dlg=document.querySelector('[role="dialog"],.tw-market-panel'); if(!dlg)return;
+ var names=["ဆန်","ပဲ","လက်ဖက်","ကျောက်စိမ်း","ပတ္တမြား","ပင်လယ်စာ","ရာဘာ","ကြက်သွန်","ကော်ဖီ","သနပ်ခါး","ကွမ်း","လုံချည်","ယွန်းထည်","ရွှေ","ကျွန်းသစ်","Rice","Beans","Tea","Jade","Ruby","Seafood","Rubber","Onion","Coffee","Thanaka","Betel","Longyi","Lacquer","Gold","Teak"];
+ var found=[]; var txt=dlg.textContent||"";
+ names.forEach(function(n){var i=txt.indexOf(n); if(i>=0)found.push([i,n]);});
+ found.sort(function(a,b){return a[0]-b[0];});
+ var rows=g.querySelectorAll(".row span:first-child");
+ rows.forEach(function(sp,i){ if(found[i]&&sp.textContent!==found[i][1])sp.textContent=found[i][1]; });
+},700);
+</script>
+
 <script>
 setInterval(function(){
  var el=document.getElementById("tw-npc");
