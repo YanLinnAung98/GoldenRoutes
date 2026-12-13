@@ -2068,6 +2068,13 @@ button:disabled{opacity:.55}
 #tw-toast{z-index:999!important;bottom:170px!important}
 #tw-goods h3{color:#5a3d0e!important}
 </style>
+<style>
+#tw-toast.on{display:block!important;position:sticky!important;bottom:12px!important;z-index:999!important}
+</style>
+<script>
+setInterval(function(){var t=document.getElementById("tw-toast");if(t&&t.textContent)t.classList.toggle("on",t.style.display!=="none");},300);
+</script>
+
 <script>
 setInterval(function(){
  var t=document.getElementById("tw-toast"),el=document.getElementById("tw-npc");
