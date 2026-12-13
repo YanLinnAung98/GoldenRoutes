@@ -2140,6 +2140,16 @@ nav{visibility:hidden!important}
 </style>
 <script>
 setInterval(function(){
+ if(document.querySelector(".tw-city-sec")){
+  document.querySelectorAll("[role=dialog]").forEach(function(d){
+   if(/Golden Routes entry|MYANMAR TRADEWINDS/.test(d.textContent+d.getAttribute("aria-label")))d.style.display="none";
+  });
+ }
+},600);
+</script>
+
+<script>
+setInterval(function(){
  var started=!!document.querySelector(".tw-city-sec,nav");
  var splash=document.body.textContent.indexOf("GOLDEN ROUTES · v1.2")>-1 && !document.querySelector(".tw-city-sec");
  ["tw-top","tw-bar"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=splash?"none":"";});
