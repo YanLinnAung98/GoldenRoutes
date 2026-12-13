@@ -2007,10 +2007,9 @@ html,body{background:#04122a!important}
 </style>
 <script>
 (function(){
- var el=document.getElementById("tw-npc"); if(!el)return;
  var pl=document.createElement("div"); pl.className="player";
  pl.innerHTML='<div class="pface"></div><div><div class="pname"></div><div class="prole" style="font-size:12px;opacity:.75"></div></div>';
- el.appendChild(pl);
+ setInterval(function(){var el=document.getElementById("tw-npc"); if(el&&!el.contains(pl))el.appendChild(pl);},500);
  setInterval(function(){
   var img=getComputedStyle(document.documentElement).getPropertyValue("--tw-avatar-img");
   if(img) pl.querySelector(".pface").style.backgroundImage=img;
@@ -2051,7 +2050,7 @@ html,body{background:#04122a!important}
   var dlg=document.querySelector('[role="dialog"],.tw-market-panel');
   if(!dlg){lastKey="";return;}
   var t=dlg.textContent||"";
-  for(var k in NPC){ if(t.indexOf(k)>=0){ if(lastKey!==k+dlg.textContent.length){lastKey=k+dlg.textContent.length; show(k);} break; } }
+  for(var k in NPC){ if(t.indexOf(k)>=0){ if(lastKey!==k){lastKey=k; show(k);} break; } }
  },900);
 })();
 </script>
