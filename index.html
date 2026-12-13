@@ -2145,6 +2145,17 @@ nav{visibility:hidden!important}
 #tw-entry .tw-menu{left:50%!important;right:auto!important;top:auto!important;bottom:6vh!important;transform:translateX(-50%)!important;width:min(380px,90vw)!important;z-index:20!important;opacity:1!important;visibility:visible!important;display:flex!important;flex-direction:column!important;gap:12px!important}
 #tw-entry .tw-mbtn{opacity:1!important;visibility:visible!important;display:flex!important}
 </style>
+<style>
+#tw-entry.tw-gone{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script>
+document.addEventListener("click",function(e){
+ if(e.target.closest(".tw-btn-solo"))setTimeout(function(){
+  var en=document.getElementById("tw-entry");if(en){en.classList.add("tw-gone");en.remove();}
+ },350);
+},true);
+</script>
+
 <script>
 (function(){
  var entered=false;
