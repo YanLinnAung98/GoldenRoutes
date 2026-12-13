@@ -2139,6 +2139,14 @@ nav{visibility:hidden!important}
 #tw-top .hpfill{height:100%;width:100%;background:linear-gradient(90deg,#a00,#ff6a3d)}
 </style>
 <script>
+setInterval(function(){
+ var started=!!document.querySelector(".tw-city-sec,nav");
+ var splash=document.body.textContent.indexOf("GOLDEN ROUTES · v1.2")>-1 && !document.querySelector(".tw-city-sec");
+ ["tw-top","tw-bar"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=splash?"none":"";});
+},700);
+</script>
+
+<script>
 (function(){
  if(document.getElementById("tw-top"))return;
  var top=document.createElement("div");top.id="tw-top";
