@@ -2171,7 +2171,7 @@ setInterval(function(){
  if(!window.__twEntered)return;
  document.querySelectorAll("section,div").forEach(function(el){
   var t=el.textContent||"";
-  if(t.indexOf("Myanmar Trade Journey")>-1&&t.indexOf("Register")>-1&&el.children.length<12){el.style.display="none";}
+  if(t.indexOf("Myanmar Trade Journey")>-1&&t.indexOf("PIN")>-1&&t.indexOf("Cargo")<0&&t.indexOf("SELECTED")<0&&el.querySelector("input[type=password],input[inputmode=numeric]")){el.style.display="none";}
  });
 },500);
 </script>
