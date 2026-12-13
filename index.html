@@ -1992,7 +1992,7 @@ html,body{background:#04122a!important}
   } else strip.classList.remove("on");
   document.querySelectorAll("button").forEach(function(b){
    var t=(b.textContent||"").trim();
-   if(t==="သွား"||t==="Travel"||t==="Go"){
+   if(t.indexOf("သွား")>=0||/travel/i.test(t)){
     b.style.setProperty("position","fixed","important");
     b.style.setProperty("left","50%","important"); b.style.setProperty("right","auto","important");
     b.style.setProperty("transform","translateX(-50%)","important");
