@@ -1977,7 +1977,58 @@ html,body{background:#04122a!important}
 #tw-strip.on{display:flex}
 #tw-strip b{color:#ffd968}
 .nav-bar{min-height:68px!important;padding-bottom:8px!important}
-</style><script>window.Jk=window.Jk||function(){return[];};</script>
+</style>
+<style>
+/* fix127 story NPC parchment layer */
+#tw-npc{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);z-index:120;width:min(520px,92vw);
+ background:linear-gradient(180deg,#f7e8c3,#ecd9a8 60%,#e2c98d);color:#3a2a12;border:3px solid #b98a3c;border-radius:18px;
+ box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 60px rgba(160,110,40,.35);padding:20px;display:none;
+ font-family:Georgia,serif;transition:all .25s}
+#tw-npc.on{display:block;transform:translate(-50%,-50%) scale(1)}
+#tw-npc .head{display:flex;gap:14px;align-items:center}
+#tw-npc .face{width:76px;height:76px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c98f2b);display:flex;align-items:center;justify-content:center;font-size:38px;border:3px solid #8a6420;flex:0 0 auto}
+#tw-npc .who{font-size:20px;font-weight:900}
+#tw-npc .role{font-size:13px;opacity:.75}
+#tw-npc .say{margin:16px 0;font-size:17px;line-height:1.65;min-height:56px}
+#tw-npc .choices{display:flex;flex-direction:column;gap:10px}
+#tw-npc .choices button{padding:13px;border-radius:12px;border:2px solid #8a6420;background:linear-gradient(180deg,#fff6d8,#f0d894);font-weight:800;font-size:15px;cursor:pointer;color:#3a2a12}
+#tw-npc .x{position:absolute;top:8px;right:12px;background:none;border:none;font-size:22px;cursor:pointer}
+</style>
+<script>
+(function(){
+ var NPC={Market:["ဦးစိန်ဝင်း","ဈေးပိုင်ရှင်","🧑‍🌾"],Bank:["ဒေါ်ခင်မေ","ဘဏ်မန်နေဂျာ","👩‍💼"],Missions:["ကိုအောင်ခန့်","မစ်ရှင်အရာရှိ","🧭"],Warehouse:["ဦးဘိုကြည်","ဂိုဒေါင်မှူး","📦"],Business:["ဒေါ်စန်းစန်း","လုပ်ငန်းရှင်","💼"],Vehicle:["ကိုဇော်လင်း","ယာဉ်ပြင်ဆရာ","🔧"],
+ "ဈေး":["ဦးစိန်ဝင်း","ဈေးပိုင်ရှင်","🧑‍🌾"],"ဘဏ်":["ဒေါ်ခင်မေ","ဘဏ်မန်နေဂျာ","👩‍💼"],"မစ်ရှင်":["ကိုအောင်ခန့်","မစ်ရှင်အရာရှိ","🧭"],"ဂိုဒေါင်":["ဦးဘိုကြည်","ဂိုဒေါင်မှူး","📦"],"လုပ်ငန်း":["ဒေါ်စန်းစန်း","လုပ်ငန်းရှင်","💼"],"ယာဉ်":["ကိုဇော်လင်း","ယာဉ်ပြင်ဆရာ","🔧"]};
+ var LINES=["မင်္ဂလာပါ ကုန်သည်ကြီး။ ဒီနေ့ ဈေးကွက်က အသက်ဝင်နေတယ်။ ဘာကူညီပေးရမလဲ။","ခရီးရှည်လာရတာ ပင်ပန်းမှာပေါ့။ ကျွန်တော့်ဆီမှာ အခွင့်အရေးကောင်းတွေ ရှိတယ်။","ဒီမြို့ရဲ့ လျှို့ဝှက်ချက်ကို သိချင်လား။ ရွေးချယ်မှုပေါ် မူတည်ပြီး ဇာတ်လမ်း ပြောင်းသွားမယ်။"];
+ var el=document.createElement("div");el.id="tw-npc";
+ el.innerHTML='<button class="x">✕</button><div class="head"><div class="face"></div><div><div class="who"></div><div class="role"></div></div></div><div class="say"></div><div class="choices"></div>';
+ document.body.appendChild(el);
+ el.querySelector(".x").onclick=function(){el.classList.remove("on");};
+ var lastKey="",timer=null;
+ function show(key){
+  var n=NPC[key]; if(!n)return;
+  el.querySelector(".face").textContent=n[2];
+  el.querySelector(".who").textContent=n[0];
+  el.querySelector(".role").textContent=n[1]+" · "+key;
+  var say=el.querySelector(".say"); var line=LINES[Math.floor(Math.random()*LINES.length)];
+  say.textContent=""; var i=0; clearInterval(timer);
+  timer=setInterval(function(){say.textContent=line.slice(0,++i); if(i>=line.length)clearInterval(timer);},24);
+  var ch=el.querySelector(".choices"); ch.innerHTML="";
+  [["🤝 မိတ်ဆွေဖွဲ့မယ်","ကောင်းပြီ! နောက်တစ်ခါ လာရင် အထူးဈေးနှုန်း ရမယ်။"],["💬 ဈေးကွက်သတင်း မေးမယ်","ဒီနေ့ ကုန်စည်တချို့ ဈေးတက်နေတယ်။ စောင့်ကြည့်ပြီး ရောင်းပါ။"],["🚪 နောက်မှ ပြန်လာမယ်","သဘောပါ။ ခရီးစဉ် ချောမွေ့ပါစေ။"]].forEach(function(c){
+   var b=document.createElement("button");b.textContent=c[0];
+   b.onclick=function(){say.textContent=c[1];ch.innerHTML="";var ok=document.createElement("button");ok.textContent="✔ ကောင်းပြီ";ok.onclick=function(){el.classList.remove("on");};ch.appendChild(ok);};
+   ch.appendChild(b);
+  });
+  el.classList.add("on");
+ }
+ setInterval(function(){
+  var dlg=document.querySelector('[role="dialog"],.tw-market-panel');
+  if(!dlg){lastKey="";return;}
+  var t=dlg.textContent||"";
+  for(var k in NPC){ if(t.indexOf(k)>=0){ if(lastKey!==k+dlg.textContent.length){lastKey=k+dlg.textContent.length; show(k);} break; } }
+ },900);
+})();
+</script>
+<script>window.Jk=window.Jk||function(){return[];};</script>
 
 
 <script>
