@@ -1967,11 +1967,48 @@ html,body{background:#04122a!important}
 #tw-hud-icons{display:none!important}
 @media(min-width:821px){.nav-bar{max-width:1100px!important;margin:0 auto 14px!important;min-height:76px!important}}
 </style>
+<style>
+/* fix115 travel btn + under-bar strip + slim */
+#tw-hud2 .pills{flex-wrap:nowrap!important}
+#tw-hud2 .pill.condpill{display:none!important}
+#tw-strip{position:fixed;left:50%;transform:translateX(-50%);z-index:69;display:none;gap:14px;align-items:center;
+ padding:5px 18px;border-radius:999px;background:rgba(6,20,40,.88);border:1px solid rgba(232,201,122,.6);
+ color:#f5ead0;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#tw-strip.on{display:flex}
+#tw-strip b{color:#ffd968}
+.nav-bar{min-height:68px!important;padding-bottom:8px!important}
+</style>
+<script>
+(function(){
+ var strip=document.createElement("div"); strip.id="tw-strip"; document.body.appendChild(strip);
+ setInterval(function(){
+  var hud=document.getElementById("tw-hud2");
+  if(hud&&hud.classList.contains("on")){
+   var r=hud.getBoundingClientRect(); strip.style.top=(r.bottom+8)+"px";
+   var cond=hud.querySelector(".cond").textContent; var nm=hud.querySelector(".nm b").textContent;
+   strip.innerHTML="🛡️ ယာဉ်သွေး <b></b> · ⭐ <b class='lv'></b>";
+   strip.querySelector("b").textContent=cond; strip.querySelector(".lv").textContent=nm.replace("• ","");
+   strip.classList.add("on");
+  } else strip.classList.remove("on");
+  document.querySelectorAll("button").forEach(function(b){
+   var t=(b.textContent||"").trim();
+   if(t==="သွား"||t==="Travel"||t==="Go"){
+    b.style.setProperty("position","fixed","important");
+    b.style.setProperty("left","50%","important"); b.style.setProperty("right","auto","important");
+    b.style.setProperty("transform","translateX(-50%)","important");
+    b.style.setProperty("bottom","118px","important"); b.style.setProperty("z-index","95","important");
+    b.style.setProperty("padding","12px 44px","important");
+   }
+  });
+ },700);
+})();
+</script>
+
 
 <script>
 (function(){
  var el=document.createElement("div"); el.id="tw-hud2";
- el.innerHTML='<div class="av"><img class="face" alt=""></div><div class="mid"><div class="nm"></div><div class="exp"><span class="expt"></span><div class="bar"><i></i></div><span class="pct"></span></div><div class="pills"><span class="pill">🪙 <b class="cash"></b></span><span class="pill">💎 <b class="save"></b></span><span class="pill">🛡️ <b class="cond"></b></span></div></div><div class="sq"><button class="gear" aria-label="Settings">⚙️</button><button class="trophy" aria-label="Level">🏆</button></div>';
+ el.innerHTML='<div class="av"><img class="face" alt=""></div><div class="mid"><div class="nm"></div><div class="exp"><span class="expt"></span><div class="bar"><i></i></div><span class="pct"></span></div><div class="pills"><span class="pill">🪙 <b class="cash"></b></span><span class="pill">💎 <b class="save"></b></span><span class="pill condpill">🛡️ <b class="cond"></b></span></div></div><div class="sq"><button class="gear" aria-label="Settings">⚙️</button><button class="trophy" aria-label="Level">🏆</button></div>';
  document.body.appendChild(el);
  function clickOld(sel){var o=document.querySelector(sel); if(o) o.click();}
  el.querySelector(".av").onclick=function(){clickOld(".hud-bar .tw-avatar");};
