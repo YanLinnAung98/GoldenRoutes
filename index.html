@@ -2058,6 +2058,36 @@ body.tw-npc-on #tw-backdrop{display:block}
 <style>
 #tw-backdrop{display:none!important}
 </style>
+<style>
+/* fix142 audit fixes */
+h1,h2,h3{color:#f5dc9a!important}
+button:disabled{opacity:.55}
+#tw-toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:200;background:linear-gradient(180deg,#ffe9a8,#e8b64c);color:#2a1c02;font-weight:900;padding:12px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none}
+</style>
+<script>
+(function(){
+ var toast=document.createElement("div");toast.id="tw-toast";document.body.appendChild(toast);
+ var lastCash=null;
+ setInterval(function(){
+  var hud=document.getElementById("tw-hud2"); if(!hud)return;
+  var m=(hud.textContent||"").match(/([\d,]{4,})/); if(!m)return;
+  var cash=parseInt(m[1].replace(/,/g,""),10);
+  if(lastCash!==null&&cash!==lastCash){
+   var d=cash-lastCash;
+   toast.textContent=(d>0?"+":"")+d.toLocaleString()+" ကျပ်";
+   toast.style.display="block"; setTimeout(function(){toast.style.display="none";},2200);
+  }
+  lastCash=cash;
+  // duplicate All tabs
+  var seen={};
+  document.querySelectorAll("button").forEach(function(b){
+   var t=(b.textContent||"").trim();
+   if(t==="All"||t==="အားလုံး"){ if(seen[t])b.style.display="none"; seen[t]=1; }
+  });
+ },800);
+})();
+</script>
+
 
 
 
