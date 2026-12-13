@@ -2071,6 +2071,31 @@ button:disabled{opacity:.55}
 <style>
 #tw-toast.on{display:block!important;position:sticky!important;bottom:12px!important;z-index:999!important}
 </style>
+<style>
+#tw-npc .choices button{width:100%!important;min-height:58px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#tw-citytitle{text-align:center;font-weight:900;font-size:20px;letter-spacing:1px;color:#4a3208;margin-bottom:10px;text-transform:uppercase}
+#tw-goods .grow{display:flex;align-items:center;gap:10px}
+#tw-goods .gicon{font-size:28px;width:40px;text-align:center;flex:0 0 auto}
+</style>
+<script>
+(function(){
+ var ICONS={"ဆန်":"🌾","Rice":"🌾","ပဲ":"🫘","Beans":"🫘","လက်ဖက်":"🍵","Tea":"🍵","ကျောက်စိမ်း":"💚","Jade":"💚","ပတ္တမြား":"❤️","Ruby":"❤️","ပင်လယ်စာ":"🐟","Seafood":"🐟","ရာဘာ":"🧤","Rubber":"🧤","ကြက်သွန်":"🧅","Onion":"🧅","ကော်ဖီ":"☕","Coffee":"☕","သနပ်ခါး":"🌿","Thanaka":"🌿","ကွမ်း":"🍃","Betel":"🍃","လုံချည်":"🧵","Longyi":"🧵","ယွန်းထည်":"🏺","Lacquer":"🏺","ရွှေ":"🪙","Gold":"🪙","ကျွန်းသစ်":"🪵","Teak":"🪵"};
+ setInterval(function(){
+  var el=document.getElementById("tw-npc"); if(!el||!el.classList.contains("on"))return;
+  if(!document.getElementById("tw-citytitle")){
+   var t=document.createElement("div");t.id="tw-citytitle";
+   var city=(document.body.textContent.match(/(Yangon|Bago|Pathein|Mawlamyine|ရန်ကုန်|ပဲခူး|ပုသိမ်|မော်လမြိုင်)/)||[""])[0];
+   t.textContent=(city?city+" ":"")+"MARKET"; el.insertBefore(t,el.firstChild);
+  }
+  document.querySelectorAll("#tw-goods .grow,#tw-goods>div").forEach(function(r){
+   if(r.querySelector(".gicon"))return;
+   for(var k in ICONS){ if(r.textContent.indexOf(k)>-1){
+     var i=document.createElement("span");i.className="gicon";i.textContent=ICONS[k];r.insertBefore(i,r.firstChild);break; } }
+  });
+ },700);
+})();
+</script>
+
 <script>
 setInterval(function(){var t=document.getElementById("tw-toast");if(t&&t.textContent)t.classList.toggle("on",t.style.display!=="none");},300);
 </script>
