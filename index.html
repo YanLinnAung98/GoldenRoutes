@@ -2139,6 +2139,21 @@ nav{visibility:hidden!important}
 #tw-top .hpfill{height:100%;width:100%;background:linear-gradient(90deg,#a00,#ff6a3d)}
 </style>
 <script>
+(function(){
+ function hideSplash(){
+  document.querySelectorAll("[role=dialog]").forEach(function(d){
+   if(/Golden Routes entry|MYANMAR TRADEWINDS|GOLDEN ROUTES/.test(d.textContent+d.getAttribute("aria-label"))){
+    d.style.display="none";d.style.pointerEvents="none";
+   }
+  });
+ }
+ setTimeout(hideSplash,2500);
+ document.addEventListener("click",function(){setTimeout(hideSplash,300);},true);
+ setInterval(function(){if(document.querySelector(".tw-city-sec"))hideSplash();},600);
+})();
+</script>
+
+<script>
 setInterval(function(){
  if(document.querySelector(".tw-city-sec")){
   document.querySelectorAll("[role=dialog]").forEach(function(d){
