@@ -2001,8 +2001,8 @@ html,body{background:#04122a!important}
     proxy.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:128px;z-index:95;padding:14px 52px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#e8b64c 60%,#c98f2b);color:#2a1c02;font-weight:900;font-size:17px;border:2px solid #f5dc9a;box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 30px rgba(255,217,104,.5);cursor:pointer";
     document.body.appendChild(proxy);}
    proxy.textContent=orig.textContent.trim();
-   proxy.onclick=function(){orig.click();};
-   proxy.style.display="block";
+   proxy.onclick=function(){proxy.style.display="none";window.__twTravelAt=Date.now();orig.click();};
+   proxy.style.display=(Date.now()-(window.__twTravelAt||0)>12000)?"block":"none";
   } else if(proxy) proxy.style.display="none";
  },700);
 })();
