@@ -2146,6 +2146,21 @@ nav{visibility:hidden!important}
 #tw-entry .tw-mbtn{opacity:1!important;visibility:visible!important;display:flex!important}
 </style>
 <script>
+(function(){
+ var entered=false;
+ document.addEventListener("click",function(e){if(e.target.closest(".tw-btn-solo"))entered=true;},true);
+ setInterval(function(){
+  var en=document.getElementById("tw-entry"),city=document.querySelector(".tw-city-sec");
+  if(en&&(entered||city))en.style.display="none";
+  ["tw-top","tw-bar","tw-npc"].forEach(function(id){
+   var e=document.getElementById(id); if(e&&!city)e.style.display="none";
+   if(e&&city&&id!=="tw-npc")e.style.display="";
+  });
+ },500);
+})();
+</script>
+
+<script>
 document.addEventListener("click",function(e){
  if(e.target.closest(".tw-btn-solo"))setTimeout(function(){
   var en=document.getElementById("tw-entry");if(en)en.style.display="none";
