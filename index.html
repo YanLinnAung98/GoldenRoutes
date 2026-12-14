@@ -2750,10 +2750,10 @@ function ensureGuest(s){var g=findGuest(s); if(g)return g; var sl=mkSalt(); var 
   s.accounts.push(g); return g}
 function remember(s,a){s.rememberedAccountId=a.id; s.rememberedUntil=Date.now()+DV}
 function toast(msg){var t=document.getElementById("tw-toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
-function showEntry(){document.getElementById("tw-entry").style.display="flex";}
-function hideEntry(){document.getElementById("tw-entry").style.display="none"; closePanels()}
+function showEntry(){var e=document.getElementById("tw-entry"); if(e)e.style.display="flex";}
+function hideEntry(){var e=document.getElementById("tw-entry"); if(e)e.style.display="none"; closePanels()}
 function closePanels(){document.querySelectorAll(".tw-panel-wrap").forEach(function(p){p.classList.remove("open")})}
-function openPanel(id){closePanels(); document.getElementById(id).classList.add("open")}
+function openPanel(id){closePanels(); var p=document.getElementById(id); if(p)p.classList.add("open")}
 function twStartedAcct(s){
   var accts=(s&&s.accounts)||[];
   function started(a){ try{ var st=typeof a.state==="string"?JSON.parse(a.state):a.state; return !!(st&&st.vehicle); }catch(e){ return false; } }
@@ -4132,6 +4132,69 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
+<!--TW_FIX184_START-->
+<style>
+/* fix184: one layer only — Market/Settings dialog visible, compass opens Map,
+   top/bottom bars stay on game screens, Profile assets in-flow (no overlap/gap) */
+#tw-compass{display:none!important}
+#tw-npc{display:none!important}
+body.tw-npc-on [role="dialog"]{opacity:1!important;pointer-events:auto!important}
+[role="dialog"]{opacity:1!important}
+.tw-market-wrap{z-index:120!important;opacity:1!important;pointer-events:auto!important}
+.tw-market-panel{z-index:121!important;top:max(var(--tw-hud-bottom,180px),168px)!important;height:calc(100dvh - 280px)!important;max-height:calc(100dvh - 280px)!important}
+.tw-settings-wrap{z-index:200!important;opacity:1!important;pointer-events:auto!important}
+body:has(.tw-city-sec,.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen) #tw-bar{display:flex!important}
+body:has(.tw-city-sec,.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen) #tw-top{display:block!important}
+.tw-profile-sec>p{margin-top:16px!important}
+#tw-assets-panel{position:static!important;width:auto!important;max-height:none!important;margin:10px 0!important;box-sizing:border-box}
+.tw-profile-sec,.tw-map-sec,.tw-bank,.tw-missions,.tw-ship-screen{padding-top:max(8px,calc(var(--tw-top-h,160px) - var(--tw-hud-h,100px)))!important;padding-bottom:max(16px,calc(var(--tw-bar-h,112px) - var(--tw-nav-h,64px) + 16px))!important;box-sizing:border-box}
+</style>
+<script>
+(function(){
+ if(window.__twFix184)return; window.__twFix184=1;
+ function navBtn(re){return [].slice.call(document.querySelectorAll(".nav-bar button")).find(function(b){return re.test(b.getAttribute("aria-label")||"")||re.test(b.textContent||"");});}
+ function openMap(){var b=navBtn(/မြေပုံ|Map/); if(b)b.click(); else document.dispatchEvent(new KeyboardEvent("keydown",{key:"m",bubbles:true}));}
+ function openSettings(){var b=[].slice.call(document.querySelectorAll("button")).find(function(x){return /ဆက်တင်နှင့် အကောင့်|Settings (&|and) account/i.test(x.getAttribute("aria-label")||"");}); if(b)b.click();}
+ function openMissions(){
+   if(document.querySelector(".tw-city-sec")){document.dispatchEvent(new KeyboardEvent("keydown",{key:"5",bubbles:true}));return;}
+   var c=navBtn(/မြို့|City/); if(c)c.click();
+   setTimeout(function(){document.dispatchEvent(new KeyboardEvent("keydown",{key:"5",bubbles:true}));},700);
+ }
+ function bind(){
+   var comp=document.querySelector("#tw-bar .compass");
+   if(comp&&!comp.__f184){comp.__f184=1;comp.setAttribute("role","button");comp.setAttribute("aria-label","Map");comp.onclick=function(e){e.preventDefault();openMap();};}
+   var gear=document.querySelector("#tw-top .gear");
+   if(gear&&!gear.__f184){gear.__f184=1;gear.onclick=function(e){e.preventDefault();openSettings();};}
+   [].slice.call(document.querySelectorAll("#tw-bar button")).forEach(function(b){
+     if(b.__f184)return;
+     if(/Mission/.test(b.textContent||"")){b.__f184=1;b.onclick=function(){openMissions();};}
+   });
+ }
+ function tick(){
+   bind();
+   var npc=document.getElementById("tw-npc");
+   if(npc&&npc.classList.contains("on"))npc.classList.remove("on");
+   if(document.body.classList.contains("tw-npc-on"))document.body.classList.remove("tw-npc-on");
+   var inGame=!!document.querySelector(".tw-city-sec,.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen");
+   var top=document.getElementById("tw-top"),bar=document.getElementById("tw-bar");
+   if(inGame){if(top)top.style.display="block";if(bar)bar.style.display="flex";}
+   try{
+     var hud=document.querySelector("header.hud-bar"),nav=document.querySelector(".nav-bar"),r;
+     if(top&&(r=top.getBoundingClientRect()).height)document.documentElement.style.setProperty("--tw-top-h",(r.height+16)+"px");
+     if(hud&&(r=hud.getBoundingClientRect()).height)document.documentElement.style.setProperty("--tw-hud-h",r.height+"px");
+     if(bar&&(r=bar.getBoundingClientRect()).height)document.documentElement.style.setProperty("--tw-bar-h",(r.height+20)+"px");
+     if(nav&&(r=nav.getBoundingClientRect()).height)document.documentElement.style.setProperty("--tw-nav-h",r.height+"px");
+   }catch(e){}
+   var sec=document.querySelector(".tw-profile-sec"),panel=document.getElementById("tw-assets-panel");
+   if(sec&&panel&&panel.parentElement!==sec){
+     var head=sec.firstElementChild;
+     if(head&&head.nextSibling)sec.insertBefore(panel,head.nextSibling);else sec.appendChild(panel);
+   }
+ }
+ setInterval(tick,250);tick();
+})();
+</script>
+<!--TW_FIX184_END-->
 <!--TW_ENTRY_END-->
 
 
