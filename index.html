@@ -4195,6 +4195,56 @@ body:has(.tw-city-sec,.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship
 })();
 </script>
 <!--TW_FIX184_END-->
+<!--TW_FIX185_START-->
+<style>
+/* fix185 AAA layer system: bars always on top+visible in game; dialogs live
+   BETWEEN top/bottom bars (never under nav); one dialog layer; clean z-order
+   city 0 < sections 10 < dialog 120 < settings 160 < bars 300 < toast 400 */
+:root{--tw185-top:158px;--tw185-bot:112px}
+#tw-top{z-index:300!important;top:calc(6px + env(safe-area-inset-top,0px))!important}
+#tw-bar{z-index:300!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+#tw-compass,#tw-npc{display:none!important}
+body.tw185-in #tw-top{display:block!important;visibility:visible!important;opacity:1!important}
+body.tw185-in #tw-bar{display:flex!important;visibility:visible!important;opacity:1!important}
+[role="dialog"]{opacity:1!important;pointer-events:auto!important}
+.tw-market-wrap,.tw-settings-wrap{inset:0!important}
+.tw-market-panel{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;
+ top:var(--tw185-top)!important;height:calc(100dvh - var(--tw185-top) - var(--tw185-bot))!important;
+ max-height:calc(100dvh - var(--tw185-top) - var(--tw185-bot))!important;z-index:120!important;
+ margin:0!important;overflow-y:auto!important;box-sizing:border-box!important}
+.tw-settings-wrap{z-index:160!important}
+.tw-settings-wrap [role="dialog"],[role="dialog"]:not(.tw-market-panel){
+ max-height:calc(100dvh - var(--tw185-top) - var(--tw185-bot))!important;overflow-y:auto!important;box-sizing:border-box!important}
+.tw-city-sec,.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen{
+ padding-bottom:calc(var(--tw185-bot) + 12px)!important;box-sizing:border-box!important}
+.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen{
+ padding-top:calc(var(--tw185-top) + 8px)!important}
+#tw-toast{z-index:400!important}
+@media(max-width:600px){#tw-bar{height:80px!important;width:98vw!important}#tw-top{width:98vw!important}}
+</style>
+<script>
+(function(){
+ if(window.__twFix185)return;window.__twFix185=1;
+ function tick(){
+  var entered=!!window.__twEntered||!!document.querySelector(".tw-city-sec,.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen,.nav-bar");
+  document.body.classList.toggle("tw185-in",entered);
+  var npc=document.getElementById("tw-npc");
+  if(npc)npc.classList.remove("on");
+  document.body.classList.remove("tw-npc-on");
+  // one dialog at a time: hide duplicates beyond the last opened
+  var dlgs=[].slice.call(document.querySelectorAll('[role="dialog"]'));
+  dlgs.forEach(function(d,i){d.style.visibility=(i===dlgs.length-1)?"visible":"hidden";});
+  try{
+   var t=document.getElementById("tw-top"),b=document.getElementById("tw-bar"),r;
+   if(t&&(r=t.getBoundingClientRect()).height>20)document.documentElement.style.setProperty("--tw185-top",Math.ceil(r.bottom+8)+"px");
+   if(b&&(r=b.getBoundingClientRect()).height>20)document.documentElement.style.setProperty("--tw185-bot",Math.ceil(innerHeight-r.top+8)+"px");
+  }catch(e){}
+ }
+ setInterval(tick,300);tick();
+})();
+</script>
+<!--TW_FIX185_END-->
+
 <!--TW_ENTRY_END-->
 
 
