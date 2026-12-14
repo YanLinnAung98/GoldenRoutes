@@ -4351,6 +4351,92 @@ body .tw-sheet-wrap .tw-sheet{max-height:100%!important;overflow-y:auto!importan
 }
 </style>
 <!--TW_FIX187_END-->
+<!--TW_FIX188_START-->
+<style>
+/* fix188: (1) festival ticker readable — twPolish tags THREE nested elements
+   .tw-fest (city header DIV > festival pill P > text SPAN); fix186 tripled
+   margin-top and fix187 fixed+capped all three, squashing/clipping them.
+   Style each level for its real role. (2) Map top gap — section already sits
+   below the in-flow (hidden) hud-bar, so padding-top = full top-bar bottom
+   double-counted the HUD height; subtract it (JS below measures exactly).
+   Heading was dark teal rgb(18,48,58) on navy. (3) EN shipyard: see script. */
+/* --- ticker: header back to absolute strip just under the top bar --- */
+.tw-city-sec div.tw-fest{position:absolute!important;
+ top:calc(var(--tw186-top) + 2px)!important;left:0!important;right:0!important;
+ transform:none!important;width:auto!important;max-width:none!important;
+ max-height:none!important;height:auto!important;overflow:visible!important;
+ margin:0!important;padding:6px 12px 0!important;pointer-events:none!important;
+ z-index:15!important;box-sizing:border-box!important;text-align:left!important;
+ font-size:16px!important;line-height:1.4!important;border-radius:0!important}
+.tw-city-sec div.tw-fest *{pointer-events:none!important}
+/* the real festival pill: auto height, wraps, never clipped */
+.tw-city-sec p.tw-fest{position:relative!important;top:auto!important;
+ left:auto!important;right:auto!important;transform:none!important;
+ width:auto!important;max-width:100%!important;max-height:none!important;
+ height:auto!important;min-height:36px!important;overflow:visible!important;
+ margin:6px 0 0!important;padding:7px 12px!important;pointer-events:none!important;
+ display:flex!important;align-items:center!important;gap:8px!important;
+ font-size:12.5px!important;line-height:1.55!important;border-radius:14px!important;
+ text-align:left!important;box-sizing:border-box!important;
+ background:rgba(2,12,28,.62)!important;color:#fff!important;z-index:15!important}
+/* inner text span: undo truncate/fixed so the full text wraps visibly */
+.tw-city-sec span.tw-fest{position:static!important;transform:none!important;
+ width:auto!important;max-width:none!important;max-height:none!important;
+ height:auto!important;overflow:visible!important;margin:0!important;
+ padding:0!important;white-space:normal!important;text-overflow:clip!important;
+ font-size:inherit!important;line-height:inherit!important;
+ flex:1 1 auto!important;min-width:0!important;display:block!important;
+ pointer-events:none!important}
+/* --- Map: no double-counted HUD gap; readable heading --- */
+.tw-map-sec{padding-top:max(6px,calc(var(--tw186-top) - var(--tw-hud-h,118px) + 6px))!important;
+ margin-top:0!important;color:#eaf2ff!important}
+.tw-map-sec>*{margin-top:0!important}
+.tw-map-sec>div:first-child{padding-top:2px!important}
+.tw-map-sec>div:first-child p span:first-child{color:#ffe9a8!important;
+ opacity:1!important;text-shadow:0 1px 6px rgba(0,0,0,.7)!important}
+.tw-map-sec>div:first-child p span:last-child{color:#cfe0f5!important;opacity:1!important}
+.tw-map-listcol>p{color:#ffe9a8!important;opacity:1!important}
+.tw-map-sec>p:last-child{color:#cfe0f5!important;opacity:1!important}
+@media(max-width:600px){
+ .tw-city-sec p.tw-fest{font-size:12px!important;line-height:1.55!important;min-height:34px!important}
+}
+</style>
+<script>
+(function(){
+ if(window.__twFix188)return;window.__twFix188=1;
+ /* EN shipyard root cause: two legacy intervals (600/700ms) auto-click any
+    button matching /vehicle Select/i once entered. In EN the shipyard's
+    "Go to vehicle selection (...)" button matches, so the shipyard was
+    instantly hijacked to the vehicle-select screen (MY label never matches).
+    Block only PROGRAMMATIC .click() on that button; a real user tap is
+    dispatched by the browser, not via HTMLElement.prototype.click, so
+    tapping it still works exactly as before. */
+ var origClick=HTMLElement.prototype.click;
+ HTMLElement.prototype.click=function(){
+  try{
+   if(this&&this.tagName==="BUTTON"&&/vehicle selection/i.test(this.textContent||""))return;
+  }catch(e){}
+  return origClick.apply(this,arguments);
+ };
+ /* Map exact fit: padding-top = top-bar bottom + 6 - section's own top
+    (section already offset by the in-flow hidden hud-bar). CSS formula is
+    the fallback when rects are unavailable (e.g. jsdom). */
+ function tick(){
+  try{
+   var sec=document.querySelector(".tw-map-sec"),top=document.getElementById("tw-top");
+   if(!sec||!top)return;
+   var tr=top.getBoundingClientRect(),sr=sec.getBoundingClientRect();
+   if(tr.height<=20||sr.height<=20)return;
+   var pad=Math.max(6,Math.round(tr.bottom+6-sr.top));
+   var cur=parseInt(getComputedStyle(sec).paddingTop,10);
+   if(isNaN(cur)||Math.abs(cur-pad)>1)sec.style.setProperty("padding-top",pad+"px","important");
+  }catch(e){}
+ }
+ setInterval(tick,300);tick();
+})();
+</script>
+<!--TW_FIX188_END-->
+
 
 
 
