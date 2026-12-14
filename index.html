@@ -4244,6 +4244,76 @@ body.tw185-in #tw-bar{display:flex!important;visibility:visible!important;opacit
 })();
 </script>
 <!--TW_FIX185_END-->
+<!--TW_FIX186_START-->
+<style>
+/* fix186 overlap cleanup on fix185: measured safe zones --tw186-top/bot include
+   compass protrusion; city/festival pills below top bar; Market title/close in
+   reserved gap above panel; compass fits inside bottom bar; Map/Bank/Profile/
+   Missions/Shipyard sections scroll internally between bars; Settings card
+   fully inside safe zone (beige layer no longer clips lower edge). */
+:root{--tw186-top:172px;--tw186-bot:124px}
+/* compass must not protrude above bottom bar into dialogs/footers */
+#tw-bar{align-items:center!important}
+#tw-bar .compass{height:72px!important;width:72px!important;flex:0 0 auto!important;align-self:center!important}
+#tw-bar .compass img{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:600px){#tw-bar .compass{height:62px!important;width:62px!important}}
+/* city-name + festival pills: below top bar, never clipped/under it */
+.tw-city-sec .tw-fest{margin-top:var(--tw186-top)!important;position:relative!important;z-index:15!important}
+.tw-city-sec p.pointer-events-none{bottom:calc(var(--tw186-bot) + 2px)!important}
+/* Market: reserve 28px gap above panel for title pill + close button */
+.tw-market-panel{overflow:visible!important;
+ top:calc(var(--tw186-top) + 28px)!important;
+ height:calc(100dvh - var(--tw186-top) - var(--tw186-bot) - 28px)!important;
+ max-height:calc(100dvh - var(--tw186-top) - var(--tw186-bot) - 28px)!important;
+ padding-bottom:10px!important}
+.tw-market-panel>p.btn-gold{top:-22px!important;z-index:5!important}
+.tw-market-panel>button{top:-18px!important;right:4px!important;z-index:5!important}
+/* sections scroll internally between bars; content never runs behind bottom bar */
+.tw-map-sec,.tw-profile-sec,.tw-bank,.tw-missions,.tw-ship-screen{
+ height:100%!important;max-height:100%!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+ padding-top:calc(var(--tw186-top) + 6px)!important;
+ padding-bottom:calc(var(--tw186-bot) + 18px)!important;
+ scroll-padding-bottom:calc(var(--tw186-bot) + 18px)!important;box-sizing:border-box!important}
+.tw-map-sec>div:nth-child(2){min-height:300px!important}
+.tw-map-listcol{overflow-y:auto!important;min-height:0!important;max-height:100%!important}
+/* Settings: wrap padded into safe zone, card capped inside it */
+body .tw-settings-wrap{align-items:center!important;box-sizing:border-box!important;
+ padding-top:calc(var(--tw186-top) + 6px)!important;padding-left:12px!important;
+ padding-right:12px!important;padding-bottom:calc(var(--tw186-bot) + 10px)!important}
+body .tw-settings-wrap .premium-card.max-w-md{max-height:100%!important;overflow-y:auto!important;
+ margin:0 auto!important;padding-bottom:20px!important;box-sizing:border-box!important}
+/* Warehouse/Business sheets: same safe zone, scroll inside */
+body .tw-sheet-wrap{box-sizing:border-box!important;z-index:130!important;
+ padding-top:calc(var(--tw186-top) + 6px)!important;padding-bottom:calc(var(--tw186-bot) + 10px)!important}
+body .tw-sheet-wrap .tw-sheet{max-height:100%!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;box-sizing:border-box!important}
+/* other dialogs capped between bars */
+[role="dialog"]:not(.tw-market-panel):not(.tw-settings-wrap){
+ max-height:calc(100dvh - var(--tw186-top) - var(--tw186-bot))!important}
+</style>
+<script>
+(function(){
+ if(window.__twFix186)return;window.__twFix186=1;
+ function tick(){
+  try{
+   var t=document.getElementById("tw-top"),b=document.getElementById("tw-bar"),r,top=null,bot=null;
+   if(t&&(r=t.getBoundingClientRect()).height>20)top=Math.ceil(r.bottom+8);
+   if(b&&(r=b.getBoundingClientRect()).height>20){
+     bot=r.top;
+     var c=b.querySelector(".compass");
+     if(c){var cr=c.getBoundingClientRect();if(cr.height>20)bot=Math.min(bot,cr.top);}
+     bot=Math.ceil(innerHeight-bot+8);
+   }
+   if(top)document.documentElement.style.setProperty("--tw186-top",top+"px");
+   if(bot)document.documentElement.style.setProperty("--tw186-bot",bot+"px");
+  }catch(e){}
+ }
+ setInterval(tick,250);tick();
+})();
+</script>
+<!--TW_FIX186_END-->
+
 
 <!--TW_ENTRY_END-->
 
