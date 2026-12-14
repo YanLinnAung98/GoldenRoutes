@@ -4313,6 +4313,45 @@ body .tw-sheet-wrap .tw-sheet{max-height:100%!important;overflow-y:auto!importan
 })();
 </script>
 <!--TW_FIX186_END-->
+<!--TW_FIX187_START-->
+<style>
+/* fix187: festival ticker just under top bar narrow non-blocking; Map top gap
+   removed, labels unclipped, selected-city card above bottom nav; nav padding */
+.tw-city-sec .tw-fest{position:fixed!important;top:calc(var(--tw186-top) + 2px)!important;
+ left:50%!important;transform:translateX(-50%)!important;width:min(560px,92vw)!important;
+ max-width:92vw!important;max-height:46px!important;overflow:hidden!important;
+ margin:0!important;padding:5px 12px!important;pointer-events:none!important;
+ z-index:40!important;box-sizing:border-box!important;text-align:center!important;
+ font-size:11px!important;line-height:1.3!important;border-radius:999px!important}
+.tw-city-sec .tw-fest *{pointer-events:none!important}
+/* Map: no empty top, content starts right below top bar */
+.tw-map-sec{padding-top:calc(var(--tw186-top) + 2px)!important;
+ padding-left:14px!important;padding-right:14px!important;
+ padding-bottom:calc(var(--tw186-bot) + 28px)!important;
+ scroll-padding-bottom:calc(var(--tw186-bot) + 28px)!important}
+.tw-map-sec>*{margin-top:0!important}
+.tw-map-sec>div:nth-child(2){min-height:260px!important}
+/* labels never clipped at left edge */
+.tw-map-listcol{padding:6px 8px calc(var(--tw186-bot) + 28px) 14px!important;
+ overflow-x:hidden!important;box-sizing:border-box!important}
+.tw-map-sec button,.tw-map-sec li{text-align:left!important;
+ padding-left:14px!important;padding-right:10px!important;box-sizing:border-box!important;
+ max-width:100%!important;overflow:visible!important}
+/* selected city (Bago) card/travel row stays above bottom nav */
+.tw-map-sec .tw-map-card,.tw-map-sec [class*="selected"],.tw-map-sec [class*="detail"]{
+ margin-bottom:calc(var(--tw186-bot) + 16px)!important;box-sizing:border-box!important}
+/* bottom nav labels: breathing room off the border */
+#tw-bar{padding:8px 16px 12px!important;box-sizing:border-box!important}
+#tw-bar button{padding:5px 2px 7px!important;line-height:1.3!important;box-sizing:border-box!important}
+#tw-bar button img{margin:0 auto 3px!important}
+@media(max-width:600px){
+ .tw-city-sec .tw-fest{width:94vw!important;max-height:42px!important;font-size:10.5px!important}
+ #tw-bar{padding:6px 10px 10px!important}
+ #tw-bar button{font-size:10.5px!important;padding:4px 1px 6px!important}
+}
+</style>
+<!--TW_FIX187_END-->
+
 
 
 <!--TW_ENTRY_END-->
