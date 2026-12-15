@@ -4464,7 +4464,300 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd76a!important;outline
  document.querySelectorAll(".tw-ship-screen .premium-card").forEach(function(e){e.style.setProperty("height","auto","important");e.style.setProperty("max-height","none","important");e.style.setProperty("overflow","visible","important")});
  ["tw-top","tw-bar"].forEach(function(id){var e=document.getElementById(id);if(e&&entered){e.style.display="";e.style.visibility="visible";e.style.opacity="1"}});
 },500)})();
-</script><!--TW_FIX189_END-->
+</script><!--TW_FIX189_END--><!--TW_FIX190_START--><style>
+/* fix190: Shipyard root-cause layout repair (real-Chromium verified).
+   Legacy twShipFit() force-fits inline heights (section/hero/card/inner/
+   actions) from stale rects on a 900ms interval; the section is a grid
+   inside a flex parent that shrink-compresses it (201px at 1280x800,
+   339px at 390x844) with overflow:hidden, so rows collapse and the
+   Choose-a-vehicle cards paint over Details/Action while the rest clips.
+   Fix: neutralize twShipFit, natural flex-wrap flow, section as its own
+   measured-height scroll layer between HUD and bottom bar. */
+body .tw-ship-screen.tw-ship-screen{
+  display:flex!important;flex-wrap:wrap!important;flex-direction:row!important;
+  align-items:flex-start!important;align-content:flex-start!important;
+  height:var(--tw190-h,auto)!important;max-height:none!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  flex:0 0 auto!important;align-self:flex-start!important;
+  width:100%!important;max-width:1180px!important;box-sizing:border-box!important;
+  margin:0 auto!important;padding:10px 14px 18px!important;
+  row-gap:12px!important;column-gap:14px!important;
+}
+div:has(> .tw-ship-screen){height:auto!important;min-height:100%!important}
+body:has(.tw-ship-screen) #tw-travel-proxy{display:none!important}
+body .tw-ship-screen.tw-ship-screen > .tw-ship-head{flex:0 0 100%!important;margin:0!important}
+body .tw-ship-screen.tw-ship-screen > .tw-ship-hero{flex:1 1 42%!important;min-width:0!important;margin:0!important;
+  height:auto!important;min-height:346px!important;overflow:hidden!important;position:relative!important}
+body .tw-ship-screen.tw-ship-screen > .premium-card{flex:1 1 52%!important;min-width:0!important;margin:0!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  display:flex!important;flex-direction:column!important;gap:10px!important;padding:14px!important}
+body .tw-ship-screen.tw-ship-screen > p{flex:0 0 100%!important;margin:6px 0 0!important;text-align:left!important;color:#ffe9a8!important;opacity:1!important}
+body .tw-ship-screen.tw-ship-screen > .tw-ship-cards{flex:0 0 100%!important;margin:0!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+body .tw-ship-screen.tw-ship-screen > details{flex:0 0 100%!important;margin:0!important;overflow:hidden!important}
+body .tw-ship-screen.tw-ship-screen > details > ul{max-height:42dvh!important;overflow-y:auto!important}
+body .tw-ship-screen.tw-ship-screen > button{flex:0 0 100%!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-hero .tw-ship-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body .tw-ship-screen.tw-ship-screen > .tw-ship-hero::before{left:auto!important;right:10px!important;top:10px!important;bottom:auto!important;
+  transform:none!important;border-radius:99px!important;padding:4px 10px!important;z-index:3!important;
+  width:auto!important;height:auto!important;max-width:70%!important;white-space:nowrap!important;
+  line-height:1.5!important;font-size:11px!important;letter-spacing:.04em!important;
+  background:linear-gradient(180deg,#ffe08a,#d99f35)!important;color:#3a2703!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-head p span:first-child{color:#ffe9a8!important;opacity:1!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-head p span:last-child{color:#cfe0f5!important;opacity:1!important}
+body .tw-ship-screen.tw-ship-screen > .premium-card > div:first-child{height:auto!important;max-height:none!important;
+  display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:14px!important;overflow:visible!important;flex:0 0 auto!important}
+body .tw-ship-screen.tw-ship-screen > .premium-card > div:first-child > div{flex:1 1 0!important;min-width:0!important;height:auto!important;overflow:visible!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-tiles{grid-template-rows:none!important;grid-auto-rows:minmax(36px,auto)!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-row{height:auto!important;min-height:36px!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-actions{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-content:start!important;flex:none!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-actions::before{display:none!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-act{min-height:38px!important;height:auto!important;white-space:normal!important;line-height:1.35!important}
+body .tw-ship-screen.tw-ship-screen .tw-skin-gallery{flex:0 0 auto!important;margin-top:2px!important}
+body .tw-ship-screen.tw-ship-screen .tw-skin-thumb{height:auto!important;min-height:54px!important}
+body .tw-ship-screen.tw-ship-screen .tw-skin-thumb img{height:24px!important;width:auto!important;max-width:90%!important;object-fit:contain!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-cards > button{height:auto!important;min-height:118px!important;overflow:hidden!important;padding:12px 8px!important}
+body .tw-ship-screen.tw-ship-screen .tw-ship-cards > button img{height:54px!important;width:auto!important;max-width:78%!important;object-fit:contain!important;margin:0 auto!important}
+@media(max-width:900px){
+  body .tw-ship-screen.tw-ship-screen{padding:8px 12px 16px!important}
+  body .tw-ship-screen.tw-ship-screen > .tw-ship-hero{flex:0 0 100%!important;min-height:220px!important}
+  body .tw-ship-screen.tw-ship-screen > .premium-card{flex:0 0 100%!important}
+}
+@media(max-width:600px){
+  body .tw-ship-screen.tw-ship-screen > .tw-ship-hero{min-height:196px!important}
+  body .tw-ship-screen.tw-ship-screen > .premium-card > div:first-child{flex-direction:column!important}
+  body .tw-ship-screen.tw-ship-screen .tw-ship-cards > button{min-height:112px!important;padding:10px 4px!important}
+  body .tw-ship-screen.tw-ship-screen .tw-ship-cards > button img{height:44px!important}
+  body .tw-ship-screen.tw-ship-screen .tw-skin-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style><script>
+(function(){
+  function fix190(){
+    try{ if(window.twShipFit&&!window.twShipFit.__tw190off){
+      window.twShipFit=function(){}; window.twShipFit.__tw190off=true; } }catch(e){}
+    var sec=document.querySelector(".tw-ship-screen"); if(!sec)return;
+    var I=function(e,k,v){if(e)e.style.setProperty(k,v,"important");};
+    I(sec,"max-height","none");I(sec,"overflow-y","auto");I(sec,"overflow-x","hidden");
+    I(sec,"display","flex");I(sec,"flex-direction","row");I(sec,"flex-wrap","wrap");
+    I(sec,"align-items","flex-start");I(sec,"align-content","flex-start");
+    I(sec,"align-self","flex-start");I(sec,"flex","0 0 auto");I(sec,"margin-bottom","0px");
+    // Measured scroll-layer height between HUD bottom and bottom-bar top.
+    var bar=document.getElementById("tw-bar");
+    var topBar=document.getElementById("tw-top");
+    var curMargin=parseFloat(getComputedStyle(sec).marginTop)||0;
+    var naturalTop=sec.getBoundingClientRect().top-curMargin;
+    var hudBottom=topBar?topBar.getBoundingClientRect().bottom:0;
+    var needMargin=Math.max(0,Math.round(hudBottom+6-naturalTop));
+    I(sec,"margin-top",needMargin+"px");
+    var secTop=naturalTop+needMargin;
+    var barTop=bar?bar.getBoundingClientRect().top:window.innerHeight;
+    var avail=Math.floor(barTop-secTop-6);
+    if(sec.getBoundingClientRect().width>40&&avail>=280)
+      sec.style.setProperty("--tw190-h",avail+"px");
+    else sec.style.removeProperty("--tw190-h");
+    var narrow=window.innerWidth<=900;
+    sec.querySelectorAll(":scope > *").forEach(function(e){
+      I(e,"grid-row","auto");I(e,"min-width","0");I(e,"margin","0");
+      if(e.classList.contains("tw-ship-hero"))I(e,"flex",narrow?"0 0 100%":"1 1 42%");
+      else if(e.classList.contains("premium-card"))I(e,"flex",narrow?"0 0 100%":"1 1 52%");
+      else I(e,"flex","0 0 100%");
+    });
+    sec.querySelectorAll(":scope > button").forEach(function(b,idx){
+      I(b,"position","static");I(b,"width","100%");I(b,"margin","0");I(b,"transform","none");
+      if(idx===0)I(b,"display","block");});
+    sec.querySelectorAll(":scope > .tw-ship-hero,:scope > .premium-card,:scope > .premium-card > div:first-child")
+      .forEach(function(e){I(e,"height","auto");I(e,"max-height","none");});
+    sec.querySelectorAll(".tw-ship-actions,.tw-ship-tiles").forEach(function(e){
+      I(e,"height","auto");I(e,"min-height","0");I(e,"flex","none");I(e,"display","grid");
+      I(e,"grid-template-rows","none");I(e,"grid-auto-rows","auto");I(e,"align-content","start");
+      I(e,"grid-template-columns",e.classList.contains("tw-ship-tiles")&&window.innerWidth<=600
+        ?"repeat(3,minmax(0,1fr))":"repeat(2,minmax(0,1fr))");});
+    var firstAct=sec.querySelector(".tw-ship-actions > button");
+    if(firstAct)I(firstAct,"grid-column","1 / -1");
+    var fb=sec.querySelector(":scope > button");
+    if(fb){I(fb,"color","#ffe9a8");I(fb,"background","linear-gradient(180deg,#12325e,#0a1f3d)");
+      I(fb,"border","1.5px solid rgba(227,179,76,.75)");I(fb,"min-height","46px");
+      I(fb,"line-height","1.45");I(fb,"padding","10px 16px");I(fb,"border-radius","99px");
+      I(fb,"height","auto");I(fb,"overflow","visible");I(fb,"box-sizing","border-box");I(fb,"text-align","center");}
+    // Vehicle sprite overlay: fixed, glued to hero, clipped to scroll layer.
+    var hero=sec.querySelector(":scope > .tw-ship-hero");
+    var ov=document.querySelector("#tw-veh-anim.tw-va-shipyard");
+    if(hero&&ov){
+      var r=hero.getBoundingClientRect();
+      if(r.width>40&&r.height>40){
+        ov.style.left=r.left+"px"; ov.style.top=r.top+"px";
+        ov.style.width=r.width+"px"; ov.style.height=r.height+"px";
+        ov.style.overflow="hidden";
+        var clipTop=Math.max(0,Math.round(sec.getBoundingClientRect().top-r.top));
+        var clipBot=Math.max(0,Math.round(r.bottom-(bar?bar.getBoundingClientRect().top:window.innerHeight)));
+        ov.style.clipPath="inset("+clipTop+"px 0px "+clipBot+"px 0px)";
+        ov.style.visibility=(clipTop>=r.height||clipBot>=r.height)?"hidden":"visible";
+      }
+    }
+  }
+  setInterval(fix190,150);
+  window.addEventListener("resize",fix190);
+  document.addEventListener("scroll",fix190,true);
+})();
+</script><!--TW_FIX190_END-->
+<!--TW_FIX191_START-->
+<style id="tw-fix191">
+/* Entry: full viewport, old signin never shows below menu */
+#tw-entry{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;left:0!important;right:0!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;background:#04182f!important}
+#tw-entry .tw-art{width:100%!important;height:100%!important;object-fit:cover!important}
+#tw-entry .tw-menu{bottom:max(18px,env(safe-area-inset-bottom))!important;width:min(430px,92vw)!important;gap:8px!important}
+#tw-entry .tw-mbtn{min-height:58px!important;height:auto!important;padding:8px 14px!important}
+#tw-entry .tw-mtx{margin-left:58px!important;text-align:left!important}
+#tw-entry .tw-mlb{display:block!important;font-size:16px!important;line-height:1.3!important}
+#tw-entry .tw-msub,#tw-entry .tw-mtx>span:last-child{display:block!important;font-size:11px!important;line-height:1.35!important;opacity:.88!important;margin-top:2px!important}
+/* Pre-game screens: no HUD bars, no duplicate travel proxy */
+body.tw191-pre #tw-top,body.tw191-pre #tw-bar,body.tw191-pre #tw-compass{display:none!important}
+#tw-travel-proxy{display:none!important}
+/* Vehicle select fits phone, start always reachable */
+.tw-veh-panelwrap{max-height:100dvh!important;overflow-y:auto!important;padding-bottom:18px!important;scrollbar-width:none}
+.tw-veh-chip{top:12px!important}
+@media(max-width:600px){.tw-veh-panelwrap{width:46vw!important;right:0!important}.tw-veh-chip{max-width:48vw!important}}
+/* Top bar name/pills readable */
+#tw-top .name{white-space:nowrap!important;overflow:visible!important;font-size:15px!important;line-height:1.35!important}
+#tw-top .pill span{font-variant-numeric:tabular-nums}
+/* Section headings readable (bank/missions were dim) */
+section h1,section h2,section h3{opacity:1!important}
+.tw-bank>div:first-child p,.tw-missions>div:first-child p{color:#ffe9a8!important;opacity:1!important}
+/* Market: nothing off right edge on phone */
+.tw-market-panel{width:min(720px,96vw)!important;box-sizing:border-box!important}
+.tw-market-panel *{box-sizing:border-box!important}
+@media(max-width:600px){
+ .tw-market-panel>div.grid{grid-template-columns:repeat(2,1fr)!important}
+ .tw-market-panel button{padding-left:8px!important;padding-right:8px!important;font-size:13px!important;min-width:0!important}
+ .tw-market-panel .overflow-y-auto>div,.tw-market-panel .overflow-y-auto>div>div{flex-wrap:wrap!important;row-gap:6px!important;max-width:100%!important}
+ .tw-market-panel .overflow-y-auto *{max-width:100%!important}
+}
+.tw-market-panel{margin-top:34px!important;max-height:calc(100dvh - 235px)!important}
+.tw-city-sec>div:first-child{padding-left:14px!important}
+section>div:first-child>h1,section>div:first-child>p:first-child{color:#ffe9a8!important;opacity:1!important}
+.tw191-lab{font-size:0!important}.tw191-lab::after{content:attr(data-lab);font-size:11px;line-height:1.3}
+html,body{overflow-x:hidden!important}
+</style>
+<script>
+(function(){if(window.__tw191)return;window.__tw191=1;
+function lang(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return"my"}}
+function tick(){
+ var pre=!!(document.getElementById("tw-entry")||document.getElementById("tw-char-screen")||document.querySelector(".tw-veh-screen"));
+ document.body.classList.toggle("tw191-pre",pre);
+ var my=lang()!=="en";
+ var labels=my?{Mission:"တာဝန်",City:"မြို့",Assets:"ပိုင်ဆိုင်",Profile:"ကိုယ်ရေး"}:{ "တာဝန်":"Mission","မြို့":"City","ပိုင်ဆိုင်":"Assets","ကိုယ်ရေး":"Profile"};
+ document.querySelectorAll("#tw-bar button").forEach(function(b){
+   b.querySelectorAll("*").forEach(function(n){var t=n.textContent.trim();if(!n.children.length&&labels[t]){n.dataset.lab=labels[t];n.classList.add("tw191-lab")}});
+ });
+ try{
+  var raw=window.__TW_SAVE__;var store=typeof raw==="string"?JSON.parse(raw):raw;
+  var acc=store&&store.accounts&&store.accounts[0];
+  var st=acc&&(typeof acc.state==="string"?JSON.parse(acc.state):acc.state);
+  if(st){var fmt=function(n){return Number(n||0).toLocaleString("en-US")};
+   var set=function(sel,v){var e=document.querySelector("#tw-top "+sel);if(e&&e.textContent!==v)e.textContent=v};
+   set(".cash",fmt(st.cash));set(".dep",fmt(st.savings));set(".loan",fmt(st.loan||st.debt||st.loanBalance));
+   if(st.playerName)set(".name",st.playerName);
+  }
+ }catch(e){}
+ if(my){document.querySelectorAll("[role=dialog] span,[role=dialog] div,section span").forEach(function(n){
+   if(n.children.length||n.dataset.tw191)return;var t=n.textContent;
+   if(t.indexOf("trait:")>-1){n.textContent=t.replace("trait:","အရည်အသွေး:");n.dataset.tw191=1}
+   else if(t.trim()==="Skin"){n.textContent="ပုံစံ";n.dataset.tw191=1}
+ });}
+}
+setInterval(tick,200);tick();
+})();
+</script>
+<!--TW_FIX191_END-->
+<!--TW_FIX192_START-->
+<style id="tw-fix192">
+/* City header/ticker: never wider than viewport, compact, above labels zone */
+.tw-fest{max-width:100vw!important;box-sizing:border-box!important}
+div.tw-fest{left:0!important;right:0!important;width:auto!important;max-width:100vw!important;overflow:hidden!important;padding-left:10px!important;padding-right:10px!important;pointer-events:none!important}
+div.tw-fest *{pointer-events:none!important}
+span.tw-fest{max-width:100%!important;white-space:normal!important;line-height:1.4!important;font-size:11.5px!important}
+@media(min-width:900px){div.tw-fest{padding-left:max(10px,calc((100vw - 1180px)/2))!important;padding-right:max(10px,calc((100vw - 1180px)/2))!important}}
+</style>
+<script>
+(function(){if(window.__tw192)return;window.__tw192=1;
+function lang(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return"my"}}
+var CITY={"ရန်ကုန်":"Yangon","ပဲခူး":"Bago","ပုသိမ်":"Pathein","မော်လမြိုင်":"Mawlamyine","နေပြည်တော်":"Naypyidaw","ပြည်":"Pyay","မန္တလေး":"Mandalay","ပုဂံ":"Bagan","ချောင်းဆုံ":"Chaungzon","ဘားအံ":"Hpa-An","စစ်တွေ":"Sittwe","ကျောက်ဖြူ":"Kyaukphyu","ရမ်းဗြဲ":"Ramree","မာန်အောင်":"Manaung","ထားဝယ်":"Dawei","မြိတ်":"Myeik","ကော့သောင်း":"Kawthaung","တောင်တန်း":"Mountains","တောင်ကြီး":"Taunggyi","ကျိုင်းတုံ":"Kengtung","မုံရွာ":"Monywa","ဟားခါး":"Hakha","မြစ်ကြီးနား":"Myitkyina","လားရှိုး":"Lashio","မော်လမြိုင်":"Mawlamyine","သံတွဲ":"Thandwe","လွိုင်ကော်":"Loikaw","စစ်ကိုင်း":"Sagaing","မကွေး":"Magway","ပခုက္ကူ":"Pakokku"};
+var GOODS={"ဆန်":"Rice","ပဲ":"Beans","လက်ဖက်":"Tea Leaves","ကျောက်စိမ်း":"Jade","ပတ္တမြား":"Ruby","ပင်လယ်စာ":"Seafood","ရာဘာ":"Rubber","ကြက်သွန်":"Onion","ကော်ဖီ":"Coffee","သနပ်ခါး":"Thanaka","ကွမ်း":"Betel","လုံချည်":"Longyi","ယွန်းထည်":"Lacquerware","ရွှေ":"Gold","ကျွန်းသစ်":"Teak"};
+var EXACT={
+"goods 15 မျိုး":"15 goods","Level အလိုက် cityပွင့်":"Cities unlock by level","Missions အမြဲရှိ":"Missions always available",
+"သင်္ဘော":"Ship","လေယာဉ်":"Plane","ကား":"Car","သင်္ဘော ရွှေသင်္ဘော":"Ship · Golden Ship","ကား ရွှေကား":"Car · Golden Car","လေယာဉ် ရွှေလေယာဉ်":"Plane · Golden Plane",
+"လုပ်ငန်း":"Business","ဘဏ်":"Bank","မစ်ရှင်":"Missions","ဈေး":"Market","ဂိုထောင်":"Warehouse","ဂိုဒေါင်":"Warehouse","ယာဉ်":"Vehicle",
+"သင်္ကြန်ပွဲတော်":"Thingyan Festival","အားလုံး":"All","လက်ထဲရှိ":"In hold","ဈေးချို":"Cheap","ဈေးကြီး":"Expensive","နားမည်":"Rest","ဝယ်":"Buy","ရောင်း":"Sell","ကျပ်":"kyat",
+"မြန်မာကုန်သွယ်ဘဏ်":"Myanmar Trade Bank","ရန်ကုန်ဘဏ်ခွဲ":"Yangon Branch","စုငွေအပ်ပြီး အတိုးရယူပါ · လိုအပ်လျှင် ချေးငွေယူပါ":"Deposit savings to earn interest · borrow when you need",
+"ပမာဏ ရွေးပါ":"Choose an amount","စုငွေစာရင်း":"Savings account","ခရီးသွားရက်တိုင်း စုငွေအပေါ် အတိုး 0.4% ရမည်။ ဓားပြများက ဘဏ်ထဲက စုငွေကို မယူနိုင်ပါ။":"Savings earn 0.4% interest every travel day. Pirates cannot take money kept in the bank.",
+"ငွေသား":"Cash","စုငွေ":"Savings","ချေးငွေ":"Loan","အပ်မည်":"Deposit","ထုတ်မည်":"Withdraw","ပြန်ဆပ်မည်":"Repay","ချေးမည်":"Borrow",
+"မဝယ်ရသေးပါ · ဝယ်ပြီးမှ ကုန်သိုလှောင်နိုင်မည်":"Not bought yet · buy it to store goods",
+"မြို့တိုင်းတွင် ဂိုထောင်ရှိပြီး ဝယ်ပြီးမှ သိုလှောင်နိုင်သည်။ အဆင့်တိုင်း ကုန် ၅၀ ခု ထပ်ဆန့်ပြီး နေ့စဉ်ထိန်းသိမ်းခ အဆင့်တစ်ခုလျှင် 15 ကျပ် ကုန်ကျသည်။ ဈေးချိုချိန် ဝယ်သိုလှောင်ပြီး ပွဲတော်ဈေးတက်ချိန် ပြန်ရောင်းပါ။":"Every city has a warehouse; buy it to store goods. Each level holds 50 more goods and costs 15 kyat/day upkeep. Buy cheap, store, and sell when festival prices rise.",
+"သိုလှောင်ထားသော ကုန်များ":"Stored goods","ရန်ကုန်ဂိုထောင် မဝယ်ရသေးသဖြင့် သိုလှောင်၍ မရသေးပါ။":"Yangon warehouse not bought yet, so you cannot store goods here.",
+"ယာဉ်ထဲက ကုန် သိုလှောင်ရန်":"Store goods from vehicle","ယာဉ်ထဲတွင် ကုန် မရှိပါ။ ဈေးမှာ အရင် ဝယ်ပါ။":"No goods in your vehicle. Buy at the Market first.",
+"မြို့တိုင်းတွင် မတူညီသော စီးပွားရေးလုပ်ငန်းငယ်များ ရှိသည်။ ရှယ်ယာသဘော ငွေထည့်ထားနိုင်ပြီး ဈေးက နေ့တိုင်း အခြေအနေပေါ်မူတည်၍ အတက်အကျ ရှိသည် — အမြတ်လည်း ရနိုင်သလို အရှုံးလည်း ဖြစ်နိုင်သည်။ အမြတ်ဝေစုကို 10 ရက်တစ်ကြိမ် ပေးသည် (နောက် 9 ရက်အတွင်း)။ ရှယ်ယာကို သက်ဆိုင်ရာမြို့သို့ ရောက်မှသာ ဝယ်နိုင်ပြီး ရောင်းချမှုကို မည်သည့်မြို့ကမဆို လုပ်နိုင်သည်။":"Each city has different small businesses. Invest like shares; prices move daily with conditions — you can profit or lose. Dividends are paid every 10 days (next in 9 days). Buy shares only in that city; sell from anywhere.",
+"ဆိပ်ကမ်း ကုန်တင်ကုန်ချ လုပ်ငန်း":"Port Cargo Handling","မြို့ပြ လက်ဖက်ရည်ဆိုင်ကွင်းဆက်":"City Teahouse Chain","တည်ငြိမ်":"Stable","မျှတ":"Balanced","ဝယ်မည်":"Buy","ရောင်းမည်":"Sell",
+"ကိုယ်ရေးအချက်အလက်နှင့် အခြား feature များ":"Profile and other features","အခြား feature များ":"Other features","💼 ကျွန်ုပ်၏ ပိုင်ဆိုင်မှုများ":"💼 My Assets",
+"စီးပွားရေးလုပ်ငန်းများ":"Businesses","လုပ်ငန်း မရှိသေးပါ":"No businesses yet","ဂိုဒေါင်များ":"Warehouses","ဂိုဒေါင် မရှိသေးပါ":"No warehouses yet",
+"🏦 စုငွေ":"🏦 Savings","💳 ချေးငွေ":"💳 Loan","🎯 လုပ်ဆောင်ဆဲ mission":"🎯 Active missions","ပိုင်ဆိုင်မှု":"Holdings","ခရီးစဉ်":"Voyages","အရောင်းအဝယ်":"Trades","မစ်ရှင် ပြီးမြောက်":"Missions done","ရောက်ဖူးသောမြို့":"Cities visited","ပွင့်ပြီးသောမြို့":"Unlocked cities","ကိုအောင်မြင့်":"Aung Myint",
+"မစ်ရှင်များ":"Missions","မွန်ပြည်နယ်":"Mon State","ကရင်ပြည်နယ်":"Kayin State","ရခိုင်ပြည်နယ်":"Rakhine State","ရှမ်းပြည်နယ်":"Shan State","ကယားပြည်နယ်":"Kayah State","ကချင်ပြည်နယ်":"Kachin State","ချင်းပြည်နယ်":"Chin State","တနင်္သာရီတိုင်း":"Tanintharyi Region","မန္တလေးတိုင်း":"Mandalay Region","စစ်ကိုင်းတိုင်း":"Sagaing Region","မကွေးတိုင်း":"Magway Region","ဧရာဝတီတိုင်း":"Ayeyarwady Region","တော်ဝင် ဧရာဝတီ":"Royal Ayeyarwady","ကျောက်စိမ်း နဂါး":"Jade Dragon","ရွှေ တော်ဝင်လှေ":"Golden Royal Boat","ဆပ်မည်":"Repay","အများဆုံး 600,000 ကျပ် ချေးနိုင်သည်":"You can borrow up to 600,000 kyat","ဖခင်ချန်ထားခဲ့တဲ့ ကုန်သွယ်ရေးလုပ်ငန်းနဲ့ ဘဏ်ချေးငွေကို အမွေဆက်ခံပြီး မိသားစုကုန်သွယ်ရေးလုပ်ငန်းကို ပြန်လည်ထူထောင်ဖို့ ခရီးစတင်ပြီ။":"You inherited your father's trading business and bank loan, and set out to rebuild the family trade.","ခံမည်":"Accept","ပို့ဆောင်မည်":"Deliver","ရောင်းချပါ":"Sell","လက်ထဲရှိ":"In hold","ယာဉ်ရွေးတဲ့ layer သို့ သွားမည် (ယာဉ်နာမည်လည်း ပြောင်းနိုင်သည်)":"Go to vehicle selection (you can also rename your vehicle)","ယာဉ် ရွေးပါ":"Choose a vehicle","ထွက်မည်":"Exit","ပိတ်မည်":"Close","ပြန်သွားမည်":"Back","သွားမည်":"Travel","ခရီးသွားမည်":"Travel","ယခုနေရာ":"You are here",
+"အချက်အလက်":"Details","ကြံ့ခိုင်မှု":"Hull","လက်နက်":"Cannons","အဖွဲ့သား":"Crew","တင်ခန်း":"Hold","နေ့စဉ်စရိတ်":"Daily cost","ဈေး":"Market","လုပ်ဆောင်ချက်":"Actions","ပြင်မည်":"Repair","အဆင့်မြှင့်မည်":"Upgrade",
+"ပင်လယ်/မြစ် ဆိပ်ကမ်းမြို့များသာ (ကုန်းတွင်းမြို့ သွားမရ)":"Sea/river ports only (no inland towns)","စံသင်္ဘော":"Standard Ship","ရွှေသင်္ဘောသင်္ဘော · Ship":"Golden Ship · Ship",
+"ခရီးသွားမည့်မြို့ ရွေးပါ":"Choose a destination","မြို့များ":"Cities","ပွင့်ပြီး":"Unlocked","မြေပြန့်":"Plains","မြစ်":"River"
+};
+var CITYK=Object.keys(CITY).sort(function(a,b){return b.length-a.length});var GOODSK=Object.keys(GOODS).sort(function(a,b){return b.length-a.length});var EXACTK=Object.keys(EXACT).sort(function(a,b){return b.length-a.length});
+
+var FRAG={"မြို့":"City","နောက်ပွဲတော်":"Next festival:","ပွဲတော်":"Festival","ရက်အတွင်း":"days","ဈေးတက်မည်":"prices will rise","တက်မည်":"will rise","ရှယ်ယာ":"shares","အလုပ်အသစ်များ":"New missions","ဝယ်ရန်":"to buy","လင်းနေသော အဆောက်အအုံကို နှိပ်၍ ဝင်ပါ":"Tap a lit building to enter","လက်ရှိ":"Current","ပျက်စီးမှု မရှိ":"No damage","ယခု":"now","ဆန့်သည်":"capacity","ပြန်အမ်း":"Refund","ရမည်":"back","ကိုယ်ထည်":"Hull","ပြီးမြောက်ပြီး":"Completed","လက်ခံထား":"Accepted","အသစ်":"new","အမြဲရှိသည်":"always available","အခန်း ၁":"Chapter 1","မှ အစပြုခြင်း":"— the beginning","နောက်အခန်း":"Next chapter","ပြည့်လျှင် ဖွင့်မည်":"to unlock","ပြက္ခဒိန်":"Calendar","လက်ခံထားသော":"Accepted","မရှိသေးပါ":"none yet","အောက်က":"Below,","တွေထဲက ရွေးလက်ခံပါ":"— choose one to accept","ခရီးသွားရက်တိုင်း":"every travel day","အပေါ်":"on","အတိုး":"interest","ရမည်":"earned","ဓားပြများက":"Pirates","ထဲက":"in the","ကို မယူနိုင်ပါ":"cannot be taken","တက်သည်":"accrues","ပြည်နယ်":"State","မွန်":"Mon","ဧရာဝတီ":"Ayeyarwady","ပဲခူးတိုင်း":"Bago Region","ရန်ကုန်တိုင်း":"Yangon Region","သိမ်းဆည်းဖိုင် တင်မည်":"Import save file","တံတားရှိသော":"with bridges","တံတားမရှိတဲ့":"unbridged","မရ":"not possible","ကွင်းရှိသော":"with an airfield","အမြန်ဆုံး":"fastest","ငွေမလောက်":"Not enough money","နောက်မှ":"later","စုဝယ်ပါ":"save up and buy","ဝယ်ပြီးလျှင်":"after buying","ဝယ်ရန်":"to buy","ကျန်မည်":"left","တာဆီးနေ":"are blocking","တားဆီးနေ":"are blocking","ကာကွယ်ရေး":"Defence: ","အင်အား":"strength","သို့ သွားရာလမ်းတွင်":"On the way to","သွားရာလမ်း":"route","ဓားပြ":"pirate","ပင်လယ်":"sea"};
+var MANGLED={"sea piratemany":"sea pirates","GoldShipShip":"Golden Ship","GoldShip":"Golden Ship","YangonPrice":"Yangon Market","Priceတက်မည်":"prices will rise","Longyi Price":"Longyi prices","Shipby Travel":"by Ship","now Yangon":"Now in Yangon","each":"Region","Buyရန်":"to buy","goodsးလမ်း":"Roads","Island City goမရ":"island towns unreachable","Planeကွင်း":"Airfield","အfastဆုံး":"fastest","ငွေမလောက်small":"Not enough money yet","nextfrom shares":"save up later","Buyပါ":"buy it","Account Onပါ":"Account","to goာလမ်းin":"route —","တားဆီးနေis":"are blocking you","pirateအင်အား":"pirate strength"};
+var FRAGK=Object.keys(FRAG).sort(function(a,b){return b.length-a.length});
+function tr(t){
+ var s=t.trim().replace(/\s+/g," "); if(EXACT[s])return t.replace(s,EXACT[s]);
+ var out=t;
+ out=out.replace(/ဈေး\s+([\d,]+)/g,"Price $1");out=out.replace(/အချိုဆုံး\s+(\S+)\s+([\d,]+)\s*ကျပ်/g,function(m,c,n){return "Cheapest "+(CITY[c]||c)+" "+n+" kyat"});
+ out=out.replace(/လက်ထဲ\s+(\d+)\s*ခု\s*·\s*ဝယ်ဈေး\s+([\d,]+)\s*·\s*အမြင့်ဆုံး\s+(\S+)\s+([\d,]+)/g,function(m,a,b,c,d){return "In hold "+a+" · bought "+b+" · highest "+(CITY[c]||c)+" "+d});
+ out=out.replace(/နောက်ပွဲတော်\s+(.+?)\s*·\s*(\S+)\s*·\s*(\d+)\s*ရက်အတွင်း\s*—\s*(\S+)\s*ဈေးတက်မည်/g,function(m,f,c,d,g){return "Next festival: "+(EXACT[f]||f.replace("ပွဲတော်"," Festival"))+" · "+(CITY[c]||c)+" · in "+d+" days — "+(GOODS[g]||g)+" prices will rise"});
+ out=out.replace(/(\S+)မြို့\s*·\s*ငွေသား\s+([\d,]+)\s*ကျပ်/g,function(m,c,n){return (CITY[c]||c)+" City · Cash "+n+" kyat"});
+ out=out.replace(/(\S+)မြို့\s*·\s*လက်ရှိ\s+(.+)/g,function(m,c,v){return (CITY[c]||c)+" City · Current "+tr(v.trim())});
+ out=out.replace(/(\S+)ဈေး/g,function(m,c){return (CITY[c]||c)+" Market"});
+ out=out.replace(/(\S+)မြို့/g,function(m,c){return (CITY[c]||c)+" City"});
+ out=out.replace(/ဂိုထောင် ဝယ်မည် · ([\d,]+) ကျပ်/g,"Buy warehouse · $1 kyat");
+ out=out.replace(/ငွေသား မလုံလောက်ပါ \(လက်ရှိ ([\d,]+) ကျပ်\)။/g,"Not enough cash (you have $1 kyat).");
+ out=out.replace(/အမြတ်ဝေစု ~([\d.]+)%/g,"Dividend ~$1%");
+ out=out.replace(/ကျပ်\/စု/g,"kyat/share");
+ out=out.replace(/အများဆုံး (\d+) စု ဝယ်နိုင်သည်/g,"You can buy up to $1 shares");
+ out=out.replace(/(\S+) · (\S+)နှင့် ဆက်စပ်သည် · ဝယ်လိုအား ပုံမှန်/g,function(m,c,g){return (CITY[c]||c)+" · linked to "+(GOODS[g]||g)+" · normal demand"});
+ out=out.replace(/(\d+) မြို့/g,"$1 cities"); out=out.replace(/(\d+) ကြိမ်/g,"$1 times"); out=out.replace(/(\d+) ခု/g,"$1");
+ out=out.replace(/· ပြီး (\d+)/g,"· done $1"); out=out.replace(/([\d,]+) ကျပ်/g,"$1 kyat");
+ CITYK.forEach(function(k){if(k==="ပြည်")out=out.replace(/ပြည်(?!နယ်)/g,"Pyay");else out=out.split(k).join(CITY[k])});
+ GOODSK.forEach(function(k){out=out.split(k).join(GOODS[k])});
+ EXACTK.forEach(function(k){if(k.length>2)out=out.split(k).join(EXACT[k])});FRAGK.forEach(function(k){out=out.split(k).join(FRAG[k])});Object.keys(MANGLED).forEach(function(k){out=out.split(k).join(MANGLED[k])});out=out.replace(/\s+/g," ");
+ return out;
+}
+function tick(){
+ var en=lang()==="en";
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(node){var n=node.parentElement;if(!n||n.closest("#tw-bar")||n.closest("#tw-top")||n.closest("script")||n.closest("style"))return;
+  var t=node.nodeValue; if(!t||!t.trim())return;
+  if(en&&(/[\u1000-\u109F]/.test(t)||/piratemany|GoldShip|YangonPrice/.test(t))){var v=tr(t);if(v!==t)node.nodeValue=v}
+  else if(!en){
+   if(t.trim()==="Profile"&&!n.closest("button")&&!n.closest("nav"))node.nodeValue="ကိုယ်ရေး";
+   else if(t.indexOf("feature")>-1)node.nodeValue=t.replace("ကိုယ်ရေးအချက်အလက်နှင့် အခြား feature များ","ကိုယ်ရေးအချက်အလက်နှင့် အခြားလုပ်ဆောင်ချက်များ").replace("အခြား feature များ","အခြားလုပ်ဆောင်ချက်များ");
+   else if(t.trim()==="🎯 လုပ်ဆောင်ဆဲ mission")node.nodeValue="🎯 လုပ်ဆောင်ဆဲမစ်ရှင်";
+  }
+ });
+}
+setInterval(function(){tick();
+ document.querySelectorAll("div.tw-fest").forEach(function(h){if(h.parentElement&&h.parentElement.closest("div.tw-fest"))return;var r=h.getBoundingClientRect();if(r.width>50&&r.x<8)h.style.transform="translateX("+(8-r.x)+"px)";h.style.maxWidth=(innerWidth-16)+"px";
+  h.querySelectorAll("*").forEach(function(n){if(!n.children.length&&/^(ကား|သင်္ဘော|လေယာဉ်|Car|Ship|Plane)$/.test(n.textContent.trim())&&innerWidth<600){var pill=n.closest("span,div");if(pill&&pill!==h)pill.style.display="none"}});});
+ document.querySelectorAll("button").forEach(function(b){if(/^Fire/.test(b.textContent.trim())){var sec=b.closest("section");if(sec)sec.style.paddingBottom="130px"}});
+},300);tick();
+})();
+</script>
+<!--TW_FIX192_END-->
+
+
+
 
 
 
