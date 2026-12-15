@@ -4083,10 +4083,77 @@ var TW_REGEX=[["^ယခု စံကား · ပိုင်ပြီး (\\d+)
  TW_PHRASES=P.concat(TW_PHRASES.filter(function(p){return !(p[0]==="ကုန်"||p[0]==="များ"||p[0]==="တိုင်း"||p[0]==="ဈေး"||p[0]==="သေး"||p[0]==="လက်")}));
 })();
 /*TW_FIX193_DICT_END*/
+/*TW_FIX194_DICT_START*/
+(function(){
+ var E={
+  "ခရီးသွားရက်တိုင်း စုငွေအပေါ် အတိုး":"Savings earn interest of",
+  "% ရမည်။ ဓားပြများက ဘဏ်ထဲက စုငွေကို မယူနိုင်ပါ။":"% every travel day. Pirates cannot take money kept in the bank.",
+  "ကျပ် · ခရီးသွားရက်တိုင်း အတိုး":"kyat · interest of",
+  "% တက်သည် · အများဆုံး":"% accrues every travel day · borrow up to",
+  "ကျပ် ချေးနိုင်သည်":"kyat",
+  "စုငွေစာရင်း":"Savings account",
+  "မဝယ်ရသေးပါ · ဝယ်ပြီးမှ ကုန်သိုလှောင်နိုင်မည်":"Not bought yet · buy it to store goods",
+  "မြို့တိုင်းတွင် ဂိုထောင်ရှိပြီး ဝယ်ပြီးမှ သိုလှောင်နိုင်သည်။ အဆင့်တိုင်း ကုန် ၅၀ ခု ထပ်ဆန့်ပြီး နေ့စဉ်ထိန်းသိမ်းခ အဆင့်တစ်ခုလျှင်":"Every city has a warehouse; buy it to store goods. Each level adds room for 50 more goods; daily upkeep per level is",
+  "ကျပ် ကုန်ကျသည်။ ဈေးချိုချိန် ဝယ်သိုလှောင်ပြီး ပွဲတော်ဈေးတက်ချိန် ပြန်ရောင်းပါ။":"kyat. Buy and store when cheap, sell again when festival prices rise.",
+  "ဂိုထောင် မဝယ်ရသေးသဖြင့် သိုလှောင်၍ မရသေးပါ။":"warehouse not bought yet, so you cannot store goods yet.",
+  "ဂိုထောင်ထဲတွင် ကုန် မရှိသေးပါ။ အောက်မှ ယာဉ်ထဲက ကုန်ကို သိုလှောင်ပါ။":"No goods in the warehouse yet. Store goods from your vehicle below.",
+  "ယာဉ်ထဲတွင် ကုန် မရှိပါ။ ဈေးမှာ အရင် ဝယ်ပါ။":"No goods in your vehicle. Buy some at the market first.",
+  "ငွေသား မလုံလောက်ပါ":"Not enough cash",
+  "မြို့တိုင်းတွင် မတူညီသော စီးပွားရေးလုပ်ငန်းငယ်များ ရှိသည်။ ရှယ်ယာသဘော ငွေထည့်ထားနိုင်ပြီး ဈေးက နေ့တိုင်း အခြေအနေပေါ်မူတည်၍ အတက်အကျ ရှိသည် — အမြတ်လည်း ရနိုင်သလို အရှုံးလည်း ဖြစ်နိုင်သည်။ အမြတ်ဝေစုကို":"Every city has different small businesses. Invest like shares; prices move daily with conditions — you can profit or lose. Dividends are paid every",
+  "ရက်တစ်ကြိမ် ပေးသည်":"days",
+  "။ ရှယ်ယာကို သက်ဆိုင်ရာမြို့သို့ ရောက်မှသာ ဝယ်နိုင်ပြီး ရောင်းချမှုကို မည်သည့်မြို့ကမဆို လုပ်နိုင်သည်။":". Buy shares only when you are in that city; sell from any city.",
+  "အခြားမြို့များရှိ လုပ်ငန်းများကို ထိုမြို့သို့ ခရီးသွားရောက်၍ ဝယ်ယူနိုင်သည်။":"Businesses in other cities can be bought by travelling there.",
+  "ဝယ်လိုအား မြင့်နေသည်":"demand is high",
+  "ဝယ်လိုအား နည်းနေသည်":"demand is low",
+  "ဝယ်လိုအား ပုံမှန်":"demand is normal",
+  "နှင့် ဆက်စပ်သည် ·":"linked ·",
+  "ဖခင်ချန်ထားခဲ့တဲ့ ကုန်သွယ်ရေးလုပ်ငန်းနဲ့ ဘဏ်ချေးငွေကို အမွေဆက်ခံပြီး မိသားစုကုန်သွယ်ရေးလုပ်ငန်းကို ပြန်လည်ထူထောင်ဖို့ ခရီးစတင်ပြီ။":"You inherited your father's trading business and bank loan, and set out to rebuild the family trade.",
+  "မစ်ရှင်အသစ်များ":"new missions",
+  "ကိုယ်ရေးအချက်အလက်နှင့် အခြား feature များ":"Profile and other features",
+  "ကိုယ့်နာမည်":"Your name",
+  "အကောင့်ကို မှတ်သားထားမည်":"Remember this account",
+  "ဒီ browser မှာ မှတ်သားထားပြီး နောက်တစ်ခါ ဖွင့်တိုင်း အကောင့် ပြန်ဝင်စရာ မလိုဘဲ ဆက်ဆော့နိုင်မည်။":"Stay signed in on this browser so you can keep playing without logging in again.",
+  "မြို့ပုံလေးကို နှိပ်ပြီး ရွေးပါ · မြေပုံကို ပွတ်ဆွဲ ရွှေ့နိုင်ပြီး လက်နှစ်ချောင်းဖြင့် zoom ဆွဲနိုင်သည်":"Tap a city icon to select it · Drag to move the map, pinch to zoom",
+  "ဆိုက်ရောက်နိုင်သည်":"can reach here:",
+  "စစ်တွေ":"Sittwe",
+  "ရွှေသင်္ဘောသင်္ဘော":"Golden Ship",
+  "ရွှေကားကား":"Golden Car",
+  "ရွှေလေယာဉ်လေယာဉ်":"Golden Plane",
+  "သင်္ဘောနာမည်":"Ship name",
+  "ကားနာမည်":"Car name",
+  "လေယာဉ်နာမည်":"Plane name",
+  "နှင့် တိုက်ပွဲ!":"battle!",
+  "သို့ သွားရာလမ်းတွင်":"On the way to",
+  "တားဆီးနေသည်။ ကာကွယ်ရေးလက်နက်":"are blocking you. Cannons",
+  "လက် · အဖွဲ့သား":"· Crew",
+  "ဦး · ဓားပြအင်အား":"· Pirate strength",
+  "ပစ်ခတ်မည် (Fire)":"Fire",
+  "ထွက်ပြေးမည် (Flee)":"Flee",
+  "ကျပ် ပေးမည်":" kyat — pay tribute",
+  "ပင်လယ်ဓားပြသင်္ဘော":"Sea pirate ship",
+  "လမ်းဓားပြကား":"Road pirate car",
+  "သင့်":"Your "
+ };
+ Object.keys(E).forEach(function(k){TW_EXACT[k]=E[k]});
+ var R=[
+  ["^(.+)မှ မစ်ရှင်အသစ်များ \\(အမြဲရှိ\\)$","New missions from $1 (always available)"],
+  ["^နေ့ (\\d+) ရောက်$","arrives day $1"],
+  ["^\\(နောက် (\\d+) ရက်အတွင်း\\)$","(next in $1 days)"],
+  ["^အများဆုံး (\\d+) စု ဝယ်နိုင်သည်$","you can buy up to $1 shares"],
+  ["^(.+) ဂိုထောင်$","$1 Warehouse"]
+ ];
+ TW_REGEX=R.concat(TW_REGEX);
+ var P=[["စစ်တွေ","Sittwe"],["ဝယ်လိုအား","demand"],["မလုံလောက်ပါ","is not enough"],
+  ["သိုလှောင်၍ မရသေးပါ","cannot store goods yet"],["ရောင်းချမှု","selling"],
+  ["ခရီးသွားရောက်၍","by travelling there"],["ဝယ်ယူနိုင်သည်","can be bought"]];
+ TW_PHRASES=P.concat(TW_PHRASES);
+})();
+/*TW_FIX194_DICT_END*/
+
 var TW_LANG="my";
 function twGetLang(){
-  try{var s=freshStore(); if(s&&s.lang)return s.lang;}catch(e){}
   try{var l=localStorage.getItem("tw-lang"); if(l)return l;}catch(e){}
+  try{var s=freshStore(); if(s&&s.lang)return s.lang;}catch(e){}
   return "my";
 }
 function twSetLang(l){
@@ -4838,7 +4905,7 @@ setInterval(function(){tick();
 <script>
 (function(){if(window.__tw193)return;window.__tw193=1;
 function lang(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return"my"}}
-var FIX=[["YangonMarket","Yangon Market"],["BagoMarket","Bago Market"],["YangonCity","Yangon City"],["BagoCity","Bago City"],
+var FIX=[["IslandGold","Teak & Gold"],["Golden ShipShip","Golden Ship"],["Golden CarCar","Golden Car"],["Golden PlanePlane","Golden Plane"],["Shipname","Ship name"],["Carname","Car name"],["Planename","Plane name"],["YangonWarehouse","Yangon Warehouse"],["BagoWarehouse","Bago Warehouse"],["CityTap","City · Tap"],["Rigelinked","Rice linked"],["Riceslinked","Rice linked"],["Leaveslinked","Leaves linked"],["daypaid","days, paid"],["10 day paid once","paid every 10 days"],["ယ်ရေးDetailsနှင့်","Profile and other features"],["Profile ယ်ရေးDetailsနှင့် Other features","Profile and other features"],["YangonMarket","Yangon Market"],["BagoMarket","Bago Market"],["YangonCity","Yangon City"],["BagoCity","Bago City"],
 ["Marketwill rise","prices will rise"],["Longyi priceswill","Longyi prices will"],["Tea Leaves Tea leaves","Tea Leaves"],["Betelသီး","Betel nut"],
 ["Carby Travel","by Car"],["Shipby Travel","by Ship"],["Planeby Travel","by Plane"],["Skin many","Skins"],
 ["တော်ဝင်Ayeyarwady","Royal Ayeyarwady"],["Jadeနဂါး","Jade Dragon"],["Goldတော်ဝင်လှေ","Golden Royal Barge"],["Island Gold","Teak & Gold"],
@@ -4849,7 +4916,7 @@ var FIX=[["YangonMarket","Yangon Market"],["BagoMarket","Bago Market"],["YangonC
 ["Not enough moneysmall","Not enough money yet"],["later sharesbuy it","save up and buy later"],["Buy per goodsto buy","After buying, cash left for goods:"],
 ["kyatonly have","kyat in cash"],["Missionsnew","New missions"],["FestivalCalendar","Festival calendar"],["လက်Accept","Accept"],["Yangonတိုင်း","Yangon Region"],["Bagoတိုင်း","Bago Region"],["Shipဖြင့် Travel","by Ship"],["Carဖြင့် Travel","by Car"],["ကျွန်းGold","Teak & Gold"],["Skin များ","Skins"],["ဝတ်ထားသည်","Equipped"],["ကစားနည်း","How to play"],["Holdingsစုစု","Total holdings"],["sharesတန်ဖိုး","Share value"],["Yangonဈေး","Yangon Market"],["Bagoသို့","to Bago"],["Patheinသို့","to Pathein"],["1 days","1 day"],["1 times","1 time"]];
 
-var MYMAP=[["Level အလိုက် Cityပွင့်","Cities unlock by level"],["new Open","Register"],["Account On Vehicle Select","Create account and choose a vehicle"],["Account On","Create account"],
+var MYMAP=[["pricesြီး","Expensive"],["ဈေးကြီး","Expensive"],["Islandသစ်","Teak"],["ကျွန်းသစ်","Teak"],["In holdရှိ","In hold"],["လက်ထဲရှိ","In hold"],["Create accountပါ","Create account"],["Buyပြီးမှ","after buying"],["ဝယ်ပြီးမှ","after buying"],["Buyသိုလှောင်ပြီး","buy and store"],["ဝယ်သိုလှောင်ပြီး","buy and store"],["Marketက","prices"],["ဈေးက","prices"],["seapirateများနှင့် တိုက်ပွဲ!","Battle with sea pirates!"],["seapirateများ","sea pirates"],["ပင်လယ်ဓားပြများ","sea pirates"],["are blockingသည်","are blocking you"],["သင့်Ship","Your Ship"],["seapirateShip","Sea pirate ship"],["ပစ်ခတ်မည် (Fire)","Fire"],["ထွက်ပြေးမည် (Flee)","Flee"],["kyat ပေးမည်","kyat — pay tribute"],["Yangonမှ","From Yangon"],["ဖခင်ချန်ထားခဲ့တဲ့ ကုန်သွယ်ရေးBusinessနဲ့ BankLoan အမွေဆက်ခံပြီး မိသားစုကုန်သွယ်ရေးBusiness ပြန်လည်ထူထောင်ဖို့ ခရီးစတင်ပြီ။","You inherited your father's trading business and bank loan, and set out to rebuild the family trade."],["ဒီ browser မှာ မှတ်သားထားပြီး နောက်တစ်ခါ ဖွင့်တိုင်း အကောင့် ပြန်ဝင်စရာ မလိုဘဲ ဆက်ဆော့နိုင်မည်။","Stay signed in on this browser so you can keep playing without logging in again."],["Remember me ဒီ browser fromာ rememberထား nextတစ်ခါ On Region Account ပြန်ဝင်စရာ မလိုဘဲ ဆက်ဆော့နိုင်မည်.","Remember me — stay signed in on this browser so you can keep playing without logging in again."],["ယ့်name","Your name"],["ကိုယ့်နာမည်","Your name"],["ခရီးသွားdayတိုင်း","every travel day"],["ခရီးသွားရက်တိုင်း","every travel day"],["Savings earn interest 0.4% earned. Pirates Bankin the Savings မယူနိုင်ပါ.","Savings earn 0.4% interest every travel day. Pirates cannot take money kept in the bank."],["မBuyရသေးပါ · after buying ကုန်သိုလှောင်နိုင်မည်","Not bought yet · buy it to store goods"],["မဝယ်ရသေးပါ · ဝယ်ပြီးမှ ကုန်သိုလှောင်နိုင်မည်","Not bought yet · buy it to store goods"],["Cash မလုံလောက်ပါ","Not enough cash"],["မလုံလောက်ပါ","is not enough"],["YangonWarehouse မBuyရသေးသဖြင့် သိုလှောင်၍ not possibleသေးပါ.","Yangon warehouse not bought yet, so you cannot store goods yet."],["ဂိုထောင် မဝယ်ရသေးသဖြင့် သိုလှောင်၍ မရသေးပါ။","warehouse not bought yet, so you cannot store goods yet."],["Store goods from vehicle Vehicleထဲတွင် ကုန် not possibleှိပါ. Marketမှာ first buy it.","No goods in your vehicle. Buy some at the market first."],["ယာဉ်ထဲတွင် ကုန် မရှိပါ။ ဈေးမှာ အရင် ဝယ်ပါ။","No goods in your vehicle. Buy some at the market first."],["Buyလိုအား မြင့်နေသည်","demand is high"],["Buyလိုအား နည်းနေသည်","demand is low"],["Buyလိုအား ပုံမှန်","demand is normal"],["ဝယ်လိုအား မြင့်နေသည်","demand is high"],["ဝယ်လိုအား နည်းနေသည်","demand is low"],["ဝယ်လိုအား ပုံမှန်","demand is normal"],["အခြား Cityများရှိ Businessများ ထို Cityသို့ ခရီးသွားရောက်၍ Buyယူနိုင်သည်.","Businesses in other cities can be bought by travelling there."],["အခြားမြို့များရှိ လုပ်ငန်းများကို ထိုမြို့သို့ ခရီးသွားရောက်၍ ဝယ်ယူနိုင်သည်။","Businesses in other cities can be bought by travelling there."],["Sellချမှု","selling"],["ရောင်းချမှု","selling"],["စု Buyနိုင်သည်","shares you can buy"],["စု ဝယ်နိုင်သည်","shares you can buy"],["Yangonမှ new missions (always available)","New missions from Yangon (always available)"],["Mawlamyineသို့ travel","Travel to Mawlamyine"],["Bagoသို့","to Bago"],["Mawlamyineသို့","to Mawlamyine"],["Gold့နိုင်ပြီး လက်နှစ်ချောင်းဖြင့် zoom ဆွဲနိုင်သည်","Drag to move the map, pinch to zoom"],["မြို့ပုံလေးကို နှိပ်ပြီး ရွေးပါ · မြေပုံကို ပွတ်ဆွဲ ရွှေ့နိုင်ပြီး လက်နှစ်ချောင်းဖြင့် zoom ဆွဲနိုင်သည်","Tap a city icon to select it · Drag to move the map, pinch to zoom"],["စစ်င်း","Sittwe"],["စစ်တွေ","Sittwe"],["နေ့ 2 ရောက်","arrives day 2"],["ဆိုက်ရောက်နိုင်သည်","can reach here:"],["ကိုယ်ရေးအချက်အလက်နှင့် အခြား feature များ","Profile and other features"],["Level အလိုက် Cityပွင့်","Cities unlock by level"],["new Open","Register"],["Account On Vehicle Select","Create account and choose a vehicle"],["Account On","Create account"],
 ["PIN fromတ်ထားပါ. PIN မေ့go per ပြန်ရယူနိုင်သော fewလမ်း not possibleှိပါ.","Remember your PIN. There is no way to recover a forgotten PIN."],
 ["Your name အရင် enter","Enter your name first"],["အရင် enter","enter first"],["အရင်","first"],
 ["ဧည့်သည်","Guest"],["အစငွေ","starting funds"],["ပါပြီး","included"],["စရိတ်","cost"],["/ရက်","/day"],["ရက်","day"],
@@ -4864,7 +4931,7 @@ function tick(){var en=lang()==="en"||/Solo Mode|CHOOSE A VEHICLE|Yangon Market|
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  nodes.forEach(function(n){var p=n.parentElement;if(!p||p.closest("script")||p.closest("style"))return;var t=n.nodeValue,v=t;
   FIX.forEach(function(f){v=v.split(f[0]).join(f[1])});MYMAP.forEach(function(f){v=v.split(f[0]).join(f[1])});
-  v=v.replace(/([A-Za-z])(Market|City|Region|State)\b/g,"$1 $2").replace(/\b(Car|Ship|Plane)by\b/g,"by $1");
+  v=v.replace(/([A-Za-z])(Market|City|Region|State|Warehouse|Business|Bank|Missions|Vehicle|linked)\b/g,"$1 $2").replace(/\b(Car|Ship|Plane)by\b/g,"by $1");
   if(v!==t)n.nodeValue=v;
   if(/^(Yangon|Bago)$/.test(v.trim())&&p.nextSibling&&/^(Market|City)$/.test((p.nextSibling.textContent||"").trim())&&!/\s$/.test(v))n.nodeValue=v+" ";});
 }
@@ -4875,11 +4942,11 @@ document.head.appendChild(st);
 function syncTop(){try{var top=document.getElementById("tw-top");if(!top)return;
  var raw=window.__TW_SAVE__||"{}";var save=typeof raw==="string"?JSON.parse(raw):raw;if(typeof save==="string")save=JSON.parse(save);
  var accts=save.accounts||[];var acct=accts.find(function(x){return x.id===save.rememberedAccountId&&x.state})||accts.find(function(x){return x.state&&x.state.started})||accts.find(function(x){return x.state})||{};
- var stt=acct.state||save.legacyState||save.state||{};
+ var stt=acct.state||save.legacyState||save.state||{};if(typeof stt==="string"){try{stt=JSON.parse(stt)}catch(e){stt={}}}
  var ch={};try{ch=JSON.parse(localStorage.getItem("tw-char")||"{}")}catch(e){}
- var name=stt.playerName||acct.displayName||ch.name||ch.playerName;
+ var name=(stt.playerName&&stt.playerName!=="Guest"?stt.playerName:null)||acct.displayName||ch.name||ch.playerName||stt.playerName;
  if(name){var n=top.querySelector(".name");if(n)n.textContent=name;}
- function set(sel,v){var e=top.querySelector(sel);if(e&&v!=null)e.textContent=(+v||0).toLocaleString();}
+ function set(sel,v){var e=top.querySelector(sel);if(e&&v!=null){if(!+v&&e.textContent.trim()!=="0"&&!+stt.cash&&!+(stt.loan||stt.debt))return;e.textContent=(+v||0).toLocaleString();}}
  set(".cash",stt.cash);set(".dep",stt.savings!=null?stt.savings:stt.deposit);set(".loan",stt.loan!=null?stt.loan:stt.debt);
  var lv=top.querySelector(".lv");if(lv&&stt.level)lv.textContent="Lv."+stt.level;
 }catch(e){}}
@@ -4907,5 +4974,157 @@ setInterval(syncTop,700);syncTop();
 
 
 
+
+<!--TW_FIX194_START-->
+<style id="tw-fix194">
+@media(max-width:600px){
+ #tw-top .av{width:64px!important;height:64px!important}
+ #tw-top .av img.face{inset:10px!important;width:44px!important;height:44px!important}
+ #tw-top .lv{font-size:10px!important;padding:0 7px!important;bottom:-3px!important}
+ #tw-top .name{font-size:15px!important;line-height:1.3!important}
+ #tw-top .exp{font-size:10px!important}
+ #tw-top .pills{flex-wrap:nowrap!important;gap:4px!important;margin-top:5px!important}
+ #tw-top .pill{gap:3px!important;padding:1px 7px 1px 1px!important;font-size:12px!important;white-space:nowrap!important}
+ #tw-top .pill img{width:19px!important;height:19px!important}
+ #tw-top .side{gap:5px!important}
+ #tw-top .side button{width:38px!important;height:38px!important}
+ #tw-top .sub{font-size:12px!important}
+ #tw-bar button{font-size:10.5px!important}
+ .building-label-inner{max-width:44vw!important}
+ div.tw-fest.absolute{width:100vw!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;box-sizing:border-box!important}
+ .tw-city-sec span[aria-hidden="true"].absolute{z-index:20!important}
+ .premium-card:has(>.tw-skin-gallery){display:block!important;height:auto!important}
+ .tw-skin-gallery{position:static!important;grid-row:auto!important;margin-top:10px!important}
+ .tw-ship-actions{height:auto!important;max-height:none!important}
+ div.tw-fest.absolute>div:last-child{padding-left:86px!important}
+ section[aria-label*="battle"],section[aria-label*="တိုက်ပွဲ"]{padding-top:36px!important;padding-bottom:36px!important;box-sizing:border-box!important}
+}
+</style>
+<script>
+(function(){if(window.__tw194)return;window.__tw194=1;
+function lang(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return"my"}}
+var WHOLE={"Golden ShipShip · Ship":"Golden Ship · Ship","Golden CarCar · Car":"Golden Car · Car",
+ "Golden PlanePlane · Plane":"Golden Plane · Plane","Shipname":"Ship name","Carname":"Car name",
+ "YangonWarehouse":"Yangon Warehouse","BagoWarehouse":"Bago Warehouse"};
+function clampLabels(){
+ var vw=window.innerWidth;
+ document.querySelectorAll(".building-label-inner").forEach(function(el){
+  var prev=parseFloat(el.dataset.tw194dx||"0");
+  if(prev)el.style.removeProperty("transform");
+  var r=el.getBoundingClientRect();
+  if(r.width<2)return;
+  var dx=0;
+  if(r.left<8)dx=8-r.left;
+  else if(r.right>vw-8)dx=(vw-8)-r.right;
+  dx=Math.round(dx);
+  el.dataset.tw194dx=String(dx);
+  if(dx)el.style.setProperty("transform","translateX("+dx+"px)","important");else el.style.removeProperty("transform");
+ });
+}
+function cleanWhole(){
+ if(lang()!=="en")return;
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+ while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(function(n){
+  var p=n.parentElement;if(!p||p.closest("script")||p.closest("style"))return;
+  var t=n.nodeValue.trim();
+  if(WHOLE[t])n.nodeValue=n.nodeValue.replace(t,WHOLE[t]);
+ });
+}
+var EXACT={
+ "ဖခင်ချန်ထားခဲ့တဲ့ ကုန်သွယ်ရေးလုပ်ငန်းနဲ့ ဘဏ်ချေးငွေကို အမွေဆက်ခံပြီး မိသားစုကုန်သွယ်ရေးလုပ်ငန်းကို ပြန်လည်ထူထောင်ဖို့ ခရီးစတင်ပြီ။":"You inherited your father's trading business and bank loan, and set out to rebuild the family trade.",
+ "မြို့တိုင်းတွင် ဂိုထောင်ရှိပြီး ဝယ်ပြီးမှ သိုလှောင်နိုင်သည်။ အဆင့်တိုင်း ကုန် ၅၀ ခု ထပ်ဆန့်ပြီး နေ့စဉ်ထိန်းသိမ်းခ အဆင့်တစ်ခုလျှင်":"Every city has a warehouse; buy it to store goods. Each level adds room for 50 more goods; daily upkeep per level is",
+ "ကျပ် ကုန်ကျသည်။ ဈေးချိုချိန် ဝယ်သိုလှောင်ပြီး ပွဲတော်ဈေးတက်ချိန် ပြန်ရောင်းပါ။":"kyat. Buy and store when cheap, sell again when festival prices rise.",
+ "ဂိုထောင် မဝယ်ရသေးသဖြင့် သိုလှောင်၍ မရသေးပါ။":" warehouse not bought yet, so you cannot store goods yet.",
+ "ယာဉ်ထဲတွင် ကုန် မရှိပါ။ ဈေးမှာ အရင် ဝယ်ပါ။":"No goods in your vehicle. Buy some at the market first.",
+ "မြို့တိုင်းတွင် မတူညီသော စီးပွားရေးလုပ်ငန်းငယ်များ ရှိသည်။ ရှယ်ယာသဘော ငွေထည့်ထားနိုင်ပြီး ဈေးက နေ့တိုင်း အခြေအနေပေါ်မူတည်၍ အတက်အကျ ရှိသည် — အမြတ်လည်း ရနိုင်သလို အရှုံးလည်း ဖြစ်နိုင်သည်။ အမြတ်ဝေစုကို":"Every city has different small businesses. Invest like shares; prices move daily with conditions — you can profit or lose. Dividends are paid every",
+ "။ ရှယ်ယာကို သက်ဆိုင်ရာမြို့သို့ ရောက်မှသာ ဝယ်နိုင်ပြီး ရောင်းချမှုကို မည်သည့်မြို့ကမဆို လုပ်နိုင်သည်။":". Buy shares only when you are in that city; sell from any city.",
+ "အခြားမြို့များရှိ လုပ်ငန်းများကို ထိုမြို့သို့ ခရီးသွားရောက်၍ ဝယ်ယူနိုင်သည်။":"Businesses in other cities can be bought by travelling there.",
+ "ခရီးသွားရက်တိုင်း စုငွေအပေါ် အတိုး":"Savings earn interest of",
+ "% ရမည်။ ဓားပြများက ဘဏ်ထဲက စုငွေကို မယူနိုင်ပါ။":"% every travel day. Pirates cannot take money kept in the bank.",
+ "ဒီ browser မှာ မှတ်သားထားပြီး နောက်တစ်ခါ ဖွင့်တိုင်း အကောင့် ပြန်ဝင်စရာ မလိုဘဲ ဆက်ဆော့နိုင်မည်။":"Stay signed in on this browser so you can keep playing without logging in again.",
+ "ကိုယ်ရေးအချက်အလက်နှင့် အခြား feature များ":"Profile and other features",
+ "မြို့ပုံလေးကို နှိပ်ပြီး ရွေးပါ · မြေပုံကို ပွတ်ဆွဲ ရွှေ့နိုင်ပြီး လက်နှစ်ချောင်းဖြင့် zoom ဆွဲနိုင်သည်":"Tap a city icon to select it · Drag to move the map, pinch to zoom",
+ "ဈေးကြီး":"Expensive","ကျွန်းသစ်":"Teak","လက်ထဲရှိ":"In hold",
+ "ပင်လယ်ဓားပြများ":"sea pirates","လမ်းဓားပြများ":"road pirates","ကုန်းလမ်း/တံတားရှိသော မြို့များသာ (တံတားမရှိတဲ့ ကျွန်းမြို့ သွားမရ)":"Road/bridged towns only (unbridged island towns unreachable)","လေယာဉ်ကွင်းရှိသော မြို့များသာ · အမြန်ဆုံး":"Towns with an airfield only · fastest","အသံအတိုး/အကျယ်":"Volume","ဘာသာစကား · Language":"Language","အကောင့် မဝင်ဘဲ Guest အဖြစ် ဆော့နိုင်သည်။ အကောင့်ဖွင့်လျှင် လက်ရှိ progress အကောင့်ထဲ ရွှေ့ပေးမည်။":"You can play as a guest without an account. If you register, your current progress moves into the account.",
+ "နှင့် တိုက်ပွဲ!":" battle!","သို့ သွားရာလမ်းတွင်":" On the way to ",
+ "တားဆီးနေသည်။ ကာကွယ်ရေးလက်နက်":" are blocking you. Cannons ",
+ "လက် · အဖွဲ့သား":"· Crew","ဦး · ဓားပြအင်အား":"· Pirate strength",
+ "ပစ်ခတ်မည် (Fire)":"Fire","ထွက်ပြေးမည် (Flee)":"Flee","ကျပ် ပေးမည်":" kyat — pay tribute",
+ "ပင်လယ်ဓားပြသင်္ဘော":"Sea pirate ship","လမ်းဓားပြကား":"Road pirate car","သင့်":"Your ","ရန်ကုန်မြို့":"Yangon City","ပဲခူးမြို့":"Bago City","ပုသိမ်မြို့":"Pathein City","မော်လမြိုင်မြို့":"Mawlamyine City","ဈေးတက်မည်":" prices will rise","မြို့":" City","ကုန်ဝယ်":"Buy goods","ကုန်ဝယ်မည်":"Buy goods","ကုန်ဝယ် · ရောင်း":"Buy goods · Sell",
+ "ဆက်တင်နှင့် အကောင့်":"Settings and account","အသံ":"Sound","နောက်ခံအသံ":"Ambient sound",
+ "မြို့ · ဈေး · ခရီးသွား ပတ်ဝန်းကျင်အသံများ":"City · Market · Travel ambient sounds",
+ "အသံအကျယ်":"Volume","PIN ပြောင်းမည်":"Change PIN","ဘာသာစကား":"Language",
+ "အကောင့်":"Account","အကောင့် မဝင်ဘဲ ဧည့်သည်အဖြစ် ဆော့နိုင်သည်။ အကောင့်ဖွင့်လျှင် လက်ရှိတိုးတက်မှု အကောင့်ထဲ ရွှေ့ပေးမည်။":"You can play as a guest without an account. If you register, your current progress moves into the account.",
+ "အကောင့် ဖွင့်မည်":"Register","အကောင့် ဝင်မည်":"Log in","ကစားသူနာမည်":"Player name",
+ "အကောင့်အမည် (English)":"Username (English)","PIN (ဂဏန်း ၄-၈ လုံး)":"PIN (4–8 digits)",
+ "PIN (ဂဏန်း ၄–၈ လုံး)":"PIN (4–8 digits)","အကောင့် ဖွင့်ပြီး ဆော့မည်":"Create account and play",
+ "အကောင့် ဝင်ပြီး ဆော့မည်":"Log in and play",
+ "PIN မှတ်ထားပါ။ PIN မေ့သွားလျှင် ပြန်ရယူနိုင်သော နည်းလမ်း မရှိပါ။":"Remember your PIN. There is no way to recover a forgotten PIN.",
+ "PIN ကို မှတ်ထားပါ။ PIN မေ့သွားလျှင် ပြန်ရယူနိုင်သော နည်းလမ်း မရှိပါ။":"Remember your PIN. There is no way to recover a forgotten PIN.","မှ မစ်ရှင်အသစ်များ (အမြဲရှိ)":"— new missions (always available)","နှင့် ဆက်စပ်သည် ·":" linked ·","ဂိုထောင်":" Warehouse","ကျပ် ကုန်ကျသည်။ ဈေးချိုချိန် ဝယ်သိုလှောင်ပြီး ပွဲတော်ဈေးတက်ချိန် ပြန်ရောင်းပါ။":" kyat. Buy and store when cheap, sell again when festival prices rise."
+};
+var busy=false;
+function exactPass(){
+ if(lang()!=="en"||busy)return; busy=true;
+ try{
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+   var p=n.parentElement;if(!p||p.closest("script")||p.closest("style"))return;
+   var t=n.nodeValue.trim();
+   if(EXACT[t]&&n.nodeValue.trim()!==EXACT[t])n.nodeValue=EXACT[t];
+  });
+  nodes.forEach(function(n){
+   var t=n.nodeValue.trim();
+   var m=t.match(/^ထွက်ပြေးမလွတ်ပါ။ ကြံ့ခိုင်မှု (\d+) ထိခိုက်ခဲ့သည်။$/);
+   if(m)n.nodeValue="Could not escape. Hull took "+m[1]+" damage.";
+   m=t.match(/^(.+) (\d+) ထိခိုက် · သင့်(.+) (\d+) ထိခိုက်ခဲ့သည်။$/);
+   if(m)n.nodeValue=m[1]+" took "+m[2]+" damage · your "+m[3]+" took "+m[4]+" damage.";
+  });
+  // Shipyard hero: "Golden Ship" + sibling "Ship · Ship" -> drop duplicate
+  document.querySelectorAll("span").forEach(function(el){
+   if(el.children.length||el.dataset.tw194dedupe)return;
+   var t=el.textContent.trim();
+   var m=t.match(/^(Ship|Car|Plane) · \1$/);
+   if(m){el.textContent="· "+m[1];el.dataset.tw194dedupe="1";}
+  });
+ }catch(e){}
+ busy=false;
+}
+try{
+ var obs=new MutationObserver(function(){exactPass();try{clampLabels()}catch(e){}});
+ obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+}catch(e){}
+function layoutFix(){
+ if(window.innerWidth>600)return;
+ document.querySelectorAll("section").forEach(function(sec){
+  var al=sec.getAttribute("aria-label")||"";
+  if(al.indexOf("တိုက်ပွဲ")>-1||/battle/i.test(al)){
+   sec.style.setProperty("padding-top","40px","important");
+   sec.style.setProperty("padding-bottom","8px","important");
+   sec.style.setProperty("box-sizing","border-box","important");
+   sec.style.setProperty("height","calc(100dvh - 282px)","important");
+   sec.style.setProperty("max-height","calc(100dvh - 282px)","important");
+   sec.style.setProperty("transform","scale(.9)","important");
+   sec.style.setProperty("transform-origin","top center","important");
+   sec.querySelectorAll("div").forEach(function(d){if(d.className&&String(d.className).indexOf("flex-1")>-1&&String(d.className).indexOf("overflow-hidden")>-1){d.style.setProperty("max-height","300px","important");d.style.setProperty("flex","0 0 300px","important");}});
+   sec.querySelectorAll("button").forEach(function(b){b.style.setProperty("font-size","14px","important");b.style.setProperty("padding-top","8px","important");b.style.setProperty("padding-bottom","8px","important");});
+  }
+ });
+ var gal=document.querySelector(".tw-skin-gallery");
+ if(gal&&gal.parentElement){
+  gal.parentElement.style.setProperty("display","block","important");
+  gal.parentElement.style.setProperty("height","auto","important");
+  gal.style.setProperty("position","static","important");
+  gal.style.setProperty("grid-row","auto","important");
+  gal.style.setProperty("grid-column","auto","important");
+  gal.style.setProperty("margin-top","10px","important");
+ }
+}
+function tick(){try{clampLabels();cleanWhole();exactPass();layoutFix();}catch(e){}}
+setInterval(tick,400);window.addEventListener("resize",tick);tick();
+})();
+</script>
+<!--TW_FIX194_END-->
 </body>
 </html>
