@@ -4436,6 +4436,36 @@ body .tw-sheet-wrap .tw-sheet{max-height:100%!important;overflow-y:auto!importan
 })();
 </script>
 <!--TW_FIX188_END-->
+<!--TW_FIX189_START--><style>
+/* fix189 professional: one layer, bars, no overlap/clip, PC+phone */
+:root{--tw189-max:1180px}
+html,body{overflow-x:hidden!important}
+button{min-height:40px}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd76a!important;outline-offset:2px}
+.tw-ship-screen,.tw-map-sec,.tw-bank,.tw-missions,.tw-profile-sec,.tw-sheet{max-width:var(--tw189-max)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+.tw-ship-screen{overflow-y:auto!important;overflow-x:hidden!important;padding-left:14px!important;padding-right:14px!important}
+.tw-ship-screen .premium-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex-wrap:wrap!important;gap:12px!important}
+.tw-ship-hero{height:clamp(200px,34dvh,320px)!important;overflow:hidden!important}
+.tw-ship-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tw-ship-cards>*{min-width:0!important;overflow:hidden!important}
+[role="dialog"]{max-width:min(96vw,860px)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+.tw-market-panel{max-width:min(96vw,860px)!important}
+#tw-toast{z-index:400!important;bottom:calc(var(--tw185-bot,96px) + 14px)!important;max-width:92vw!important}
+#tw-top,#tw-bar{z-index:300!important}
+@media(max-width:600px){.tw-ship-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tw-ship-hero{height:220px!important}button{min-height:44px}}
+@media(min-width:900px){.tw-city-sec{max-width:none!important}.tw-ship-screen .premium-card{display:grid!important;grid-template-columns:1fr 1fr!important}}
+</style><script>
+(function(){var last="";setInterval(function(){
+ var dlgs=[...document.querySelectorAll('[role="dialog"]')].filter(function(e){var c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"});
+ dlgs.slice(1).forEach(function(e){e.style.display="none"});
+ var entered=!!document.querySelector(".tw-city-sec,.tw-map-sec,.tw-ship-screen,.tw-bank,.tw-missions,.tw-profile-sec");
+ document.body.classList.toggle("tw189-in",entered);
+ document.querySelectorAll(".tw-ship-screen").forEach(function(e){e.style.setProperty("max-width","1180px","important");e.style.setProperty("margin-left","auto","important");e.style.setProperty("margin-right","auto","important")});
+ document.querySelectorAll(".tw-ship-screen .premium-card").forEach(function(e){e.style.setProperty("height","auto","important");e.style.setProperty("max-height","none","important");e.style.setProperty("overflow","visible","important")});
+ ["tw-top","tw-bar"].forEach(function(id){var e=document.getElementById(id);if(e&&entered){e.style.display="";e.style.visibility="visible";e.style.opacity="1"}});
+},500)})();
+</script><!--TW_FIX189_END-->
+
 
 
 
