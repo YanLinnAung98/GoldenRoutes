@@ -37,7 +37,7 @@
 .nav-bar{--dim:#c9d6e8;--accent:#f0c75e;--surface:#0b2d52;--surface-2:#123a63;--border:#e3b34c55;background:linear-gradient(0deg,#061a30,#082341 60%,#0b2d52);border-top:1px solid #e3b34c55;color:#f7ecd2}
 </style>
 </head>
-  <body>
+  <body><!--TW_FIX201_BOOT--><style>html,body{background:#04182f!important}#tw201-boot{position:fixed;inset:0;z-index:2147483647;background:#04182f;display:flex;align-items:center;justify-content:center;color:#f5dc9a;font:700 20px system-ui,sans-serif;letter-spacing:4px}</style><div id="tw201-boot">GOLDEN ROUTES</div><script>(function(){var t0=Date.now();function lang(){try{return localStorage.getItem("tw-lang")==="en"?"en":"my"}catch(e){return"my"}}function ready(){var e=document.getElementById("tw-entry");if(document.querySelector(".tw-city-sec,.tw-veh-screen"))return true;if(!e)return false;var en=lang()==="en";var ok=true;e.querySelectorAll("[data-my]").forEach(function(el){var v=en?el.getAttribute("data-en"):el.getAttribute("data-my");if(v&&el.textContent!==v&&el.textContent.indexOf("Guest")<0&&el.textContent.indexOf("Game")<0&&el.textContent.indexOf("progress")<0)ok=false});return ok}var iv=setInterval(function(){if((ready()&&Date.now()-t0>500)||Date.now()-t0>7000){clearInterval(iv);var b=document.getElementById("tw201-boot");if(b)b.remove()}},100)})();</script>
     <div data-generated-space-root=""></div>
     <script>
 window.__TW_SAVE__=null;/*TW_SAVE_SET*/
@@ -5690,5 +5690,174 @@ var __t200=null;new MutationObserver(function(){if(__t200)return;__t200=setTimeo
 })();
 </script>
 <!--TW_FIX200_END-->
+<!--TW_FIX201_START-->
+<style id="tw-fix201">
+/* Burmese glyphs were vertically clipped (headless + phone video) */
+section p,section span,section button,section h1,section h2,section h3,
+[role="dialog"] p,[role="dialog"] span,[role="dialog"] button,
+.tw-veh-screen p,.tw-veh-screen span,.tw-veh-screen button{line-height:1.65!important}
+#tw-bar button,#tw-top .name{line-height:1.55!important;padding-top:2px!important}
+/* Festival card: compact single pill, never covers Missions/building labels */
+.tw-city-sec p.tw-fest,.tw-city-sec div.tw-fest{
+ max-width:min(320px,86vw)!important;width:fit-content!important;
+ font-size:12px!important;line-height:18px!important;padding:4px 10px!important;
+ white-space:normal!important;overflow:visible!important;
+ pointer-events:none!important;margin-left:auto!important;margin-right:auto!important}
+/* Arrival banner: below dialogs/bars, never blocks panels */
+#tw197-arrive{z-index:90!important;pointer-events:none!important;top:16%!important}
+#tw197-arrive .t{font-size:clamp(22px,7vw,40px)!important;line-height:1.35!important}
+/* Vehicle screen: no tilt/shrink, cards do not overlap title/badge */
+.tw-veh-screen{transform:none!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important}
+.tw-veh-screen .tw-veh-panelwrap{width:min(430px,94vw)!important;max-width:94vw!important}
+@media(max-width:600px){
+ .tw-veh-screen .tw-veh-panelwrap{width:56vw!important;right:2vw!important}
+ .tw-veh-screen button{overflow-wrap:anywhere!important}
+}
+/* Market scroll: rows clear of bottom bar */
+.tw-market-panel{max-height:calc(100dvh - 265px)!important;margin-top:0!important}
+.tw-market-panel .overflow-y-auto{padding-bottom:84px!important;scroll-padding-bottom:84px!important}
+.tw-market-panel .tw-mrow{position:relative!important}
+/* Business/market steppers: no overlap */
+[role="dialog"] button[class~="px-1"],[role="dialog"] button[class~="px-1.5"]{
+ min-width:36px!important;min-height:38px!important;flex:none!important}
+[role="dialog"] input[type="number"]{width:50px!important;min-width:44px!important;text-align:center!important;flex:none!important}
+/* Map heading/legend not clipped */
+.tw-map-sec{padding-top:18px!important}
+.tw-map-sec h1,.tw-map-sec h2{line-height:1.6!important;padding-top:4px!important}
+.tw-map-sec .tw201-legend{flex-wrap:wrap!important;max-width:94%!important;line-height:1.6!important}
+@media(max-width:600px){.tw200-shippill{display:none!important}}
+/* Panels clear of bars */
+[role="dialog"]{max-height:calc(100dvh - 170px)!important}
+section{scroll-padding-bottom:96px!important}
+</style>
+<script>
+(function(){if(window.__tw201)return;window.__tw201=1;
+function lang(){try{var l=localStorage.getItem("tw-lang");if(l==="en"||l==="my")return l;}catch(e){}return "my"}
+try{if(!localStorage.getItem("tw-lang"))localStorage.setItem("tw-lang","my");}catch(e){}
+/* Root language fix: legacy twSetLang treated async freshStore() as sync and
+   imported "{}" as a save. Replace with localStorage-only + reload. */
+try{
+ window.twGetLang=function(){return lang()};
+ window.twSetLang=function(l){try{localStorage.setItem("tw-lang",l==="en"?"en":"my");}catch(e){}
+  setTimeout(function(){location.reload();},120);};
+ if(typeof TW_LANG!=="undefined")TW_LANG=lang();
+}catch(e){}
+/* Language buttons anywhere (entry Option + in-game Settings) */
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest?ev.target.closest("button"):null;if(!b)return;
+ var dl=b.getAttribute&&b.getAttribute("data-tw-lang");
+ var t=(b.textContent||"").trim();
+ var want=dl||((t==="မြန်မာ"||t==="Myanmar")?"my":(t==="English"?"en":null));
+ if(!want)return;
+ var inLang=b.closest(".tw-lang-row,#tw-panel-option,section,[role='dialog']");
+ if(!dl&&!inLang)return;
+ if(want!==lang()){ev.preventDefault();ev.stopPropagation();window.twSetLang(want);}
+},true);
+/* Entry labels always from data-my/data-en (translator must not fragment them) */
+function entryLabels(){
+ var en=lang()==="en";
+ var MYOV={"Offline · Guest play":"အင်တာနက်မလို · ဧည့်သည်အဖြစ် ကစားနိုင်","About the game":"ဂိမ်း အချက်အလက်များ","Progress is saved":"တိုးတက်မှုကို သိမ်းထားမည်"};
+ document.querySelectorAll("#tw-entry [data-my]").forEach(function(el){
+  var v=en?el.getAttribute("data-en"):(MYOV[el.getAttribute("data-en")]||el.getAttribute("data-my"));
+  if(v&&el.textContent!==v)el.textContent=v;
+ });
+ var logo=document.querySelector("#tw-entry .tw-logo-my");
+ if(logo){var lv=en?"Myanmar Trade Journey":"မြန်မာ ကုန်သွယ်ခရီး";if(logo.textContent!==lv)logo.textContent=lv;}
+}
+var MYFIX=[
+ [/ကုန်သွကိုယ်ရေး/g,"ကုန်သွယ်ရေး"],[/ဂိုဒေါင်/g,"ဂိုထောင်"],
+ [/(^|\s)ယ်ရေး/g,"$1ကိုယ်ရေး"],[/(^|\s)ယ်ထည်/g,"$1ကိုယ်ထည်"],
+ [/(\d+)\s*days?\b/g,"$1 ရက်"],[/\bday\b/g,"ရက်"],
+ [/every travel day/g,"ခရီးသွားရက်တိုင်း"],[/\bhighest\b/g,"အမြင့်ဆုံး"],
+ [/\bSittwe\b/g,"စစ်တွေ"],[/· Ship\b/g,"· သင်္ဘော"],[/· Car\b/g,"· ကား"],[/· Plane\b/g,"· လေယာဉ်"],
+ [/ရွှေသင်္ဘောသင်္ဘော/g,"ရွှေသင်္ဘော"],[/ရွှေကားကား/g,"ရွှေကား"],[/ရွှေလေယာဉ်လေယာဉ်/g,"ရွှေလေယာဉ်"],
+ [/^Profile$/g,"ကိုယ်ရေး"],[/^Missions$/g,"မစ်ရှင်များ"],[/^Bank$/g,"ဘဏ်"],
+ [/^Warehouse$/g,"ဂိုထောင်"],[/^Business$/g,"လုပ်ငန်း"],[/^Market$/g,"ဈေး"],
+ [/^Vehicle$/g,"ယာဉ်"],[/^Settings$/g,"ဆက်တင်"],[/^Ranking$/g,"အဆင့်ဇယား"],
+ [/^Holdings$/g,"ပိုင်ဆိုင်မှု"],[/\bHoldings\b/g,"ပိုင်ဆိုင်မှု"],
+ [/Guest/g,"ဧည့်သည်"],[/progress/g,"တိုးတက်မှု"],[/Game/g,"ဂိမ်း"],[/^WELCOME$/g,"ကြိုဆိုပါတယ်"],[/\bWelcome\b/g,"ကြိုဆိုပါတယ်"],
+ [/Choose a destination/g,"ခရီးသွားမည့်မြို့ ရွေးပါ"],
+ [/Now in (.+?) · by (Ship|Car|Plane)/g,"ယခု $1 · $2ဖြင့် ခရီးသွားမည်"],
+ [/My Assets/g,"ကျွန်ုပ်၏ ပိုင်ဆိုင်မှုများ"],[/Other features/g,"အခြားလုပ်ဆောင်ချက်များ"],
+ [/Settings and account/g,"ဆက်တင်နှင့် အကောင့်"],[/Account Leaderboard/g,"အကောင့် အဆင့်ဇယား"]
+];
+var ENFIX=[
+ [/Myanmar Tradejourney/g,"Myanmar Trade Journey"],[/MyanmarTrade/g,"Myanmar Trade"],
+ [/Accountname/g,"Account name"],[/Accountgo/g,"Account"],[/Dailycost/g,"Daily cost"],
+ [/Golden Ship· Ship/g,"Golden Ship"],[/Golden Car· Car/g,"Golden Car"],[/Golden Plane· Plane/g,"Golden Plane"],
+ [/Yangon— the beginning/g,"Yangon — the beginning"],[/—the/g,"— the"],
+ [/Shipby Travel/g,"by Ship"],[/Carby Travel/g,"by Car"],[/Planeby Travel/g,"by Plane"],
+ [/Now in ([A-Za-z-]+) · (Ship|Car|Plane)by Travel/g,"Now in $1 · by $2"],
+ [/^to ([A-Za-z-]+) travel$/g,"Travel to $1"],
+ [/^(.+?) (\d+) to ([A-Za-z-]+) deliver$/g,"Deliver $2 $1 to $3"],
+ [/^(.+?) (\d+) Sell$/g,"Sell $2 $1"],
+ [/Next chapter: Holdings ([\d,]+) kyat to unlock/g,"Reach $1 kyat in holdings to unlock the next chapter"],
+ [/by rank Holdings/g,"Holdings by rank"],[/Holdings ([\d,]+) kyat to unlock/g,"reach $1 kyat in holdings to unlock"],[/([A-Za-z])—/g,"$1 —"],[/ranked number (\d+)/g,"rank #$1"],
+ [/(\b[A-Z][A-Za-z-]+ City)\1\b/g,"$1"],[/(\b[A-Z][A-Za-z-]+ City)([A-Z][A-Za-z-]+)\b/g,function(m,a,b){return a.indexOf(b)===0?a:m}],
+ [/sea pirates battle!/g,"Sea Pirates Battle!"],[/land pirates battle!/g,"Land Pirates Battle!"],
+ [/Crew(\d)/g,"Crew $1"],[/strength(\d)/g,"strength $1"]
+];
+function dedupeCity(t){
+ return t.replace(/^([A-Za-z][A-Za-z-]* City)([A-Za-z][A-Za-z-]*)$/,function(m,a,b){return a.indexOf(b)===0?a:m})
+         .replace(/^(.+?မြို့)(.+)$/,function(m,a,b){return a.indexOf(b.replace(/မြို့$/,""))===0?a:m});
+}
+var __seen201=new WeakMap();
+function textFix(){
+ var fixes=lang()==="en"?ENFIX:MYFIX;
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+  var tag=p.tagName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA")return NodeFilter.FILTER_REJECT;
+  if(p.closest("#tw201-boot"))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var t=n.nodeValue;if(!t||!t.trim())return;if(__seen201.get(n)===t)return;var orig=t;
+  fixes.forEach(function(r){t=t.replace(r[0],r[1])});
+  t=dedupeCity(t.trim())===t.trim()?t:t.replace(t.trim(),dedupeCity(t.trim()));
+  if(t!==orig)n.nodeValue=t;
+  __seen201.set(n,n.nodeValue);
+ });
+}
+function bannerGuard(){
+ var a=document.getElementById("tw197-arrive");if(!a)return;
+ var dlg=[...document.querySelectorAll('[role="dialog"],section')].some(function(e){
+  if(e.classList.contains("tw-city-sec"))return false;
+  var r=e.getBoundingClientRect(),c=getComputedStyle(e);
+  return r.width>200&&r.height>200&&c.display!=="none"&&c.visibility!=="hidden"&&+c.opacity>0.05&&r.top<innerHeight&&r.bottom>0;});
+ if(dlg)a.classList.remove("on");
+ var t=a.querySelector(".t");if(t){var v=dedupeCity(t.textContent.trim());if(v!==t.textContent.trim())t.textContent=v;}
+ var s=a.querySelector(".s");if(s){var sv=lang()==="en"?"Welcome":"ကြိုဆိုပါတယ်";if(s.textContent!==sv)s.textContent=sv;}
+}
+function mapGuard(){
+ document.querySelectorAll(".tw-map-sec *").forEach(function(e){
+  var t=(e.textContent||"").trim();
+  if(/^(Mountains|Plains|River|တောင်တန်း)/.test(t)&&t.length<60)e.classList.add("tw201-legend");
+ });
+}
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest?ev.target.closest("button"):null;if(!b||!b.closest(".tw-map-sec"))return;
+ var t=(b.textContent||"").trim();
+ if(t==="−"||t==="-"){
+  var sec=b.closest(".tw-map-sec");var m=(sec.textContent||"").match(/(\d+)%/);
+  if(m&&+m[1]<=100){ev.preventDefault();ev.stopPropagation();}
+ }
+},true);
+function festCompact(){
+ document.querySelectorAll(".tw-city-sec p.tw-fest").forEach(function(p){
+  var t=p.textContent.trim();var en=lang()==="en";
+  var m=t.match(en?/Next festival:\s*(.+?)\s*·\s*(.+?)\s*·\s*(\d+) days?/:/(?:နောက်ပွဲတော်)\s*(.+?)\s*·\s*(.+?)\s*·\s*(\d+)\s*ရက်/);
+  if(m){var v=en?("🎉 Next festival: "+m[1]+" · "+m[2]+" · "+m[3]+" days"):("🎉 နောက်ပွဲတော် "+m[1]+" · "+m[2]+" · "+m[3]+" ရက်");
+   var sp=p.querySelector("span.tw-fest")||p.querySelector("span");
+   if(sp){if(sp.textContent!==v)sp.textContent=v;}else if(p.textContent!==v)p.textContent=v;}
+ });
+}
+function tick(){try{entryLabels();textFix();festCompact();bannerGuard();mapGuard()}catch(e){}}
+setInterval(tick,700);tick();
+var __t201=null;new MutationObserver(function(){if(__t201)return;
+ __t201=setTimeout(function(){__t201=null;tick()},80);
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!--TW_FIX201_END-->
 </body>
 </html>
