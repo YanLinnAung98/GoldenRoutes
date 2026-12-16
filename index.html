@@ -902,7 +902,7 @@ body:has(.tw-ship-hero){overflow:hidden!important}
 }
 @media (max-width:1023px){
   .tw-ship-actions{grid-template-columns:1fr 1fr 1fr!important}
-  .tw-ship-act{font-size:11px!important;padding:6px 5px!important}
+  .tw-ship-act{;padding:6px 5px!important}
   .tw-ship-cards .tw-ship-card img{height:40px!important}
   .tw-ship-row{padding:4px 3px 4px 26px!important}
 }
@@ -1240,7 +1240,7 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 .tw-ship-actions{gap:5px!important}
 .tw-ship-act{padding:4px 6px!important;font-size:12px!important;line-height:1.25!important}
 .tw-ship-act span{font-size:9px!important}
-.tw-ship-actions::before{padding:3px 8px!important;font-size:11px!important}
+.tw-ship-actions::before{padding:3px 8px!important;}
 .tw-skin-thumb img{height:30px!important}
 #tw-assets-panel{z-index:80!important;min-height:120px}
 #tw-hud-icons{position:fixed;z-index:90;display:flex;gap:8px}
@@ -1262,12 +1262,12 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
   .tw-ship-screen{row-gap:8px!important}
   .tw-ship-card{padding:6px 4px!important}
   .tw-ship-card img{height:24px!important}
-  .tw-ship-card span{font-size:11px!important}
+  .tw-ship-card span{}
   .tw-ship-screen>button{padding:9px 6px!important;font-size:13px!important}
-  .tw-ship-act{font-size:11px!important;padding:3px 5px!important}
+  .tw-ship-act{;padding:3px 5px!important}
   .tw-skin-thumb{padding:4px 2px!important}
   .tw-skin-thumb img{height:24px!important}
-  .tw-ship-row{font-size:11px!important;padding:4px 6px!important}
+  .tw-ship-row{;padding:4px 6px!important}
   #tw-assets-panel{max-height:252px!important}
   .tw-profile-sec>p{margin-top:240px!important}
 }
@@ -1368,7 +1368,7 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 /* fix74 shipyard internals v9 */
 .tw-ship-act[data-kind="hire"],.tw-ship-act[data-kind="dismiss"]{grid-column:auto!important}
 .tw-ship-actions::before{height:16px!important;line-height:13px!important}
-.tw-ship-actions>p{font-size:11px!important;line-height:12px!important}
+.tw-ship-actions>p{;line-height:12px!important}
 .tw-ship-act>span{line-height:1.1!important}
 
 /* fix76 crew wrapper grid */
@@ -1384,7 +1384,7 @@ html.tw-has-avatar .tw-avatar-in{display:none!important}
 .tw-veh-card span{text-align:left!important}
 .tw-veh-sel{border-color:#ffd968!important;box-shadow:0 0 0 1px #ffd968,0 0 18px rgba(255,217,104,.45)!important;background:linear-gradient(120deg,rgba(227,179,76,.22),rgba(10,32,64,.6))!important;transform:scale(1.02)}
 .tw-veh-locked{opacity:.62}
-.tw-veh-panel>p{font-size:11px!important;margin-top:8px!important}
+.tw-veh-panel>p{;margin-top:8px!important}
 .tw-veh-panel input{font-size:13px!important;padding:8px 10px!important}
 .tw-veh-panel .btn-gold{margin-top:10px!important;padding:12px!important}
 .tw-veh-chip{left:14px!important;top:96px!important;transform:none!important;max-width:330px;text-align:left!important;transition:transform .55s cubic-bezier(.5,.05,.6,1),opacity .5s}
@@ -1426,9 +1426,9 @@ body.tw-departing #tw-skin-preview{transform:translateY(180%)!important;opacity:
  .tw-veh-panelwrap{right:8px;width:174px}
  .tw-veh-card{gap:7px;padding:6px 8px!important}
  .tw-veh-card img{width:42px!important;height:30px!important}
- .tw-veh-card span{font-size:11px!important;line-height:1.25!important}
+ .tw-veh-card span{;line-height:1.25!important}
  .tw-veh-card span:nth-of-type(4){display:none!important}
- .tw-veh-chip{top:84px!important;max-width:196px;font-size:11px!important}
+ .tw-veh-chip{top:84px!important;max-width:196px;}
  #tw-veh-anim.tw-va-select .tw-va-stage{left:35%!important}
  #tw-depart-ov .tw-dep-veh{left:35%;width:min(58vw,320px)}
 }
@@ -4459,7 +4459,7 @@ body .tw-sheet-wrap .tw-sheet{max-height:100%!important;overflow-y:auto!importan
  max-width:92vw!important;max-height:46px!important;overflow:hidden!important;
  margin:0!important;padding:5px 12px!important;pointer-events:none!important;
  z-index:40!important;box-sizing:border-box!important;text-align:center!important;
- font-size:11px!important;line-height:1.3!important;border-radius:999px!important}
+ ;line-height:1.3!important;border-radius:999px!important}
 .tw-city-sec .tw-fest *{pointer-events:none!important}
 /* Map: no empty top, content starts right below top bar */
 .tw-map-sec{padding-top:calc(var(--tw186-top) + 2px)!important;
@@ -4638,7 +4638,7 @@ body .tw-ship-screen.tw-ship-screen .tw-ship-hero .tw-ship-scene{position:absolu
 body .tw-ship-screen.tw-ship-screen > .tw-ship-hero::before{left:auto!important;right:10px!important;top:10px!important;bottom:auto!important;
   transform:none!important;border-radius:99px!important;padding:4px 10px!important;z-index:3!important;
   width:auto!important;height:auto!important;max-width:70%!important;white-space:nowrap!important;
-  line-height:1.5!important;font-size:11px!important;letter-spacing:.04em!important;
+  line-height:1.5!important;;letter-spacing:.04em!important;
   background:linear-gradient(180deg,#ffe08a,#d99f35)!important;color:#3a2703!important}
 body .tw-ship-screen.tw-ship-screen .tw-ship-head p span:first-child{color:#ffe9a8!important;opacity:1!important}
 body .tw-ship-screen.tw-ship-screen .tw-ship-head p span:last-child{color:#cfe0f5!important;opacity:1!important}
@@ -4747,7 +4747,7 @@ body .tw-ship-screen.tw-ship-screen .tw-ship-cards > button img{height:54px!impo
 #tw-entry .tw-mbtn{min-height:58px!important;height:auto!important;padding:8px 14px!important}
 #tw-entry .tw-mtx{margin-left:58px!important;text-align:left!important}
 #tw-entry .tw-mlb{display:block!important;font-size:16px!important;line-height:1.3!important}
-#tw-entry .tw-msub,#tw-entry .tw-mtx>span:last-child{display:block!important;font-size:11px!important;line-height:1.35!important;opacity:.88!important;margin-top:2px!important}
+#tw-entry .tw-msub,#tw-entry .tw-mtx>span:last-child{display:block!important;;line-height:1.35!important;opacity:.88!important;margin-top:2px!important}
 /* Pre-game screens: no HUD bars, no duplicate travel proxy */
 body.tw191-pre #tw-top,body.tw191-pre #tw-bar,body.tw191-pre #tw-compass{display:none!important}
 #tw-travel-proxy{display:none!important}
@@ -5137,11 +5137,11 @@ setInterval(tick,400);window.addEventListener("resize",tick);tick();
 #tw-top .exp{font-size:9px!important}
 #tw-top .expbar{height:8px!important}
 #tw-top .pills{margin-top:3px!important;gap:3px!important}
-#tw-top .pill{font-size:11px!important;padding:0 6px 0 0!important}
+#tw-top .pill{;padding:0 6px 0 0!important}
 #tw-top .pill img{width:16px!important;height:16px!important}
 #tw-top .side{gap:4px!important}
 #tw-top .side button{width:31px!important;height:31px!important}
-#tw-top .sub{min-height:30px!important;margin-top:2px!important;padding:2px 46px!important;font-size:11px!important}
+#tw-top .sub{min-height:30px!important;margin-top:2px!important;padding:2px 46px!important;}
 #tw-top .hp{height:10px!important}
 /* bottom bar slightly slimmer, no white boxes (assets now transparent) */
 #tw-bar{height:86px!important;min-height:86px!important}
@@ -5179,6 +5179,91 @@ body.tw195-cover .tw-city-sec img{opacity:0!important}
 })();
 </script>
 <!--TW_FIX195_END-->
+
+<!--TW_FIX196_START-->
+<style id="tw-fix196">
+/* ticker narrower so Bank/Business labels are not buried under it (phone) */
+@media(max-width:600px){div.tw-fest{max-width:74vw!important;margin-left:auto!important;margin-right:auto!important;}}
+/* building labels never clipped at screen edge */
+.building-label-inner{max-width:34vw!important}
+/* settings dialog: no huge beige blank slab, card scrolls internally */
+[role="dialog"]>div{max-height:100%!important}
+.tw196-settings-card{background:#0b2a52!important}
+/* shipyard action buttons: text wraps instead of overflowing */
+.btn-glass{white-space:normal!important;word-break:break-word!important;line-height:1.25!important}
+/* business stepper touch targets */
+.tw-step{min-width:36px!important;min-height:36px!important}
+</style>
+<script>
+(function(){
+ function lang(){try{return localStorage.getItem("tw-lang")||""}catch(e){return ""}}
+ /* --- EN fragment cleanup (Settings/Shipyard/vehicle garbles) --- */
+ var FIX=[
+  ["အသံinterestအကျယ်","Volume"],["အသံအတိုးအကျယ်","Volume"],["အသံအကျယ်","Volume"],
+  ["အကောင့် မဝင်ဘဲ Guestအဖြစ် ဆော့နိုင်သည်. အကောင့်ဖွင့်လျှင် Currentprogress အကောင့်ထဲ Gold့ပေးမည်.","You can play as a guest without an account. If you register, your current progress moves into the account."],
+  ["အကောင့် မဝင်ဘဲ","Without an account"],["Guestအဖြစ် ဆော့နိုင်သည်","you can play as a guest"],
+  ["အကောင့်ဖွင့်လျှင်","If you register,"],["အကောင့်ထဲ","into the account"],["့ပေးမည်","will move"],
+  ["အကောင့် Exit","Sign out"],["အကောင့်","Account"],
+  ["နေ့စဉ်cost","Daily cost"],["နေ့စဉ်","Daily"],["ယ်ထည် +25","Hull +25"],["ယ်ထည်","Hull"],
+  ["After buying goods to buy","Cash left after buying"],
+  ["Yangon CityYangon","Yangon City"],["Bago CityBago","Bago City"],
+  ["မြန်မာ","Myanmar"],["ကုန်သွယ်","Trade"],["ပြည့်အောင် Tradeပါ","by trading"],["ပြည့်အောင်","to reach"],["Account Exit","Sign out"]
+ ];
+ function tickText(){
+  if(lang()!=="en"){ /* MY: repair truncated profile heading */
+   var w0=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n0=[];
+   while(w0.nextNode())n0.push(w0.currentNode);
+   n0.forEach(function(n){if((n.nodeValue.indexOf("ယ်ရေး")>-1&&n.nodeValue.indexOf("ကိုယ်ရေး")<0)||n.nodeValue.indexOf("ရွှေသင်္ဘောသင်္ဘော")>-1)
+    n.nodeValue=n.nodeValue.split("ယ်ရေး").join("ကိုယ်ရေး").split("ရွှေသင်္ဘောသင်္ဘော").join("ရွှေသင်္ဘော");});
+   return;}
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){var p=n.parentElement;if(!p||p.closest("script")||p.closest("style"))return;
+   var t=n.nodeValue;if(!/[\u1000-\u109F]/.test(t)&&t.indexOf("After buying goods")<0&&t.indexOf("CityYangon")<0&&t.indexOf("CityBago")<0&&t.indexOf("Account Exit")<0)return;
+   var v=t;FIX.forEach(function(f){v=v.split(f[0]).join(f[1])});
+   if(v!==t)n.nodeValue=v;});
+ }
+ /* --- top pills: pick the started account, never zero-out --- */
+ function syncTop(){
+  try{var top=document.getElementById("tw-top");if(!top)return;
+   var raw=window.__TW_SAVE__||"{}";var save=typeof raw==="string"?JSON.parse(raw):raw;
+   if(typeof save==="string")save=JSON.parse(save);
+   var accts=(save.accounts||[]).filter(function(x){return x.state});
+   var started=accts.filter(function(x){return x.state.started});
+   var pool=started.length?started:accts;
+   pool.sort(function(a,b){return ((b.state.day||0)*1e9+(b.state.cash||0)+(b.state.debt||0))-((a.state.day||0)*1e9+(a.state.cash||0)+(a.state.debt||0))});
+   var acct=pool[0]||{};var stt=acct.state||save.legacyState||{};
+   if(typeof stt==="string"){try{stt=JSON.parse(stt)}catch(e){stt={}}}
+   if(!stt||(!stt.cash&&!stt.debt&&!stt.loan))return;
+   function set(sel,v){var e=top.querySelector(sel);if(e&&v!=null)e.textContent=(+v||0).toLocaleString();}
+   set(".cash",stt.cash);set(".dep",stt.savings!=null?stt.savings:stt.deposit);
+   set(".loan",stt.loan!=null?stt.loan:stt.debt);
+   var name=(stt.playerName&&stt.playerName!=="Guest")?stt.playerName:acct.displayName;
+   if(name){var n=top.querySelector(".name");if(n&&n.textContent!==name)n.textContent=name;}
+  }catch(e){}
+ }
+ /* --- clamp building labels inside viewport --- */
+ function clampLabels(){
+  document.querySelectorAll(".building-label-inner").forEach(function(el){
+   var r=el.getBoundingClientRect();if(r.width<2)return;
+   var dx=0;if(r.right>innerWidth-4)dx=innerWidth-4-r.right;if(r.left+dx<4)dx=4-r.left;
+   var cur=el.dataset.tw196dx?+el.dataset.tw196dx:0;
+   if(dx!==0){var nd=cur+dx;el.dataset.tw196dx=nd;el.style.setProperty("translate",nd+"px 0","important");}
+  });
+ }
+ var lastPill={};
+ function guardPills(){var top=document.getElementById("tw-top");if(!top||top.dataset.tw196g)return;top.dataset.tw196g="1";
+  new MutationObserver(function(){[".cash",".loan",".dep"].forEach(function(sel){var e=top.querySelector(sel);if(!e)return;
+   var v=e.textContent.trim();if(v&&v!=="0")lastPill[sel]=v;
+   else if(v==="0"&&lastPill[sel])e.textContent=lastPill[sel];});})
+  .observe(top,{childList:true,subtree:true,characterData:true});}
+ function run(){tickText();syncTop();clampLabels();guardPills();
+  document.querySelectorAll('[role="dialog"]').forEach(function(dg){
+   if(/Settings and account|ဆက်တင်/.test(dg.textContent||"")&&dg.firstElementChild)dg.firstElementChild.classList.add("tw196-settings-card");});}
+ setInterval(run,250);run();
+})();
+</script>
+<!--TW_FIX196_END-->
 
 </body>
 </html>
