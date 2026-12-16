@@ -5265,5 +5265,169 @@ body.tw195-cover .tw-city-sec img{opacity:0!important}
 </script>
 <!--TW_FIX196_END-->
 
+<!--TW_FIX197_START-->
+<style id="tw-fix197">
+/* ===== AAA polish layer (fix197) ===== */
+button{-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(1.12)}
+button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:2px solid #ffd968!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* City header: never clipped on wide PC scene (section is wider than viewport) */
+.tw-city-sec div.tw-fest{left:50%!important;right:auto!important;width:min(100vw,1240px)!important;transform:translateX(-50%)!important}
+.tw-city-sec p.tw-fest{max-width:min(88vw,760px)!important;margin-left:auto!important;margin-right:auto!important;border-radius:999px!important;background:rgba(5,22,44,.74)!important;border:1px solid rgba(255,217,104,.38)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(0,0,0,.42)!important}
+.building-label-inner{position:relative!important;z-index:30!important}
+.tw197-hide{display:none!important}
+/* Settings: navy scrim + card, no beige slab */
+.tw197-settings{background:linear-gradient(180deg,rgba(3,14,32,.72),rgba(3,14,32,.88))!important;align-items:flex-start!important}
+.tw197-settings-card{background:linear-gradient(180deg,#0d2f5c,#071f42 60%,#051733)!important;border:1px solid rgba(255,217,104,.55)!important;border-radius:22px!important;box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,233,168,.35)!important;color:#f6eed8!important;max-height:100%!important;width:min(560px,100%)!important;margin-left:auto!important;margin-right:auto!important}
+/* Content sections: remove double top reserve (bars already offset the section) */
+.tw-profile-sec,.tw-missions,.tw-map-sec{padding-top:10px!important}
+@media(min-width:900px){.tw-profile-sec,.tw-missions,.tw-map-sec{max-width:980px!important;margin-left:auto!important;margin-right:auto!important}}
+/* Market: category chips scroll inside screen, trait tag contained, 44px trade buttons */
+#tw-cat-bar{max-width:calc(100vw - 16px)!important;overflow-x:auto!important;scrollbar-width:none!important}
+#tw-cat-bar::-webkit-scrollbar{display:none!important}
+#tw-trait-tag{max-width:calc(100vw - 16px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:600px){#tw-cat-bar{gap:4px!important;padding:5px!important}#tw-cat-bar button{padding:6px 9px!important;font-size:12px!important}
+#tw-trait-tag{left:50%!important;transform:translate(-50%,46px)!important}
+.tw-city-sec p.tw-fest{max-width:80vw!important;font-size:12px!important;text-align:center!important}}
+.tw-market-panel .tw-buy,.tw-market-panel .tw-sell{min-height:44px!important;min-width:56px!important}
+.tw-market-panel .tw-mrow .truncate{white-space:normal!important;text-overflow:clip!important;line-height:1.25!important}
+/* Entry menu fits with footer visible on short phones */
+@media(max-height:920px){.tw-menu{gap:8px!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}.tw-mbtn{min-height:52px!important}}
+/* AAA toast + arrival banner (body overlays, pointer-events none) */
+#tw197-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 122px);transform:translate(-50%,-14px);z-index:460;max-width:min(92vw,520px);padding:11px 20px;border-radius:999px;background:linear-gradient(180deg,rgba(13,47,92,.96),rgba(5,23,51,.96));border:1px solid rgba(255,217,104,.65);color:#ffe9a8;font-weight:800;font-size:14px;letter-spacing:.02em;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+#tw197-toast.on{opacity:1;transform:translate(-50%,0)}
+#tw197-arrive{position:fixed;left:50%;top:34%;transform:translate(-50%,10px);z-index:450;text-align:center;pointer-events:none;opacity:0;transition:opacity .45s ease,transform .45s ease;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+#tw197-arrive.on{opacity:1;transform:translate(-50%,0)}
+#tw197-arrive .t{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:.06em;color:#ffe9a8}
+#tw197-arrive .s{margin-top:2px;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+#tw197-arrive .rule{width:150px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#ffd968,transparent)}
+@keyframes tw197pulse{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.tw197-pulse{animation:tw197pulse .45s ease}
+.tw197-battle-head{color:#ffd968!important;text-shadow:0 2px 12px rgba(0,0,0,.7)!important}
+</style>
+<script>
+(function(){
+ function lang(){try{return localStorage.getItem("tw-lang")||""}catch(e){return ""}}
+ var EN=[
+  ["Currentprogress into the account Goldwill move","your current progress will move into the account"],
+  ["Currentprogress","your current progress"],["Goldwill move","will move"],["Goldwill","will"],
+  ["Without an account Guestအဖြစ် ဆော့နိုင်သည်. If you register, လက်ရှိprogress into the account ရွှေwill move.",
+   "You can play as a guest without an account. If you register, your current progress moves into the account."],
+  ["Guestအဖြစ် ဆော့နိုင်သည်","you can play as a guest"],["လက်ရှိprogress","your current progress"],["ရွှေwill move","will move"],
+  ["YangonMarket","Yangon Market"],["BagoMarket","Bago Market"],["MandalayMarket","Mandalay Market"],
+  ["PatheinMarket","Pathein Market"],["MawlamyineMarket","Mawlamyine Market"],["NaypyidawMarket","Naypyidaw Market"],
+  ["CityYangon","City"],["CityBago","City"],["CityMandalay","City"],
+  ["Tea Leaves Tea leaves","Tea Leaves"],["Tea leaves Tea Leaves","Tea Leaves"],
+  ["Account Exit","Sign out"],["YangonCity","Yangon City"],["20,000kyat","20,000 kyat"],
+  ["အလုပ်သင် ကုန်သည်","Apprentice Trader"],["နေ့ 1","Day 1"],["တွင် ရှိသည်",""],
+  ["your current progress into the account will move","your current progress moves into the account"],
+  ["Vehicleရွေးတဲ့ layer သို့ Travel (Vehiclenameလည်း ပြောင်းနိုင်သည်)","Go to the vehicle selection layer to travel (you can also change the vehicle name)"],
+  ["ရွေးတဲ့","selection"],["သို့","to"],["nameလည်း ပြောင်းနိုင်သည်","name can also be changed"],["လည်း ပြောင်းနိုင်သည်","can also be changed"]
+ ];
+ var MY=[
+  ["In hold","လက်ဝယ်"],["Expensive","ဈေးကြီး"],["Teak","ကျွန်းသစ်"],
+  ["Tap a lit building to enter","အဆောက်အအုံကို နှိပ်ပြီး ဝင်ပါ"],
+  ["Guestအဖြစ်","ဧည့်သည်အဖြစ်"],["လက်ရှိprogress","လက်ရှိတိုးတက်မှု"],["ကစားသူname","ကစားသူအမည်"],
+  ["3 days","၃ ရက်"],[" days"," ရက်"],["Yangon","ရန်ကုန်"],
+  ["ကုန်သွကိုယ်ရေး","ကုန်သွယ်ရေး"],["ရွှေသင်္ဘောသင်္ဘော","ရွှေသင်္ဘော"],
+  ["ယ်ရေးအချက်အလက်","ကိုယ်ရေးအချက်အလက်"]
+ ];
+ function fixText(){
+  var en=lang()==="en",pairs=en?EN:MY;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){var p=n.parentElement;if(!p||p.closest("script")||p.closest("style")||p.closest("#tw-bar")||p.closest("#tw-top"))return;
+   var t=n.nodeValue,v=t;
+   if(en){if(!/[\u1000-\u109F]|Currentprogress|Goldwill|Market|City[A-Z]|Tea leaves|Account Exit|kyat/.test(t))return;}
+   else if(!/In hold|Expensive|Teak|Tap a lit|Guest|progress|name|days|Yangon|ကိုယ်ရေး|သင်္ဘောသင်္ဘော|ယ်ရေး/.test(t))return;
+   if(!en&&t.trim()==="ယ်ရေး"){n.nodeValue=t.replace("ယ်ရေး","ကိုယ်ရေး");return;}
+   pairs.forEach(function(f){v=v.split(f[0]).join(f[1])});
+   /* generic "<City>Market" -> "<City> Market" for every city */
+   if(en)v=v.replace(/([A-Za-z]{3,})Market\b/g,"$1 Market").replace(/(\d)kyat\b/g,"$1 kyat")
+    .replace(/sea pirates battle!/g,"Sea Pirates Battle!").replace(/Crew(\d)/g,"Crew $1").replace(/strength(\d)/g,"strength $1");
+   if(v!==t)n.nodeValue=v;});
+  /* placeholders + aria labels */
+  document.querySelectorAll("input[placeholder]").forEach(function(i){
+   if(en&&/[\u1000-\u109F]/.test(i.placeholder))i.placeholder=i.placeholder.replace(/ဥပမာ\s*-\s*ရန်နိုင်/,"e.g. Yan Naing").replace(/ဥပမာ\s*-\s*/,"e.g. ");
+   if(!en&&/^e\.g\./.test(i.placeholder))i.placeholder=i.placeholder.replace("e.g. Yan Naing","ဥပမာ - ရန်နိုင်").replace(/^e\.g\.\s*/,"ဥပမာ - ");});
+  document.querySelectorAll("[aria-label]").forEach(function(e){var a=e.getAttribute("aria-label")||"";
+   if(en&&/နောက်ခံအသံ/.test(a))e.setAttribute("aria-label","Ambient sound volume");
+   if(en&&/အသံ/.test(a))e.setAttribute("aria-label","Volume");});
+  if(!en)document.querySelectorAll("p.tw-fest,span.tw-fest").forEach(function(el){
+   var w3=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   while(w3.nextNode()){var nn=w3.currentNode;if(/days/.test(nn.nodeValue))nn.nodeValue=nn.nodeValue.replace(/(\d+)\s*days/g,"$1 ရက်");}});
+  /* duplicate small city name next to big title */
+  document.querySelectorAll(".tw-city-sec span.ml-2").forEach(function(s){s.classList.add("tw197-hide")});
+  /* market title "<City>Market" split across text nodes */
+  document.querySelectorAll(".tw-market-panel > p.btn-gold").forEach(function(ti){
+   var w2=document.createTreeWalker(ti,NodeFilter.SHOW_TEXT),tn=[];
+   while(w2.nextNode())tn.push(w2.currentNode);
+   tn.forEach(function(n){if(n.nodeValue.trim()==="Market"&&ti.textContent.indexOf(" Market")<0)n.nodeValue=" Market";
+    if(/^[A-Za-z]{3,}Market$/.test(n.nodeValue.trim()))n.nodeValue=n.nodeValue.replace(/([A-Za-z]{3,})Market/,"$1 Market");});});
+  /* settings dialog navy treatment */
+  document.querySelectorAll('[role="dialog"]').forEach(function(dg){
+   if(/Settings and account|ဆက်တင်နှင့် အကောင့်/.test(dg.textContent||"")){
+    dg.classList.add("tw197-settings");
+    if(dg.firstElementChild)dg.firstElementChild.classList.add("tw197-settings-card");}});
+  document.querySelectorAll("h1,h2,h3,p").forEach(function(e){
+   if(/pirates battle|ဓားပြ/.test(e.textContent||"")&&(e.textContent||"").length<60)e.classList.add("tw197-battle-head");});
+  /* aria for icon-only top buttons */
+  var gear=document.querySelector("#tw-top .gear"),trophy=document.querySelector("#tw-top .trophy");
+  if(gear&&!gear.getAttribute("aria-label"))gear.setAttribute("aria-label",en?"Settings":"ဆက်တင်");
+  if(trophy&&!trophy.getAttribute("aria-label"))trophy.setAttribute("aria-label",en?"Ranking":"အဆင့်ဇယား");
+ }
+ /* --- AAA toast: visible feedback for Buy/Sell (legacy toast never painted) --- */
+ var toast=document.createElement("div");toast.id="tw197-toast";toast.setAttribute("role","status");document.body.appendChild(toast);
+ var toastTimer=0;
+ function showToast(msg){toast.textContent=msg;toast.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("on")},2600);}
+ document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("button"):null;if(!b)return;
+  var t=(b.textContent||"").trim();
+  var buy=/^(Buy|ဝယ်)$/.test(t),sell=/^(Sell|ရောင်း)$/.test(t);if(!buy&&!sell)return;
+  var row=b.closest(".tw-mrow")||b.parentElement;
+  var name="",qty="";
+  if(row){var inp=row.querySelector("input");if(inp)qty=inp.value;
+   var goods=["Tea Leaves","Betel nut","Lacquerware","Seafood","Longyi","Thanaka","Coffee","Onion","Beans","Rice","Teak","Rubber","Jade","Ruby","Gold",
+    "လက်ဖက်","ကွမ်းသီး","ယွန်းထည်","ပင်လယ်စာ","လုံချည်","သနပ်ခါး","ကော်ဖီ","ကြက်သွန်","ကျွန်းသစ်","ရာဘာ","ကျောက်စိမ်း","ပတ္တမြား","ဆန်","ပဲ","ရွှေ"];
+   if(lang()!=="en")goods=goods.slice(15).concat(goods.slice(0,15));
+   var rt=row.textContent||"";
+   for(var gi=0;gi<goods.length;gi++){if(rt.indexOf(goods[gi])>-1){name=goods[gi];break;}}
+   if(!qty){var m=row.textContent.match(/10\s*[−-]\s*(\d+)\s*\+/);qty=m?m[1]:"";}}
+  setTimeout(function(){var en=lang()==="en";
+   showToast(en?((buy?"Bought ":"Sold ")+(qty?qty+" × ":"")+name)
+               :(name+(qty?" "+qty+" ခု":"")+(buy?" ဝယ်ပြီး ✓":" ရောင်းပြီး ✓")));},420);
+ },true);
+ /* --- arrival banner when the city changes --- */
+ var arrive=document.createElement("div");arrive.id="tw197-arrive";
+ arrive.innerHTML='<div class="t"></div><div class="rule"></div><div class="s"></div>';
+ document.body.appendChild(arrive);
+ var lastCity="",arriveTimer=0,firstCityAt=0;
+ function watchCity(){
+  var sec=document.querySelector(".tw-city-sec");if(!sec)return;
+  var titleEl=sec.querySelector("span.block");
+  var title=titleEl?titleEl.textContent.trim().replace(/\s+/g," "):"";
+  title=title.replace(/^(\S+(?: City|မြို့)?) \1$/,"$1").replace(/ City ([A-Za-z]+)$/," City");
+  if(!title||title===lastCity)return;
+  var first=!lastCity;lastCity=title;
+  if(first){firstCityAt=Date.now();return;}
+  if(Date.now()-firstCityAt<15000)return; /* entry settling, not travel */
+  arrive.querySelector(".t").textContent=title;
+  arrive.querySelector(".s").textContent=lang()==="en"?"Welcome":"ကြိုဆိုပါတယ်";
+  arrive.classList.add("on");clearTimeout(arriveTimer);
+  arriveTimer=setTimeout(function(){arrive.classList.remove("on")},2100);
+ }
+ /* --- pill pulse when cash changes --- */
+ var lastCash="";
+ function watchPill(){var c=document.querySelector("#tw-top .cash");if(!c)return;
+  var v=c.textContent.trim();if(lastCash&&v!==lastCash){c.classList.remove("tw197-pulse");void c.offsetWidth;c.classList.add("tw197-pulse");}
+  lastCash=v;}
+ function run(){fixText();watchCity();watchPill();}
+ setInterval(run,300);run();
+})();
+</script>
+<!--TW_FIX197_END-->
+
 </body>
 </html>
