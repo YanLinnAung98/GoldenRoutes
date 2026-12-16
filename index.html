@@ -4873,7 +4873,7 @@ function tr(t){
 }
 function tick(){
  var en=lang()==="en";
- var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ var roots=document.querySelectorAll("section,.tw-veh-screen,.tw-city-sec");var nodes=[];roots.forEach(function(root){var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walker.nextNode())nodes.push(walker.currentNode)});if(false){var walker=null;var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(node){var n=node.parentElement;if(!n||n.closest("#tw-bar")||n.closest("#tw-top")||n.closest("script")||n.closest("style"))return;
   var t=node.nodeValue; if(!t||!t.trim())return;
   if(en&&(/[\u1000-\u109F]/.test(t)||/piratemany|GoldShip|YangonPrice/.test(t))){var v=tr(t);if(v!==t)node.nodeValue=v}
@@ -5429,5 +5429,76 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:2
 </script>
 <!--TW_FIX197_END-->
 
+<!--TW_FIX198_START-->
+<style id="tw-fix198">
+/* Ticker redesign: narrow centered pill, never covers Bank/Business labels */
+.tw-city-sec div.tw-fest{width:min(300px,58vw)!important;left:50%!important;transform:translateX(-50%)!important}.tw-city-sec p.tw-fest{max-width:min(300px,58vw)!important;margin-left:auto!important;margin-right:auto!important;font-size:12px!important;line-height:18px!important;text-align:center!important;border-radius:14px!important;padding:5px 10px!important}
+/* Bottom bar MY labels (own overlay span, original text hidden not changed) */
+#tw-bar .tw198-lab::after{content:attr(data-lab)}#tw-bar .tw198-lab{display:block;font-size:11px;line-height:1.25;color:#f5dc9a;font-weight:700;text-align:center;pointer-events:none}
+#tw-bar button{position:relative}#tw-bar .tw198-lab{position:absolute;left:0;right:0;bottom:2px}
+/* Avatar: replace grey disc with navy/gold monogram */
+#tw-top .tw198-ava{background:radial-gradient(circle at 35% 30%,#2a5a8a,#0a2444 70%)!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;color:#f5dc9a;font-weight:800}
+/* Stepper / small buttons touch size */
+[role="dialog"] button{min-width:36px}
+.tw-city-sec .building-label-inner{max-width:92px}
+/* Panel entrance + haptic-ready press */
+[role="dialog"]{animation:tw198in .22s ease-out}
+@keyframes tw198in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){[role="dialog"]{animation:none}}
+</style>
+<script>
+(function(){if(window.__tw198)return;window.__tw198=1;
+function lang(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return"my"}}
+var DEAD=["tw-hud2","tw-strip","tw-npc","tw-map-arcs","tw-backdrop","tw-hud-icons","tw-mission-chip"];
+function purge(){DEAD.forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
+ /* duplicate compass/toast: keep first in bar / first toast */
+ var cs=document.querySelectorAll("#tw-compass");cs.forEach(function(e,i){if(!e.closest("#tw-bar"))e.remove()});
+ var ts=document.querySelectorAll("#tw-toast");ts.forEach(function(e,i){if(i>0)e.remove()});
+}
+function barLabels(){
+ var my=lang()!=="en";
+ var map=my?{Mission:"တာဝန်",City:"မြို့",Assets:"ပိုင်ဆိုင်",Profile:"ကိုယ်ရေး"}:{"တာဝန်":"Mission","မြို့":"City","ပိုင်ဆိုင်":"Assets","ကိုယ်ရေး":"Profile"};
+ document.querySelectorAll("#tw-bar button").forEach(function(b){
+   var leaves=[...b.querySelectorAll("*")].filter(n=>!n.children.length&&map[n.textContent.trim()]);
+   var direct=[...b.childNodes].filter(n=>n.nodeType===3&&map[n.textContent.trim()]);
+   var key=leaves.length?leaves[0].textContent.trim():(direct.length?direct[0].textContent.trim():null);
+   if(!key)return;
+   b.setAttribute("aria-label",map[key]);
+ });
+}
+function textFix(){
+ if(lang()==="en")return;
+ var roots=document.querySelectorAll("section,.tw-veh-screen,.tw-city-sec");var nodes=[];roots.forEach(function(root){var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walker.nextNode())nodes.push(walker.currentNode)});if(false){var walker=null;
+ }
+ nodes.forEach(function(n){
+   var p=n.parentElement;if(!p||p.closest("script")||p.closest("style")||p.closest("#tw-bar"))return;
+   var t=n.nodeValue,orig=t;
+   t=t.replace(/\bdays?\b/g,"ရက်")
+      .replace(/\bFree\b/g,"အခမဲ့");
+   if(t!==orig)n.nodeValue=t;
+ });
+}
+function avatar(){
+ var top=document.getElementById("tw-top");if(!top)return;
+ top.querySelectorAll("img").forEach(function(img){
+   var r=img.getBoundingClientRect();
+   if(r.width>30&&r.width<90&&r.height>30&&r.height<90&&!img.dataset.tw198){
+     /* only grey/empty avatar: check src tiny or alt avatar */
+     if(/avatar|player/i.test(img.alt||"")||img.naturalWidth<10){img.dataset.tw198=1;img.classList.add("tw198-ava")}
+   }
+ });
+}
+function tick(){purge();barLabels();textFix();avatar()}
+setInterval(tick,1800);tick();
+/* Haptics on key actions (new feature) */
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(/^(ဝယ်|ရောင်း|Buy|Sell)$/.test(b.textContent.trim())||/ခရီးသွား|Travel|ထွက်ပြေး|Flee/.test(b.textContent)){
+   try{navigator.vibrate&&navigator.vibrate(18)}catch(err){}
+ }
+},true);
+})();
+</script>
+<!--TW_FIX198_END-->
 </body>
 </html>
