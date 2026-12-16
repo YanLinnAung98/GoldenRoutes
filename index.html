@@ -5561,5 +5561,134 @@ setInterval(tick,1500);tick();
 })();
 </script>
 <!--TW_FIX199_END-->
+<!--TW_FIX200_START-->
+<style id="tw-fix200">
+/* City header: title one line, vehicle pill nowrap, festival card narrower */
+.tw200-cityhdr{width:100%!important;max-width:100%!important;padding:0 12px;box-sizing:border-box;flex-wrap:wrap!important}
+.tw200-titlep{flex-basis:100%!important}
+.tw200-vehpill span{display:inline!important}
+.tw200-shippill{width:fit-content!important;margin-left:auto!important;justify-content:center!important}
+.tw200-citytitle{white-space:nowrap!important;font-size:clamp(19px,5.5vw,27px)!important}
+.tw200-shippill{white-space:nowrap!important;font-size:11.5px!important}
+.tw200-vehpill{font-size:10.5px!important;padding:2px 7px!important;white-space:nowrap;color:#c8f7e8!important;width:auto!important;overflow:visible!important;flex:none!important}
+.tw200-citywrap{width:min(560px,94vw)!important;max-width:94vw!important;margin-left:auto!important;margin-right:auto!important}
+.tw200-shippill,.tw200-shippill *{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.tw-city-sec p.tw-fest{max-width:min(300px,84vw)!important;font-size:12px!important;line-height:18px!important;padding:7px 12px!important;margin-left:auto!important;margin-right:auto!important}
+/* Market trait pill not truncated */
+.tw200-trait{max-width:92vw!important;width:auto!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:center!important;font-size:12px!important;line-height:1.45!important}
+/* Business/market stepper touch size */
+.tw200-step{min-width:36px!important;min-height:40px!important}
+button[class~="px-1"]{min-width:36px!important}
+/* Compass beige square -> round */
+#tw-bar .compass{border-radius:50%!important;overflow:hidden!important;background:transparent!important}
+#tw-bar .compass img{border-radius:50%!important}
+/* Burmese line-height in panels */
+section p,[role="dialog"] p{line-height:1.6}
+/* Vehicle guest line not truncated */
+.tw-veh-screen .truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+</style>
+<script>
+(function(){if(window.__tw200)return;window.__tw200=1;
+function lang(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return"my"}}
+var MYFIX=[
+ [/warehouse not bought yet, so you cannot store goods yet\.?/g,"ဂိုထောင် မဝယ်ရသေးသဖြင့် ကုန် သိုလှောင်၍ မရသေးပါ။"],
+ [/No goods in your vehicle\. Buy some at the market first\.?/g,"ယာဉ်ထဲတွင် ကုန် မရှိပါ။ ဈေးမှ အရင် ဝယ်ပါ။"],
+ [/Businesses in other cities can be bought by travelling there\.?/g,"အခြားမြို့များရှိ လုပ်ငန်းများကို ထိုမြို့သို့ သွား၍ ဝယ်နိုင်သည်။"],
+ [/Tap a city icon to select it · Drag to move the map, pinch to zoom/g,"မြို့အိုင်ကွန် နှိပ်၍ ရွေးပါ · မြေပုံ ရွှေ့ရန် ဆွဲပါ၊ ချဲ့ရန် ညှစ်ပါ"],
+ [/prices daily depending on conditions move up and down/g,"ဈေးနှုန်းများ အခြေအနေအလိုက် နေ့စဉ် အတက်အကျ ရှိသည်"],
+ [/after buying you can store goods/g,"ဝယ်ပြီးလျှင် ကုန် သိုလှောင်နိုင်မည်"],
+ [/daily upkeep per level/g,"အဆင့်လိုက် နေ့စဉ် ထိန်းသိမ်းခ"],
+ [/goods more capacity/g,"ကုန် ပိုဆန့်ပြီး"],
+ [/Stored goods value/g,"သိုလှောင်ကုန် တန်ဖိုး"],
+ [/you can profit or lose/g,"အမြတ် သို့မဟုတ် အရှုံး ရှိနိုင်သည်"],
+ [/you can invest/g,"ရင်းနှီးမြှုပ်နှံနိုင်သည်"],
+ [/only when you arrive/g,"ရောက်မှသာ"],
+ [/can be done/g,"ပြုလုပ်နိုင်သည်"],
+ [/demand is high/g,"ဝယ်လိုအား မြင့်သည်"],[/demand is normal/g,"ဝယ်လိုအား ပုံမှန်"],[/demand is low/g,"ဝယ်လိုအား နည်းသည်"],
+ [/up to (\d+) shares you can buy/g,"အများဆုံး $1 စု ဝယ်နိုင်သည်"],
+ [/every travel day/g,"ခရီးသွားရက်တိုင်း"],
+ [/you can borrow/g,"ချေးယူနိုင်သည်"],
+ [/always available/g,"အမြဲရနိုင်သည်"],
+ [/(\d+) day left/g,"$1 ရက် ကျန်"],
+ [/How to play/g,"ကစားနည်း"],
+ [/starting funds/g,"အစငွေ"],[/\bincluded\b/g,"ပါပြီး"],[/Goal:/g,"ပန်းတိုင်:"],
+ [/(\d+)\/day/g,"$1/ရက်"],
+ [/နေ့စဉ်ကုန်ကျcost/g,"နေ့စဉ်ကုန်ကျစရိတ်"],
+ [/ရွှေသင်္ဘောသင်္ဘော/g,"ရွှေသင်္ဘော"],[/ကိုကိုယ်ရေး/g,"ကိုယ်ရေး"],
+ [/(?<![\u1000-\u109F])ယ်ထည်/g,"ကိုယ်ထည်"],[/(?<![\u1000-\u109F])ယ်ရေး/g,"ကိုယ်ရေး"],
+ [/· Language/g,""],[/\bLanguage\b/g,"ဘာသာစကား"],
+ [/Guestအဖြစ်/g,"ဧည့်သည်အဖြစ်"],[/\bGuest\b/g,"ဧည့်သည်"],[/\bguest\b/g,"ဧည့်သည်"],
+ [/progress/g,"တိုးတက်မှု"],[/browser/g,"ဘရောက်ဆာ"],
+ [/Dividends/g,"အမြတ်ဝေစု"],[/\bdifferent\b/g,"အမျိုးမျိုး"],[/there are/g,"ရှိသည်"],
+ [/paid once/g,"တစ်ကြိမ် ပေးသည်"],[/\bselling\b/g,"ရောင်းချခြင်းကို"],[/linked/g,"နှင့် ဆက်စပ်"],
+ [/after buying/g,"ဝယ်ပြီးလျှင်"],[/Each level/g,"အဆင့်တိုင်း"],[/\bcosts\b/g,"ကုန်ကျသည်"],
+ [/buy and store/g,"ဝယ်ပြီး သိုလှောင်ပါ"],[/is not enough/g,"မလောက်ပါ"],[/warehouse/g,"ဂိုထောင်"],
+ [/up to/g,"အများဆုံး"],
+ [/\bdeliver\b/g,"ပို့ဆောင်ပါ"],[/\bReward\b/g,"ဆုကြေး"],
+ [/\bSkins\b/g,"ယာဉ်အဆင်များ"],[/\bEquipped\b/g,"တပ်ဆင်ပြီး"],[/\blayer\b/g,"အလွှာ"],
+ [/unlocks at/g,"ဖွင့်မည့်အဆင့်"],[/Island/g,"ကျွန်း"],[/Sittwe/g,"စစ်တွေ"],[/Putao/g,"ပူတာအို"],
+ [/\bMax\b/g,"အများဆုံး"],[/\bExpensive\b/g,"ဈေးကြီး"],[/\bhighest\b/g,"အမြင့်ဆုံး"],
+ [/\btrait\b/g,"အထူးစွမ်းရည်"],[/\bTeak\b/g,"ကျွန်းသစ်"],
+ [/move up and down/g,"အတက်အကျ ရှိသည်"],[/\bfirst\b/g,"အရင်"],[/\btravel\b/g,"ခရီးသွားပါ"],[/\bday\b/g,"ရက်"],[/\bleft\b/g,"ကျန်"],[/\bcost\b/g,"ကုန်ကျ"],[/\bname\b/g,"အမည်"],[/· Ship\b/g,"· သင်္ဘော"]
+];
+var ENFIX=[
+ [/sea pirates battle!/g,"Sea Pirates Battle!"],[/land pirates battle!/g,"Land Pirates Battle!"],[/sea pirates/g,"Sea Pirates"],[/land pirates/g,"Land Pirates"],[/\bbattle!/g,"Battle!"],[/Crew$/g,"Crew "],[/strength$/g,"strength "],[/ On the way/g," — on the way"],
+ [/strength(\d)/g,"strength $1"],[/Crew(\d)/g,"Crew $1"],[/Cannons (\d+)·/g,"Cannons $1 ·"],
+ [/^([A-Z][A-Za-z-]+) On the way to/g,"$1 — on the way to"]
+];
+function textFix(){
+ var fixes=lang()==="en"?ENFIX:MYFIX;
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;var t=p.tagName;if(t==="SCRIPT"||t==="STYLE")return NodeFilter.FILTER_REJECT;if(p.closest("#tw-bar")||p.closest("#tw-top"))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var p=n.parentElement;if(!p||p.closest("script")||p.closest("style")||p.closest("#tw-bar")||p.closest("#tw-top"))return;
+  var t=n.nodeValue,orig=t;
+  fixes.forEach(function(r){t=t.replace(r[0],r[1])});
+  if(t!==orig)n.nodeValue=t;
+ });
+}
+function tag(){
+ document.querySelectorAll(".tw-city-sec").forEach(function(c){
+  var title=[...c.querySelectorAll("span")].find(e=>/City|မြို့/.test((e.textContent||"").trim())&&String(e.className).indexOf("font-bold")>-1);
+  if(title){title.classList.add("tw200-citytitle");if(title.parentElement)title.parentElement.classList.add("tw200-titlep");var hdr=title.closest("div.flex");if(hdr){hdr.classList.add("tw200-cityhdr");}
+   var pill=[...c.querySelectorAll("span,div")].find(e=>/·/.test(e.textContent||"")&&(e.textContent||"").length<40&&e.children.length<=2&&e!==title);
+   if(pill)pill.classList.add("tw200-shippill");}
+  var pills=[...c.querySelectorAll("span.rounded-full")].filter(e=>e.querySelector("svg"));
+  var names=lang()==="en"?["Car","Ship","Plane"]:["ကား","သင်္ဘော","လေယာဉ်"];
+  pills.slice(0,3).forEach(function(e,i){e.classList.add("tw200-vehpill");
+   if(!(e.textContent||"").trim()&&names[i])e.appendChild(document.createTextNode(names[i]));});
+ });
+ document.querySelectorAll("button").forEach(function(b){
+  var t=(b.textContent||"").trim();
+  if(t==="−"||t==="+"||t==="-")b.classList.add("tw200-step");
+ });
+ [...document.body.children].forEach(function(e){
+  if(/trait|အထူးစွမ်းရည်/.test(e.textContent||"")&&(e.textContent||"").length<80)e.classList.add("tw200-trait");
+ });
+ /* hide duplicate English goods subtitle (EN dup / MY mixed) */
+ document.querySelectorAll(".tw-market-panel span").forEach(function(s){
+  if(String(s.className).indexOf("min-[420px]")>-1)s.style.display="none";
+ });
+}
+function assetsScroll(){
+ document.querySelectorAll("#tw-bar button").forEach(function(b){
+  if(b.__tw200)return;b.__tw200=1;
+  b.addEventListener("click",function(){
+   var t=b.textContent||"";
+   setTimeout(function(){
+    if(/Assets|ပိုင်ဆိုင်/.test(t)){
+     var h=[...document.querySelectorAll("h1,h2,h3,div,p")].find(e=>/My Assets|ကျွန်ုပ်၏ ပိုင်ဆိုင်မှုများ/.test(e.textContent||"")&&(e.textContent||"").length<60);
+     if(h)h.scrollIntoView({block:"start"});
+    }
+   },700);
+  });
+ });
+}
+function tick(){try{textFix();tag();assetsScroll()}catch(e){}}
+setInterval(tick,800);tick();
+var __t200=null;new MutationObserver(function(){if(__t200)return;__t200=setTimeout(function(){__t200=null;tick()},60)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!--TW_FIX200_END-->
 </body>
 </html>
