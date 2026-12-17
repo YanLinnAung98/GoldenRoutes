@@ -5859,5 +5859,88 @@ var __t201=null;new MutationObserver(function(){if(__t201)return;
 })();
 </script>
 <!--TW_FIX201_END-->
+<!--TW_FIX202_START-->
+<style>
+#tw-top .av{position:relative!important;width:54px!important;height:54px!important;flex:0 0 54px!important}#tw-top .face{position:absolute!important;left:9px!important;top:4px!important;width:36px!important;height:36px!important;z-index:2!important;object-fit:cover!important;object-position:50% 0%!important;border-radius:50%!important;background:#0b1e3a!important}#tw-top .lv{z-index:3!important;position:absolute!important;left:11px!important;bottom:-2px!important}
+/* duplicate ship pill (black block on PC, wraps over labels on phone) */
+.tw-ship-pill{display:none!important}
+@media(max-width:600px){
+ .tw-festival,[class*="festival"]{max-width:60vw!important;font-size:11px!important;line-height:1.35!important}
+ [role="dialog"] img{max-width:48px!important;max-height:48px!important}
+}
+section,[role="dialog"]{scroll-padding-bottom:120px}
+.tw202-assets-hl{outline:2px solid #e8b84b!important;outline-offset:3px;border-radius:12px}
+.tw202-battle-h{color:#f2c14e!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+</style>
+<script>
+(function(){
+"use strict";
+var lang=function(){try{return localStorage.getItem("tw-lang")||"my"}catch(e){return "my"}};
+/* ---- 1. Bottom-bar routing (MY labels broke text-search proxy: Profile/Assets dead) ---- */
+function oldBtn(re){return [].slice.call(document.querySelectorAll("nav button,.nav-bar button,button")).filter(function(b){return !b.closest("#tw-bar")&&!b.closest("#tw-top")}).find(function(b){return re.test((b.textContent||"").trim())})}
+function key(k){document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true}))}
+function goProfile(assets){
+ var b=oldBtn(/^Profile$|^ကိုယ်ရေး$/); if(b)b.click(); else key("p");
+ setTimeout(function(){
+  var heads=[].slice.call(document.querySelectorAll("h1,h2,h3,div,span")).filter(function(e){return /My Assets|ကျွန်ုပ်၏ ပိုင်ဆိုင်မှု|ပိုင်ဆိုင်မှုများ/.test(e.textContent||"")&&(e.textContent||"").length<40});
+  if(assets&&heads[0]){heads[0].scrollIntoView({block:"start"});heads[0].classList.add("tw202-assets-hl");setTimeout(function(){heads[0].classList.remove("tw202-assets-hl")},2200)}
+  else window.scrollTo(0,0);
+ },650);
+}
+document.addEventListener("click",function(ev){
+ var btn=ev.target.closest&&ev.target.closest("#tw-bar button"); if(!btn)return;
+ var btns=[].slice.call(document.querySelectorAll("#tw-bar button")); var i=btns.indexOf(btn); if(i<0)return;
+ ev.preventDefault();ev.stopPropagation();
+ if(i===0){var m=oldBtn(/^Mission$|^မစ်ရှင်$|^တာဝန်$/); if(m)m.click(); else key("5");}
+ else if(i===1){var c=oldBtn(/^City$|^မြို့$/); if(c)c.click(); else key("Escape");}
+ else if(i===2){goProfile(true)}
+ else if(i===3){goProfile(false)}
+},true);
+/* ---- 2. Avatar face + gem pill real data ---- */
+function tickTop(){
+ try{
+  var face=document.querySelector("#tw-top .face");
+  if(face&&window.__TW_CHARS){var id=null;try{id=(JSON.parse(localStorage.getItem("tw-char")||"{}")||{}).id}catch(e){}
+   var ch=window.__TW_CHARS.find(function(c){return c.id===id})||window.__TW_CHARS[0];
+   if(ch&&ch.img&&face.src!==ch.img)face.src=ch.img;}
+  var gem=document.querySelector("#tw-top .gem");
+  if(gem){var st=JSON.parse(window.__TW_SAVE__||"{}");var a=(st.accounts||[]).find(function(x){return x.state})||(st.accounts||[])[0];
+   var s=a?JSON.parse(a.state||"{}"):{};var n=0;
+   ["jade","ruby","gold"].forEach(function(g){n+=+((s.cargo||{})[g]||0);
+    Object.values(s.warehouses||{}).forEach(function(w){n+=+(((w||{}).goods||w||{})[g]||0)})});
+   if(gem.textContent!==String(n))gem.textContent=String(n);
+   gem.parentElement.title=lang()==="en"?"Jade + Ruby + Gold held":"ကျောက်စိမ်း+ပတ္တမြား+ရွှေ လက်ဝယ်";}
+ }catch(e){}
+}
+/* ---- 3. Text fixes ---- */
+var MY=[[/ကုန်သွကိုယ်ရေး/g,"ကုန်သွယ်ရေး"],[/ရွှေသင်္ဘောသင်္ဘော/g,"ရွှေသင်္ဘော"],[/\bup to\b/g,"အများဆုံး"],
+[/\bhighest\b/g,"အမြင့်ဆုံး"],[/\bExpensive\b/g,"ဈေးကြီး"],[/\bTeak\b/g,"ကျွန်းသစ်"],
+[/(\d+)\s*day\b/g,"$1 ရက်"],[/every travel/g,"ခရီးသွားရက်တိုင်း"],[/Tap a lit building to enter/g,"အဆောက်အအုံ နှိပ်ပြီး ဝင်ပါ"],
+[/\bGuest\b/g,"ဧည့်သည်"],[/\bprogress\b/g,"တိုးတက်မှု"],[/\bReward\b/g,"ဆုကြေး"],[/\bdeliver\b/g,"ပို့ဆောင်"],[/\btravel\b/g,"ခရီးသွား"],
+[/\bPutao\b/g,"ပူတာအို"],[/\bIsland\b/g,"ကျွန်း"],[/·\s*Ship\b/g,""],[/\bShip\b/g,"သင်္ဘော"],[/�/g,"့"],
+[/Dividends[^.]*\./g,"ရှယ်ယာအမြတ်ကို ၁၀ ရက်တစ်ကြိမ် ရရှိမည်။"]];
+var EN=[[/Golden Ship Ship/g,"Golden Ship"],[/Golden Car Car/g,"Golden Car"],[/Golden Plane Plane/g,"Golden Plane"]];
+function fixText(){
+ var pairs=lang()==="en"?EN:MY;
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+  if(p.closest("script,style,#tw-bar,#tw-top,textarea,input"))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){var v=n.nodeValue;if(!v||v.length>400)return;var o=v;
+  pairs.forEach(function(pr){v=v.replace(pr[0],pr[1])});
+  if(v!==o)n.nodeValue=v;});
+ /* battle heading readable */
+ [].slice.call(document.querySelectorAll("h1,h2,h3")).forEach(function(h){
+  if(/Battle|တိုက်ပွဲ/.test(h.textContent||""))h.classList.add("tw202-battle-h")});
+}
+var t=null;
+function tick(){tickTop();fixText()}
+new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;tick()},250)})
+ .observe(document.body,{childList:true,subtree:true,characterData:true});
+setInterval(tickTop,1500); tick();
+})();
+</script>
+<!--TW_FIX202_END-->
 </body>
 </html>
