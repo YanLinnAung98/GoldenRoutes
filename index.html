@@ -4556,7 +4556,7 @@ var MYMAP=[["pricesြီး","Expensive"],["ဈေးကြီး","Expensive"]
 ["အမြတ်ဝေစု","Dividends"],["မတူညီသော","different"],["စီးပွားရေးBusinessငယ်များ","small businesses"],["ရှိသည်။","there are."],["sharesသဘော","like shares"],["ငွေထည့်ထားနိုင်ပြီး","you can invest;"],["ဈေးက","prices"],["နေ့တိုင်း","daily"],["အခြေအနေပေါ်မူတည်၍","depending on conditions"],["အတက်အကျ ရှိသည်","move up and down"],["အမြတ်လည်း ရနိုင်သလို","you can profit"],["အရှုံးလည်း ဖြစ်နိုင်သည်။","or lose."],["အမြတ်ဝေစုကို","Dividends"],["10 ရက်တစ်ကြိမ် ပေးသည်","paid every 10 days"],["နောက် 9 days","next in 9 days"],["sharesကို","shares"],["သက်ဆိုင်ရာ Cityသို့","in that city"],["ရောက်မှသာ","only when you arrive"],["Buyနိုင်ပြီး","can buy;"],["Sellချမှုကို","selling"],["မည်သည့် Cityကမဆို","from any city"],["လုပ်နိုင်သည်။","can be done."],
 ["Yangonမှ","From Yangon"],["New missionsများ","new missions"],["အမြဲရှိ","always available"],["ခရီးသွားပါ","travel"],["ဆုကြေး","Reward"],["ကျန်သည်","left"],["ကို",""],["ပို့ဆောင်ပါ","deliver"],["တိုးတက်မှု","progress"],
 ["2 လက်","2"],["3 ဦး","3"],["အများဆုံး 100","Max 100"],["မှာ ပွင့်မည်","unlocks at"],["ကျွန်း","Island"],["ပူတာအို","Putao"],["Golden ShipShip","Golden Ship"],["ယ့် name","Your name"],["နာမည်","name"],["။","."],["အတွင်း","s"],["လင်းနေသော အဆောက်အအုံ နှိပ်၍ ဝင်ပါ","Tap a lit building to enter"],["ဖခင်ချန်ထားခဲ့တဲ့ ကုန်သွယ်ရေးBusinessနဲ့ BankLoan အမွေဆက်ခံပြီး မိသားစုကုန်သွယ်ရေးBusiness ပြန်လည်ထူထောင်ဖို့ ခရီးစတင်ပြီ။","You inherited your father's trading business and bank loan, and set out to rebuild the family trade."],["always availableသည်","always available"],["တစ်ကြိမ် ပေးသည်","paid once"],["နှင့် ဆက်စပ်သည်","linked"],["ပုံလေး နှိပ်ပြီး ရွေးပါ","Tap a pin to choose"],["မြေပုံ ပွတ်ဆွဲ","Drag the map"]];
-function tick(){var en=lang()==="en"||/Solo Mode|CHOOSE A VEHICLE|Yangon Market|YangonMarket/.test(document.body.textContent||"");if(!en)return;
+function tick(){var en=lang()==="en";if(!en)return;
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  nodes.forEach(function(n){var p=n.parentElement;if(!p||p.closest("script")||p.closest("style"))return;var t=n.nodeValue,v=t;
   FIX.forEach(function(f){v=v.split(f[0]).join(f[1])});MYMAP.forEach(function(f){v=v.split(f[0]).join(f[1])});
@@ -4887,7 +4887,7 @@ body.tw195-cover .tw-city-sec img{opacity:0!important}
    else if(v==="0"&&lastPill[sel])e.textContent=lastPill[sel];});})
   .observe(top,{childList:true,subtree:true,characterData:true});}
  function run(){tickText();syncTop();clampLabels();guardPills();
-  document.querySelectorAll('[role="dialog"]').forEach(function(dg){
+  document.querySelectorAll('[role="dialog"]:not(#tw-entry)').forEach(function(dg){
    if(/Settings and account|ဆက်တင်/.test(dg.textContent||"")&&dg.firstElementChild)dg.firstElementChild.classList.add("tw196-settings-card");});}
  setInterval(run,250);run();
 })();
@@ -5394,7 +5394,7 @@ function entryLabels(){
  if(logo){var lv=en?"Myanmar Trade Journey":"မြန်မာ ကုန်သွယ်ခရီး";if(logo.textContent!==lv)logo.textContent=lv;}
 }
 var MYFIX=[
- [/ကုန်သွကိုယ်ရေး/g,"ကုန်သွယ်ရေး"],[/ဂိုဒေါင်/g,"ဂိုထောင်"],
+ [/ကိုကိုယ်ရေး/g,"ကိုယ်ရေး"],[/ကုန်သွကိုယ်ရေး/g,"ကုန်သွယ်ရေး"],[/ဂိုဒေါင်/g,"ဂိုထောင်"],
  [/(^|\s)ယ်ရေး/g,"$1ကိုယ်ရေး"],[/(^|\s)ယ်ထည်/g,"$1ကိုယ်ထည်"],
  [/(\d+)\s*days?\b/g,"$1 ရက်"],[/\bday\b/g,"ရက်"],
  [/every travel day/g,"ခရီးသွားရက်တိုင်း"],[/\bhighest\b/g,"အမြင့်ဆုံး"],
@@ -5495,7 +5495,7 @@ var __t201=null;new MutationObserver(function(){if(__t201)return;
 .tw-ship-pill{display:none!important}
 @media(max-width:600px){
  .tw-festival,[class*="festival"]{max-width:60vw!important;font-size:11px!important;line-height:1.35!important}
- [role="dialog"] img{max-width:48px!important;max-height:48px!important}
+ [role="dialog"]:not(#tw-entry) img{max-width:48px!important;max-height:48px!important}
 }
 section,[role="dialog"]{scroll-padding-bottom:120px}
 .tw202-assets-hl{outline:2px solid #e8b84b!important;outline-offset:3px;border-radius:12px}
@@ -5658,6 +5658,185 @@ setInterval(tick,1200);tick();
 })();
 </script>
 <!--TW_FIX204_END-->
+<!--TW_FIX205_START-->
+<style id="tw-fix205">
+/* fix205: Yan phone-video faults. Entry art, language consistency, overlaps. */
+/* 1) Entry art: fix202 [role=dialog] img cap (48px) also hit #tw-entry
+      (role=dialog) -> base art + sprites shrunk, floating heads/legs. */
+#tw-entry img{max-width:none!important;max-height:none!important}
+#tw-entry .tw-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#tw-entry .tw-stage{position:absolute!important;overflow:hidden!important;pointer-events:none!important}
+#tw-entry .tw-base{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#tw-entry .tw-spr,#tw-entry .tw-patch{height:auto!important;max-height:none!important}
+/* Entry menu fits short phones (Exit was cut off), safe areas */
+#tw-entry{padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+#tw-entry .tw-logo{margin-top:2vh!important}
+#tw-entry .tw-menu{max-height:56dvh!important;overflow-y:auto!important;scrollbar-width:none!important;padding-bottom:6px!important}
+#tw-entry .tw-menu::-webkit-scrollbar{display:none!important}
+@media(max-height:760px){
+ #tw-entry .tw-logo-title{font-size:30px!important}
+ #tw-entry .tw-mbtn{padding-top:8px!important;padding-bottom:8px!important;min-height:52px!important}
+ #tw-entry .tw-menu{gap:8px!important;max-height:60dvh!important}
+}
+/* Solo transition cover: never show sign-in/register or double menu layers */
+#tw205-cover{position:fixed;inset:0;z-index:2147483646;background:radial-gradient(120% 90% at 50% 30%,#0d2c56 0%,#04182f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f5dc9a;opacity:0;pointer-events:none;transition:opacity .25s ease}
+#tw205-cover.on{opacity:1;pointer-events:auto}
+#tw205-cover .t{font:800 22px system-ui,sans-serif;letter-spacing:5px}
+#tw205-cover .s{font:600 13px system-ui,sans-serif;color:#b9c9de;letter-spacing:1px}
+#tw205-cover .ring{width:44px;height:44px;border-radius:50%;border:3px solid rgba(232,182,76,.25);border-top-color:#e8b64c;animation:tw205spin .8s linear infinite}
+@keyframes tw205spin{to{transform:rotate(360deg)}}
+/* 2) City header/festival: pill never covers building labels */
+.tw-city-sec .building-label-inner{position:relative!important;z-index:30!important}
+.tw-city-sec p.tw-fest,.tw-city-sec .tw-festival{
+ max-width:min(260px,58vw)!important;width:fit-content!important;
+ margin:4px auto 0!important;padding:4px 12px!important;
+ font-size:12px!important;line-height:1.55!important;min-height:36px!important;text-align:center!important;
+ white-space:normal!important;overflow:visible!important;pointer-events:none!important;
+ background:rgba(4,22,48,.72)!important;border:1px solid rgba(232,182,76,.45)!important;
+ border-radius:999px!important;backdrop-filter:blur(4px)!important;position:relative!important;z-index:5!important}
+.tw200-cityhdr{overflow:visible!important}
+.tw200-cityhdr h1,.tw200-cityhdr h2{overflow:visible!important;line-height:1.55!important;padding:2px 6px!important}
+/* Arrival banner: one small pill, below header, never duplicates title block */
+#tw197-arrive{top:calc(var(--tw204-top,148px) + 64px)!important;z-index:60!important;pointer-events:none!important}
+#tw197-arrive .t{font-size:clamp(17px,5vw,26px)!important;line-height:1.45!important}
+#tw197-arrive .s{font-size:12px!important;letter-spacing:3px!important}
+/* 3) Market: rows never overlap header/footer while scrolling */
+.tw-market-panel{background:linear-gradient(180deg,#0a2447,#071a38)!important;border:1px solid rgba(232,182,76,.45)!important;border-radius:20px!important;box-shadow:0 24px 60px rgba(0,0,0,.55)!important}
+.tw-market-panel .tw-mrow{position:relative!important;z-index:1!important;margin:6px 8px!important;min-height:64px!important}
+.tw-market-panel .overflow-y-auto{overscroll-behavior:contain!important;scroll-padding-top:8px!important;scroll-padding-bottom:96px!important;padding-bottom:96px!important}
+.tw-market-panel>*:first-child{position:relative!important;z-index:3!important;background:inherit!important}
+/* 4) Vehicle screen: chip/title/cards no overlap, subtitle wraps */
+.tw-veh-chip{top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;right:10px!important;max-width:min(300px,78vw)!important;z-index:55!important}
+@media(max-width:600px){.tw-veh-chip{display:none!important}}
+.tw-veh-screen p,.tw-veh-screen span{overflow-wrap:break-word!important}
+.tw-veh-screen .truncate{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.6!important}
+/* 5) Profile/section headings never clipped on the left */
+.tw-profile-sec h1,.tw-profile-sec h2,section h1,section h2{overflow:visible!important;line-height:1.6!important;padding-left:4px!important;padding-right:4px!important}
+/* 6) Shipyard: content starts below bars, hero capped on phone */
+.tw-ship-screen{padding-top:calc(var(--tw204-top,148px) + 8px)!important}
+@media(max-width:600px){.tw-ship-hero,.tw-ship-screen .premium-hero{max-height:190px!important;overflow:hidden!important}}
+/* 7) Bottom bar labels: single line, readable both languages */
+#tw-bar button{white-space:nowrap!important;overflow:visible!important}
+#tw-bar .tw198-lab{font-size:11px!important;line-height:1.5!important}
+/* AAA polish: consistent focus/press, panel borders */
+button:active{filter:brightness(1.1)}
+[role="dialog"]:not(#tw-entry){border-radius:20px}
+</style>
+<script>
+(function(){if(window.__tw205)return;window.__tw205=1;
+function lang(){try{return localStorage.getItem("tw-lang")==="en"?"en":"my"}catch(e){return"my"}}
+/* --- Solo guest direct: cover sign-in flash / double layers until game screen --- */
+var cover=null,coverTimer=null,enteredAt=0;
+function ensureCover(){
+ if(cover)return cover;
+ cover=document.createElement("div");cover.id="tw205-cover";
+ cover.innerHTML='<div class="ring"></div><div class="t">GOLDEN ROUTES</div><div class="s">'+(lang()==="en"?"Entering as guest…":"ဧည့်သည်အဖြစ် ဝင်နေသည်…")+"</div>";
+ document.body.appendChild(cover);return cover;
+}
+function gameReady(){
+ return !!document.querySelector(".tw-veh-screen,.tw-city-sec,#tw-char-screen,section.tw-bank,section.tw-profile-sec");
+}
+function hideCover(){if(cover)cover.classList.remove("on");if(coverTimer){clearInterval(coverTimer);coverTimer=null}}
+document.addEventListener("click",function(ev){
+ var solo=ev.target.closest&&ev.target.closest("#tw-btn-solo");
+ if(!solo)return;
+ enteredAt=Date.now();ensureCover().classList.add("on");
+ if(coverTimer)clearInterval(coverTimer);
+ coverTimer=setInterval(function(){
+  var waited=Date.now()-enteredAt;
+  if(gameReady()&&waited>700){hideCover();return}
+  if(waited>9000){hideCover();return}
+  /* If account/register form is showing instead of guest flow, take guest path */
+  if(waited>2600&&!gameReady()){
+   var btns=[].slice.call(document.querySelectorAll("button"));
+   var guest=btns.find(function(b){return /ဧည့်သည်အဖြစ်|Play as guest|Guest play|ယာဉ်ရွေး|vehicle Select/i.test(b.textContent||"")&&b.getBoundingClientRect().width>0&&!b.closest("#tw-entry")});
+   if(guest)guest.click();
+  }
+ },350);
+},true);
+/* --- Language consistency: final authoritative fixes, both directions --- */
+var MY205=[
+ [/starting funds/g,"အစငွေ"],[/\bincluded\b/g,"ပါပြီး"],[/\bGuest\b/g,"ဧည့်သည်"],
+ [/Goal:/g,"ပန်းတိုင်:"],[/trade until you reach it\.?/g,"ရောက်အောင် ကုန်သွယ်ပါ။"],
+ [/cost\s*([\d,]+)\/day/g,"ကုန်ကျ $1/ရက်"],[/(\d+)\s*days?\b/g,"$1 ရက်"],[/\bday\b/g,"ရက်"],
+ [/\bup to\b/g,"အများဆုံး"],[/\bSittwe\b/g,"စစ်တွေ"],[/\bPutao\b/g,"ပူတာအို"],
+ [/\bIsland\b/g,"ကျွန်း"],[/arrives day/g,"ရောက်မည့်ရက်"],[/can reach here:?/g,"ဆိုက်ရောက်နိုင်သည်"],
+ [/move up and down/g,"အတက်အကျ ရှိသည်"],[/Dividends/g,"အမြတ်ဝေစု"],
+ [/paid once/g,"တစ်ကြိမ် ပေးသည်"],[/only when you arrive/g,"ရောက်မှသာ"],
+ [/demand is normal/g,"ဝယ်လိုအား ပုံမှန်"],[/pricesများ/g,"ဈေးနှုန်းများ"],[/priceများ/g,"ဈေးနှုန်းများ"],
+ [/ကုန်သွကိုယ်ရေး/g,"ကုန်သွယ်ရေး"],[/ရွှေသင်္ဘောသင်္ဘော/g,"ရွှေသင်္ဘော"],
+ [/^Profile$/g,"ကိုယ်ရေး"],[/^Missions$/g,"မစ်ရှင်များ"],[/^Bank$/g,"ဘဏ်"],
+ [/^Warehouse$/g,"ဂိုထောင်"],[/^Business$/g,"လုပ်ငန်း"],[/^Market$/g,"ဈေး"],
+ [/^Vehicle$/g,"ယာဉ်"],[/^Settings$/g,"ဆက်တင်"],[/^Ranking$/g,"အဆင့်ဇယား"],
+ [/Profile and other features/g,"ကိုယ်ရေးနှင့် အခြားလုပ်ဆောင်ချက်များ"],
+ [/My Assets/g,"ကျွန်ုပ်၏ ပိုင်ဆိုင်မှုများ"],[/Settings and account/g,"ဆက်တင်နှင့် အကောင့်"],
+ [/\bSkin\b/g,"ယာဉ်အဆင်"],[/\bzoom\b/g,"ချဲ့ကြည့်"],[/Yangon City/g,"ရန်ကုန်မြို့"],[/Bago City/g,"ပဲခူးမြို့"],[/^WELCOME$/g,"ကြိုဆိုပါတယ်"]
+];
+var EN205=[
+ [/သိုလှောင်/g,"storage"],[/(\d+)\s*ခု/g,"$1"],[/^ခု$/g,""],
+ [/storageကုန်တန်ဖိုး/g,"Stored goods value"],[/မBuyရသေးပါ · after buying ကုန်storageနိုင်မည်/g,"Not bought yet · buy it to store goods"],
+ [/storageထားသော ကုန်များ/g,"Stored goods"],[/Vehiclein the ကုန် storageရန်/g,"Goods in your vehicle"],
+ [/ကုန်တန်ဖိုး/g,"goods value"],[/YangonCity/g,"Yangon City"],[/BagoCity/g,"Bago City"],
+ [/([A-Za-z])to\b/g,"$1 to"],[/Mawlamyineto/g,"to Mawlamyine"],[/Yangonto/g,"to Yangon"],
+ [/Vehicleselection/g,"Vehicle selection"],[/Vehiclenamecan/g,"Vehicle name can"],
+ [/FestivalCalendar/g,"Festival Calendar"],[/Missionsnew/g,"new missions"]
+];
+var seen=new WeakMap();
+function textFix(){
+ var fixes=lang()==="en"?EN205:MY205;
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+  if(/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return NodeFilter.FILTER_REJECT;
+  if(p.closest("#tw205-cover,#tw201-boot"))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var t=n.nodeValue;if(!t||!t.trim())return;if(seen.get(n)===t)return;
+  var orig=t;fixes.forEach(function(r){t=t.replace(r[0],r[1])});
+  if(t!==orig)n.nodeValue=t;seen.set(n,n.nodeValue);
+ });
+}
+/* Bottom bar labels by position: authoritative, both languages */
+function barLabels(){
+ var labels=lang()==="en"?["Mission","City","Assets","Profile"]:["မစ်ရှင်","မြို့","ပိုင်ဆိုင်","ကိုယ်ရေး"];
+ var btns=document.querySelectorAll("#tw-bar button");
+ btns.forEach(function(b,i){
+  if(!labels[i])return;
+  b.setAttribute("aria-label",labels[i]);
+  var lab=b.querySelector(".tw198-lab");
+  if(lab){if(lab.getAttribute("data-lab")!==labels[i])lab.setAttribute("data-lab",labels[i]);return}
+  b.childNodes.forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim()&&n.nodeValue.trim()!==labels[i])n.nodeValue=labels[i]});
+ });
+}
+/* Entry labels + logo subtitle follow language; remove settings-card mis-tag */
+function entryFix(){
+ var en=lang()==="en";
+ document.querySelectorAll("#tw-entry [data-my]").forEach(function(el){
+  var v=en?el.getAttribute("data-en"):el.getAttribute("data-my");
+  if(v&&el.textContent!==v)el.textContent=v;
+ });
+ var sub=document.querySelector("#tw-entry .tw-logo-en");
+ if(sub){var sv="MYANMAR TRADEWINDS";if(sub.textContent!==sv)sub.textContent=sv}
+ var my=document.querySelector("#tw-entry .tw-logo-my");
+ if(my){var mv=en?"Myanmar Trade Journey":"မြန်မာ ကုန်သွယ်ခရီး";if(my.textContent!==mv)my.textContent=mv}
+ document.querySelectorAll("#tw-entry .tw196-settings-card").forEach(function(el){el.classList.remove("tw196-settings-card")});
+}
+/* Arrival banner: single line, dedupe city title */
+function bannerFix(){
+ var a=document.getElementById("tw197-arrive");if(!a)return;
+ var t=a.querySelector(".t"),s=a.querySelector(".s");
+ if(t){var v=t.textContent.trim().replace(/^([A-Za-z][A-Za-z-]* City)([A-Za-z][A-Za-z-]*)$/,function(m,x,y){return x.indexOf(y)===0?x:m});
+  if(v!==t.textContent.trim())t.textContent=v;}
+ if(s){var sv=lang()==="en"?"WELCOME":"ကြိုဆိုပါတယ်";if(s.textContent!==sv)s.textContent=sv}
+}
+function tick(){try{entryFix();textFix();barLabels();bannerFix()}catch(e){}}
+setInterval(tick,900);tick();
+var __t=null;new MutationObserver(function(){if(__t)return;__t=setTimeout(function(){__t=null;tick()},120)})
+ .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!--TW_FIX205_END-->
+
 
 </body>
 </html>
