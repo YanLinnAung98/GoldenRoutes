@@ -2,8 +2,8 @@
 <html lang="my">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" /><meta name="theme-color" content="#071a38" />
     <link rel="icon" href="data:," />
     <title>Myanmar Tradewinds Game</title>
     <!-- Myanmar Tradewinds Game synced build 2026-12-09: navy/gold top bar, still city scenes, offline single file -->
@@ -2240,8 +2240,7 @@ setInterval(function(){var t=document.getElementById("tw-toast");if(t&&t.textCon
 
 
 
-<script>(function(){var t=document.createElement("div");t.id="tw-toast";document.body.appendChild(t);})();
-</script>
+<!-- fix204: duplicate toast creator removed -->
 
 
 
@@ -4790,7 +4789,7 @@ body.tw195-cover .tw-city-sec img{opacity:0!important}
 (function(){
  /* remove dead layers from DOM */
  function purge(){["tw-hud2","tw-strip","tw-npc","tw-compass","tw-map-arcs"].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});}
- purge(); setInterval(purge,1500);
+ purge(); setInterval(purge,6000);
  /* city flash guard: cover scene briefly when a new city section mounts */
  var fade=document.createElement("div");fade.id="tw195-fade";document.body.appendChild(fade);
  var lastCity=null;
@@ -5580,9 +5579,85 @@ setInterval(tickTop,1500); tick();
 (function(){if(window.__tw203)return;window.__tw203=1;
  function clean(){document.body.classList.remove("tw-npc-on");
   ["tw-npc","tw-hud2","tw-strip","tw-backdrop"].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});}
- clean();setInterval(clean,2000);})();
+ clean();setInterval(clean,6000);})();
 </script>
 <!--TW_FIX203_END-->
+
+<!--TW_FIX204_START-->
+<style id="tw-fix204">
+/* fix204 professional audit: safe-zone geometry, city header, market panel,
+   contrast, focus, motion, scrollbars. Design tokens navy/gold (Yan design). */
+:root{--tw204-top:148px;--tw204-bot:96px;--tw204-gold:#e8b64c;--tw204-gold2:#ffe9a8;--tw204-navy:#071a38;--tw204-line:rgba(232,182,76,.45)}
+html{color-scheme:dark}
+::selection{background:rgba(232,182,76,.85);color:#1c1202}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--tw204-gold2)!important;outline-offset:2px!important}
+*{scrollbar-width:thin;scrollbar-color:rgba(232,182,76,.55) rgba(7,26,56,.6)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(232,182,76,.55);border-radius:99px}::-webkit-scrollbar-track{background:rgba(7,26,56,.6)}
+body.tw204-hidden *,body.tw204-hidden *::before,body.tw204-hidden *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* City header: fest container held the whole header squeezed to 250px,
+   wrapping/clipping title+pills under the red sub-bar. Give it full width. */
+body .tw-city-sec div.tw-fest{width:min(100vw,640px)!important;max-width:min(100vw,640px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:calc(var(--tw204-top) + 6px)!important;height:auto!important;max-height:none!important}
+.tw200-cityhdr{width:100%!important;max-width:100%!important}
+.tw-city-sec .tw200-cityhdr span.rounded-full,.tw-city-sec .tw200-vehpill{min-height:36px!important;line-height:1.55!important;overflow:visible!important;align-items:center!important}
+.tw-city-sec h1,.tw-city-sec h2{line-height:1.5!important;overflow:visible!important}
+.building-label-inner{line-height:1.55!important;min-height:30px!important;max-width:46vw!important}
+/* Market: panel was fixed h793 bottom971 under bottom bar. Pin between bars. */
+.tw-market-wrap{max-height:none!important;height:100dvh!important;overflow:hidden!important}
+body .tw-market-panel{top:calc(var(--tw204-top) + 36px)!important;bottom:auto!important;height:calc(100dvh - var(--tw204-top) - var(--tw204-bot) - 42px)!important;max-height:calc(100dvh - var(--tw204-top) - var(--tw204-bot) - 42px)!important;overflow:visible!important}
+.tw-market-panel>*{min-height:0!important}
+/* Content sections: fill to bottom-bar top instead of ending mid-screen. */
+.tw-bank,.tw-profile-sec,.tw-missions,.tw-map-sec,.tw-ship-screen{min-height:calc(100dvh - var(--tw204-top) - var(--tw204-bot) - 14px)!important;scroll-padding-bottom:24px!important;overscroll-behavior:contain!important}
+[role="dialog"]{overscroll-behavior:contain!important}
+/* Low-contrast subtitles (profile/city hints) */
+.tw-profile-sec p,.tw-bank p,.tw-missions p{opacity:1!important}
+.tw-profile-sec .opacity-60,.tw-profile-sec .opacity-70,.tw-bank .opacity-60,.tw-missions .opacity-60{opacity:.92!important;color:#cfe0f5!important}
+#tw-top .sub{pointer-events:none!important}
+img{-webkit-user-drag:none;user-select:none}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tw200-cityhdr *{line-height:1.7!important;overflow:visible!important}
+.tw200-cityhdr span.rounded-full{height:auto!important;padding-top:5px!important;padding-bottom:5px!important}
+#tw-top .main,#tw-top .main *{overflow:visible!important}
+#tw-bar button{font-size:10px!important;padding-left:2px!important;padding-right:2px!important;overflow:visible!important;white-space:nowrap!important}
+</style>
+<script>
+(function(){
+"use strict";
+function measure(){
+ try{
+  var top=document.getElementById("tw-top"),bar=document.getElementById("tw-bar"),r;
+  if(top&&(r=top.getBoundingClientRect()).height>10)document.documentElement.style.setProperty("--tw204-top",Math.ceil(r.bottom+4)+"px");
+  if(bar&&(r=bar.getBoundingClientRect()).height>10)document.documentElement.style.setProperty("--tw204-bot",Math.ceil(innerHeight-r.top+4)+"px");
+ }catch(e){}
+}
+function dedupe(){
+ try{
+  var ts=document.querySelectorAll("#tw-toast");
+  ts.forEach(function(e,i){if(i>0)e.remove();else{e.setAttribute("role","status");e.setAttribute("aria-live","polite")}});
+  var lang="my";try{lang=localStorage.getItem("tw-lang")||"my"}catch(e){}
+  document.documentElement.lang=(lang==="en"?"en":"my");
+  document.querySelectorAll(".building-label-inner").forEach(function(el){
+   if(el.dataset.tw204)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,nodes=[];
+   while(n=w.nextNode()){if(n.nodeValue.trim())nodes.push(n)}
+   if(nodes.length>1){var a=nodes[0].nodeValue.trim(),b=nodes[1].nodeValue;
+    if(a&&b.trim().indexOf(a)===0){nodes[1].nodeValue=b.replace(a,"").replace(/^\s+/,"");el.dataset.tw204=1}}
+  });
+  var my=lang!=="en";
+  if(my){var roots=document.querySelectorAll(".tw-market-panel,.tw-ship-screen,.tw-city-sec div.tw-fest");roots.forEach(function(root){var w2=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n2;
+   while(n2=w2.nextNode()){var p=n2.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName))continue;
+    if(/up to/.test(n2.nodeValue))n2.nodeValue=n2.nodeValue.replace(/up to/g,"အများဆုံး");
+    if(/\bdays?\b/.test(n2.nodeValue)&&!/ရက်/.test(n2.nodeValue))n2.nodeValue=n2.nodeValue.replace(/\bdays?\b/g,"ရက်");
+    if(n2.nodeValue.indexOf("ရွှေသင်္ဘောသင်္ဘော")>=0)n2.nodeValue=n2.nodeValue.replace(/ရွှေသင်္ဘောသင်္ဘော/g,"ရွှေသင်္ဘော");
+   }});}
+ }catch(e){}
+}
+function tick(){measure();dedupe()}
+document.addEventListener("visibilitychange",function(){document.body.classList.toggle("tw204-hidden",document.hidden)});
+window.addEventListener("resize",measure);
+setInterval(tick,1200);tick();
+})();
+</script>
+<!--TW_FIX204_END-->
 
 </body>
 </html>
