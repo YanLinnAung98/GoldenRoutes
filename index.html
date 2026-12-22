@@ -5836,6 +5836,360 @@ var __t=null;new MutationObserver(function(){if(__t)return;__t=setTimeout(functi
 })();
 </script>
 <!--TW_FIX205_END-->
+<!--TW_FIX206_START-->
+<style>
+/* fix206: center-hero vehicle selection + crafted navy/gold selection boxes.
+   Original React panel/head/chip/skin-preview are hidden; every control in
+   the new UI proxies the original control, so prices/hold/cost/skins/name/
+   start logic are untouched. */
+body.tw206-veh .tw-veh-panelwrap,body.tw206-veh .tw-veh-head,
+body.tw206-veh #tw-veh-chip,body.tw206-veh #tw-skin-preview{display:none!important}
+/* hero vehicle: large, centered */
+#tw-veh-anim.tw-va-select .tw-va-stage{left:50%!important;width:min(92vw,560px)!important;bottom:auto!important;top:24dvh!important}
+#tw-veh-anim.tw-va-select.tw-va-car .tw-va-stage{top:27dvh!important}
+#tw-veh-anim.tw-va-select.tw-va-plane .tw-va-stage{top:13dvh!important}
+@media(min-width:1024px){#tw-veh-anim.tw-va-select .tw-va-stage{width:min(41vw,520px)!important;top:15dvh!important}
+#tw-veh-anim.tw-va-select.tw-va-car .tw-va-stage{top:20dvh!important}}
+#tw206{position:fixed;inset:0;z-index:60;pointer-events:none;font-family:inherit;color:#eaf2ff}
+#tw206 *{box-sizing:border-box}
+.tw206-head{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+ padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;transition:transform .55s cubic-bezier(.5,.05,.6,1),opacity .5s}
+.tw206-title{font-family:var(--font-display,inherit);font-size:clamp(24px,6.4vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.45;
+ color:#ffe9a8;text-shadow:0 2px 14px rgba(0,0,0,.65),0 0 26px rgba(255,196,86,.25)}
+.tw206-title::after{content:"";display:block;height:2px;margin-top:2px;border-radius:2px;
+ background:linear-gradient(90deg,#e3b34c,rgba(227,179,76,.15) 78%,transparent)}
+.tw206-sub{margin-top:7px;display:inline-block;max-width:72vw;padding:5px 12px;border-radius:999px;font-size:12px;line-height:1.55;
+ color:#dbe9fb;background:linear-gradient(180deg,rgba(8,30,62,.82),rgba(4,18,40,.86));border:1px solid rgba(227,179,76,.45);
+ box-shadow:inset 0 1px 0 rgba(255,233,168,.18),0 6px 18px rgba(0,0,0,.35)}
+.tw206-exit{pointer-events:auto;flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;
+ font:inherit;font-size:14px;font-weight:700;line-height:1.5;color:#ffe9a8;cursor:pointer;
+ background:linear-gradient(180deg,rgba(10,36,72,.9),rgba(5,20,44,.92));border:1px solid rgba(227,179,76,.65);
+ box-shadow:inset 0 1px 0 rgba(255,233,168,.25),0 8px 20px rgba(0,0,0,.4)}
+.tw206-exit:active{transform:scale(.96)}
+.tw206-hero{position:absolute;left:0;right:0;top:13dvh;height:42dvh;pointer-events:auto;touch-action:pan-y}
+.tw206-arrow{position:absolute;top:32dvh;z-index:3;width:48px;height:48px;border-radius:50%;pointer-events:auto;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;color:#ffe9a8;
+ background:radial-gradient(circle at 35% 30%,rgba(38,84,150,.95),rgba(5,20,44,.95) 72%);
+ border:1px solid rgba(227,179,76,.75);box-shadow:inset 0 1px 0 rgba(255,233,168,.35),0 10px 24px rgba(0,0,0,.45);
+ transition:transform .55s cubic-bezier(.5,.05,.6,1),opacity .5s}
+.tw206-arrow:active{transform:scale(.92)}
+.tw206-prev{left:10px}.tw206-next{right:10px}
+@media(min-width:1024px){.tw206-prev{left:6vw}.tw206-next{right:6vw}.tw206-arrow{width:56px;height:56px}}
+/* selection sheet: crafted navy/gold, double-rule + diamond ornament */
+.tw206-sheet{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+ width:min(560px,96vw);pointer-events:auto;padding:16px 14px 14px;border-radius:24px;
+ background:linear-gradient(180deg,rgba(11,38,78,.96),rgba(4,17,38,.97) 58%,rgba(3,12,28,.98));
+ border:1px solid rgba(227,179,76,.72);
+ box-shadow:inset 0 0 0 1px rgba(255,233,168,.14),inset 0 1px 0 rgba(255,233,168,.28),0 24px 54px rgba(0,0,0,.6);
+ transition:transform .6s cubic-bezier(.5,.05,.6,1),opacity .55s}
+.tw206-sheet::before{content:"";position:absolute;top:7px;left:18px;right:18px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(227,179,76,.55) 18%,rgba(227,179,76,.55) 82%,transparent)}
+.tw206-sheet::after{content:"";position:absolute;top:3px;left:50%;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);
+ background:linear-gradient(135deg,#ffe9a8,#c9932f);box-shadow:0 0 10px rgba(255,205,92,.8)}
+@media(min-width:1024px){.tw206-sheet{width:min(780px,94vw);padding:20px 22px 18px}.tw206-skinrow{max-width:620px;margin-left:auto;margin-right:auto}.tw206-card .medal{height:62px}.tw206-card .medal img{max-height:54px}}
+.tw206-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:1024px){.tw206-cards{gap:14px}}
+.tw206-card{position:relative;font:inherit;text-align:center;cursor:pointer;padding:10px 6px 9px;border-radius:16px;color:#eaf2ff;
+ background:linear-gradient(180deg,rgba(20,54,102,.92),rgba(7,26,54,.95));
+ border:1px solid rgba(150,180,220,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 10px 22px rgba(0,0,0,.38);
+ transition:transform .22s,border-color .22s,box-shadow .22s}
+.tw206-card:active{transform:scale(.97)}
+.tw206-card .medal{display:flex;align-items:center;justify-content:center;height:52px;margin:0 auto 5px;width:min(96px,88%);
+ border-radius:999px 999px 14px 14px;background:radial-gradient(ellipse at 50% 88%,rgba(255,205,92,.30),rgba(10,36,72,.25) 68%);
+ border:1px solid rgba(227,179,76,.38);box-shadow:inset 0 -8px 14px rgba(0,0,0,.35)}
+.tw206-card .medal img{max-width:88%;max-height:44px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.tw206-card .nm{display:block;font-family:var(--font-display,inherit);font-size:16px;font-weight:800;line-height:1.55;color:#fff}
+.tw206-card .pr{display:block;font-size:13.5px;font-weight:800;line-height:1.55;color:#ffd968}
+.tw206-card .hc{display:block;font-size:10.5px;line-height:1.55;color:#b9cee8}
+.tw206-card.sel{border-color:#ffd968;transform:translateY(-4px);
+ background:linear-gradient(180deg,rgba(35,76,138,.97),rgba(10,36,78,.97));
+ box-shadow:inset 0 0 0 1px rgba(255,233,168,.35),inset 0 1px 0 rgba(255,233,168,.4),0 16px 30px rgba(0,0,0,.5),0 0 22px rgba(255,196,86,.28)}
+.tw206-card.sel .medal{border-color:rgba(255,217,104,.9)}
+.tw206-card .check{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;display:none;
+ align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#2a1c02;
+ background:radial-gradient(circle at 35% 30%,#fff3c4,#e8b64c 72%);border:1px solid #fff0bd;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.tw206-card.sel .check{display:flex}
+.tw206-card .ribbon{position:absolute;top:-10px;z-index:2;left:-4px;padding:2px 9px 2px 8px;border-radius:0 999px 999px 0;
+ font-size:9px;font-weight:900;letter-spacing:.02em;white-space:nowrap;line-height:1.6;color:#2a1c02;
+ background:linear-gradient(90deg,#ffe9a8,#e8b64c);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.tw206-card.locked{opacity:.72}
+.tw206-card.locked .medal img{filter:grayscale(.55) brightness(.8)}
+.tw206-card .lock{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:12px;background:rgba(4,17,38,.88);border:1px solid rgba(227,179,76,.6)}
+.tw206-card.shake{animation:tw206Shake .4s}
+@keyframes tw206Shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.tw206-stats{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:0;margin-top:11px;padding:8px 4px;border-radius:14px;
+ background:linear-gradient(180deg,rgba(6,24,52,.9),rgba(4,16,36,.92));border:1px solid rgba(227,179,76,.34);
+ box-shadow:inset 0 1px 0 rgba(255,233,168,.12)}
+.tw206-stat{text-align:center;padding:0 6px}
+.tw206-stat+.tw206-stat{border-left:1px solid rgba(227,179,76,.22)}
+.tw206-stat .k{display:block;font-size:10.5px;letter-spacing:.05em;line-height:1.6;color:#9db8d8}
+.tw206-stat .v{display:block;font-size:14px;font-weight:800;line-height:1.6;color:#ffe9a8}
+.tw206-stat .v.small{font-size:11.5px;font-weight:600;color:#dbe9fb}
+.tw206-cash{margin:8px 2px 0;font-size:11.5px;line-height:1.65;color:#b9cee8;text-align:center}
+.tw206-cash.warn{color:#ffb3a3;font-weight:700}
+.tw206-skinrow{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
+.tw206-skinlab{flex:none;font-size:11px;line-height:1.6;color:#9db8d8;width:62px}
+.tw206-skinlab b{display:block;font-size:11px;line-height:1.55;color:#ffe9a8}
+.tw206-skins{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tw206-skin{font:inherit;cursor:pointer;padding:5px 2px 4px;border-radius:12px 12px 10px 10px;color:#ffd968;
+ background:linear-gradient(180deg,rgba(16,46,90,.92),rgba(6,22,48,.95));border:1px solid rgba(150,180,220,.3);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .18s,border-color .18s}
+.tw206-skin:active{transform:scale(.95)}
+.tw206-skin img{display:block;margin:0 auto;height:30px;max-width:94%;object-fit:contain}
+.tw206-skin span{display:block;font-size:10px;font-weight:800;line-height:1.6}
+.tw206-skin.on{border-color:#ffd968;box-shadow:inset 0 0 0 1px rgba(255,233,168,.4),0 0 14px rgba(255,196,86,.35)}
+.tw206-namerow{display:flex;gap:9px;margin-top:11px;align-items:stretch}
+.tw206-namewrap{flex:1.1;min-width:0}
+.tw206-namewrap label{display:block;font-size:11.5px;font-weight:700;line-height:1.6;color:#ffe9a8;margin:0 0 3px 4px}
+.tw206-name{width:100%;min-height:50px;padding:10px 14px;border-radius:14px;font:inherit;font-size:16px;line-height:1.55;color:#fff;
+ background:linear-gradient(180deg,rgba(3,12,28,.95),rgba(6,24,52,.95));border:1px solid rgba(150,180,220,.4);
+ box-shadow:inset 0 3px 9px rgba(0,0,0,.55);outline:none}
+.tw206-name:focus{border-color:#ffd968;box-shadow:inset 0 3px 9px rgba(0,0,0,.55),0 0 0 3px rgba(255,205,92,.25)}
+.tw206-start{flex:1.3;position:relative;overflow:hidden;cursor:pointer;border-radius:14px;border:1px solid #fff0bd;
+ font:inherit;font-size:15.5px;font-weight:900;line-height:1.6;color:#2a1c02;padding:10px 12px;
+ background:linear-gradient(180deg,#fff0bd,#ffd968 42%,#e3a93c);
+ box-shadow:inset 0 1px 0 #fffbe8,inset 0 -3px 0 rgba(146,94,10,.55),0 14px 28px rgba(0,0,0,.45),0 0 22px rgba(255,196,86,.3)}
+.tw206-start::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-55%;transform:skewX(-18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:tw206Shine 3.2s ease-in-out infinite}
+@keyframes tw206Shine{0%,55%{left:-55%}85%,100%{left:125%}}
+.tw206-start:active{transform:scale(.98)}
+/* departure: boxes disappear, camera follows the center vehicle */
+#tw206.departing .tw206-sheet{transform:translateX(-50%) translateY(135%);opacity:0}
+#tw206.departing .tw206-head{transform:translateY(-135%);opacity:0}
+#tw206.departing .tw206-arrow{opacity:0}
+#tw206.departing .tw206-prev{transform:translateX(-160%)}
+#tw206.departing .tw206-next{transform:translateX(160%)}
+.tw206-streaks{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s}
+#tw206.departing .tw206-streaks{opacity:1}
+.tw206-streaks i{position:absolute;right:-30%;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,transparent,rgba(255,233,168,.75),transparent);animation:tw206Streak 1.1s linear infinite}
+@keyframes tw206Streak{from{transform:translateX(0)}to{transform:translateX(-170vw)}}
+#tw206-cover{position:fixed;inset:0;z-index:640;overflow:hidden;background:#04122a;opacity:1;transition:opacity .85s ease}
+#tw206-cover.out{opacity:0}
+#tw206-cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tw206-cover .veh{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+#tw206-cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,42,.22),transparent 38%,transparent 66%,rgba(4,18,42,.42))}
+@media(max-height:700px){.tw206-card .medal{height:42px}.tw206-card .medal img{max-height:36px}
+ .tw206-skin img{height:24px}.tw206-cash{display:none}.tw206-name{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.tw206-start::after{animation:none}}
+</style>
+<script>
+(function(){if(window.__tw206)return;window.__tw206=1;
+var KEYS=["car","ship","plane"];
+var DATA={car:{price:20000,hold:25,cost:70},ship:{price:45000,hold:60,cost:140},plane:{price:500000,hold:40,cost:650}};
+var NAME={my:{car:"ကား",ship:"သင်္ဘော",plane:"လေယာဉ်"},en:{car:"Car",ship:"Ship",plane:"Plane"}};
+var ui=null,departing=false,lastSig="",warnUntil=0;
+function lang(){try{return localStorage.getItem("tw-lang")==="en"?"en":"my"}catch(e){return"my"}}
+function scr(){return document.querySelector(".tw-veh-screen")}
+function origCards(s){return [...s.querySelectorAll("button")].filter(function(b){return b.classList.contains("tw-veh-card")||((b.className||"").indexOf("flex-col")>-1&&b.querySelector("img"))})}
+function keyOf(b,i){return b.getAttribute("data-vkey")||KEYS[i]||"ship"}
+function origStart(s){return [...s.querySelectorAll("button")].find(function(b){return /ခရီး စတင်|start journey/i.test(b.textContent||"")})}
+function fmt(n){return n.toLocaleString("en-US")}
+function build(){
+  ui=document.createElement("div");ui.id="tw206";ui.style.display="none";
+  ui.innerHTML='<div class="tw206-head"><div><div class="tw206-title"></div><span class="tw206-sub"></span></div>'+
+   '<button type="button" class="tw206-exit"></button></div>'+
+   '<div class="tw206-hero"></div>'+
+   '<button type="button" class="tw206-arrow tw206-prev" aria-label="Previous vehicle">‹</button>'+
+   '<button type="button" class="tw206-arrow tw206-next" aria-label="Next vehicle">›</button>'+
+   '<div class="tw206-streaks"><i style="top:30%;width:34%"></i><i style="top:44%;width:26%;animation-delay:.25s"></i>'+
+   '<i style="top:58%;width:40%;animation-delay:.5s"></i><i style="top:70%;width:24%;animation-delay:.15s"></i></div>'+
+   '<div class="tw206-sheet"><div class="tw206-cards"></div><div class="tw206-stats"></div>'+
+   '<p class="tw206-cash"></p><div class="tw206-skinrow"><div class="tw206-skinlab"></div><div class="tw206-skins"></div></div>'+
+   '<div class="tw206-namerow"><div class="tw206-namewrap"><label></label>'+
+   '<input class="tw206-name" type="text" autocomplete="off"></div>'+
+   '<button type="button" class="tw206-start"></button></div></div>';
+  document.body.appendChild(ui);
+  ui.querySelector(".tw206-exit").addEventListener("click",function(){
+    var s=scr();if(!s)return;var ex=[...s.querySelectorAll("button")].find(function(b){return /ထွက်မည်|Exit/.test(b.textContent||"")});
+    if(ex)ex.click();});
+  ui.querySelector(".tw206-prev").addEventListener("click",function(){step(-1)});
+  ui.querySelector(".tw206-next").addEventListener("click",function(){step(1)});
+  ui.querySelector(".tw206-start").addEventListener("click",function(){depart()});
+  var inp=ui.querySelector(".tw206-name");
+  inp.addEventListener("input",function(){
+    var o=document.getElementById("vehicle-name");if(!o)return;
+    var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;
+    setter.call(o,inp.value);o.dispatchEvent(new Event("input",{bubbles:true}));
+    o.dispatchEvent(new Event("change",{bubbles:true}));});
+  var hero=ui.querySelector(".tw206-hero"),sx=null;
+  hero.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX},{passive:true});
+  hero.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+    if(Math.abs(dx)>42)step(dx<0?1:-1)},{passive:true});
+  document.addEventListener("keydown",function(e){
+    if(!scr()||departing)return;
+    if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);});
+}
+function affordable(s){return origCards(s).map(function(b,i){return{key:keyOf(b,i),btn:b}}).filter(function(x){return !x.btn.disabled})}
+function selected(s){var cs=origCards(s);for(var i=0;i<cs.length;i++){
+  if(cs[i].getAttribute("aria-pressed")==="true"||cs[i].classList.contains("tw-veh-sel"))return{key:keyOf(cs[i],i),btn:cs[i],idx:i}}
+  return{key:"ship",btn:cs[1]||null,idx:1}}
+function step(dir){var s=scr();if(!s||departing)return;var aff=affordable(s);if(aff.length<2)return;
+  var cur=selected(s).key,idx=aff.findIndex(function(x){return x.key===cur});if(idx<0)idx=0;
+  aff[(idx+dir+aff.length)%aff.length].btn.click();setTimeout(render,120);}
+function pick(key,cardEl){var s=scr();if(!s||departing)return;
+  var cs=origCards(s),b=null;cs.forEach(function(c,i){if(keyOf(c,i)===key)b=c});
+  if(!b)return;
+  if(b.disabled){cardEl.classList.remove("shake");void cardEl.offsetWidth;cardEl.classList.add("shake");
+    warnUntil=Date.now()+2600;lastSig="";render();return;}
+  b.click();setTimeout(render,120);}
+function render(){
+  var s=scr();
+  if(!s){if(ui)ui.style.display="none";document.body.classList.remove("tw206-veh");
+    if(!departing){window.__twDeparting=0}lastSig="";return;}
+  if(!ui)build();
+  document.body.classList.add("tw206-veh");
+  if(!departing){window.__twDeparting=1;ui.classList.remove("departing")}
+  ui.style.display="block";
+  var L=lang(),sel=selected(s),key=sel.key,cs=origCards(s);
+  var head=s.querySelector(".tw-veh-head");
+  var title=head?head.querySelector("span")?.textContent.trim():(L==="en"?"Choose a vehicle":"ယာဉ် ရွေးပါ");
+  var sub=head?head.querySelectorAll("span")[1]?.textContent.trim().replace(/\s+/g," "):"";
+  var panel=s.querySelector(".tw-veh-panel");
+  var cashP=panel?panel.querySelector(":scope > p"):null;
+  var cash=cashP?cashP.textContent.trim().replace(/\s+/g," "):"";
+  var label=panel?panel.querySelector("label")?.textContent.trim():"";
+  var startBtn=origStart(s),startTxt=startBtn?startBtn.textContent.trim().replace(/\s+/g," "):"";
+  var tier=(window.__twSkinTier&&window.__twSkinTier[key])||1;
+  var dis=cs.map(function(b){return b.disabled?1:0}).join("");
+  var ROUTE={my:{car:"ကုန်းလမ်း မြို့များသာ",ship:"ဆိပ်ကမ်း မြို့များသာ",plane:"လေယာဉ်ကွင်း မြို့များသာ · အမြန်ဆုံး"},
+    en:{car:"Road cities only",ship:"Port cities only",plane:"Airport cities · fastest"}};
+  var route=ROUTE[L][key];
+  var warn=Date.now()<warnUntil;
+  var sig=[L,key,tier,dis,title,sub,cash,label,startTxt,route,warn?1:0].join("|");
+  var inp=ui.querySelector(".tw206-name"),orig=document.getElementById("vehicle-name");
+  if(orig){var DEF={"ရွှေကား":"Golden Car","ရွှေသင်္ဘော":"Golden Ship","ရွှေလေယာဉ်":"Golden Plane"};
+    var want=L==="en"?DEF[orig.value]:Object.keys(DEF).find(function(k){return DEF[k]===orig.value});
+    if(want&&want!==orig.value){var st2=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;
+      st2.call(orig,want);orig.dispatchEvent(new Event("input",{bubbles:true}));}}
+  if(orig&&document.activeElement!==inp&&inp.value!==orig.value)inp.value=orig.value;
+  if(orig&&inp.placeholder!==orig.placeholder)inp.placeholder=orig.placeholder;
+  if(sig===lastSig)return;lastSig=sig;
+  ui.querySelector(".tw206-title").textContent=title;
+  var subEl=ui.querySelector(".tw206-sub");subEl.textContent=sub;subEl.style.display=sub?"inline-block":"none";
+  ui.querySelector(".tw206-exit").textContent=L==="en"?"Exit":"ထွက်မည်";
+  /* vehicle cards */
+  var cardsEl=ui.querySelector(".tw206-cards");cardsEl.innerHTML="";
+  KEYS.forEach(function(k){
+    var b=null;cs.forEach(function(c,i){if(keyOf(c,i)===k)b=c});
+    var locked=b?b.disabled:false,d=DATA[k];
+    var card=document.createElement("button");card.type="button";
+    card.className="tw206-card"+(k===key?" sel":"")+(locked?" locked":"");
+    card.setAttribute("aria-pressed",k===key?"true":"false");
+    var img=(window.__TW_VEH_ILLO||{})[k]||"";
+    card.innerHTML=(k==="ship"?'<span class="ribbon">'+(L==="en"?"RECOMMENDED":"အကြံပြုသည်")+"</span>":"")+
+      (locked?'<span class="lock">🔒</span>':"")+'<span class="check">✓</span>'+
+      '<span class="medal"><img alt="" src="'+img+'"></span>'+
+      '<span class="nm">'+NAME[L][k]+"</span>"+
+      '<span class="pr">'+fmt(d.price)+(L==="en"?" kyat":" ကျပ်")+"</span>"+
+      '<span class="hc">'+(L==="en"?"Hold "+d.hold+" · cost "+d.cost+"/day":"တင်ခန်း "+d.hold+" · စရိတ် "+d.cost+"/ရက်")+"</span>";
+    card.addEventListener("click",function(){pick(k,card)});
+    cardsEl.appendChild(card);});
+  /* stat strip */
+  var d=DATA[key];
+  ui.querySelector(".tw206-stats").innerHTML=
+    '<div class="tw206-stat"><span class="k">'+(L==="en"?"HOLD":"တင်ခန်း")+'</span><span class="v">'+d.hold+"</span></div>"+
+    '<div class="tw206-stat"><span class="k">'+(L==="en"?"COST / DAY":"စရိတ် / ရက်")+'</span><span class="v">'+fmt(d.cost)+(L==="en"?" kyat":" ကျပ်")+"</span></div>"+
+    '<div class="tw206-stat"><span class="k">'+(L==="en"?"ROUTE":"လမ်းကြောင်း")+'</span><span class="v small">'+route+"</span></div>";
+  var cashEl=ui.querySelector(".tw206-cash");
+  if(warn){var pb=null;cs.forEach(function(c,i){if(keyOf(c,i)==="plane")pb=c});
+    var wtxt="";if(pb){var ws=pb.querySelectorAll("span");wtxt=ws[ws.length-1].textContent.trim()}
+    cashEl.textContent="🔒 "+NAME[L].plane+" · "+fmt(DATA.plane.price)+(L==="en"?" kyat":" ကျပ်")+" — "+wtxt;
+    cashEl.classList.add("warn");}
+  else{var lm=cash.match(/([0-9][0-9,]*)/);var left=lm?lm[1]:fmt(60000-d.price);
+    cashEl.textContent=L==="en"?("After buying the "+NAME.en[key]+", "+left+" kyat cash remains for cargo. Goal: reach 1,000,000 kyat in holdings.")
+      :(NAME.my[key]+" ဝယ်ပြီးလျှင် ကုန်ဝယ်ရန် ငွေသား "+left+" ကျပ် ကျန်မည်။ ပန်းတိုင် ပိုင်ဆိုင်မှု 1,000,000 ကျပ် ပြည့်အောင် ကုန်သွယ်ပါ။");
+    cashEl.classList.remove("warn")}
+  /* skin row (proxy original preview buttons) */
+  var prices={car:[0,8000,20000,45000,90000],ship:[0,15000,40000,90000,180000],plane:[0,60000,150000,300000,600000]};
+  var skinName="";try{skinName=window.TW_SKIN_NAMES[key][L==="en"?1:0][tier-1]}catch(e){}
+  ui.querySelector(".tw206-skinlab").innerHTML=(L==="en"?"Skin":"အသွင်")+"<b>"+skinName+"</b>";
+  var skinsEl=ui.querySelector(".tw206-skins");skinsEl.innerHTML="";
+  for(var t=1;t<=5;t++){(function(t){
+    var src=t===1?(window.__TW_VEH_ILLO||{})[key]:((window.__TW_SKINS||{})[key]||{})[t];
+    var b=document.createElement("button");b.type="button";b.className="tw206-skin"+(t===tier?" on":"");
+    b.innerHTML='<img alt="" src="'+(src||"")+'"><span>'+(t===1?(L==="en"?"Free":"အခမဲ့"):(prices[key][t-1]/1000)+"k")+"</span>";
+    b.addEventListener("click",function(){
+      var origBtns=document.querySelectorAll("#tw-skin-preview button");
+      if(origBtns[t-1])origBtns[t-1].click();
+      else if(window.__twSkinTier)window.__twSkinTier[key]=t;
+      setTimeout(function(){lastSig="";render()},150);});
+    skinsEl.appendChild(b);})(t);}
+  ui.querySelector(".tw206-namewrap label").textContent=label;
+  ui.querySelector(".tw206-start").textContent="▶ "+startTxt;
+}
+function depart(){
+  var s=scr();if(!s||departing)return;
+  var startBtn=origStart(s);if(!startBtn||startBtn.disabled)return;
+  var key=selected(s).key;
+  try{if(typeof twSfx==="function")twSfx("sail")}catch(e){}
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    window.__twDepartGo=1;startBtn.click();
+    setTimeout(function(){window.__twDepartGo=0;window.__twDeparting=0},300);return;}
+  departing=true;window.__twDeparting=1;
+  if(ui)ui.classList.add("departing");
+  var bg=s.querySelector(".tw-veh-bg"),stage=document.querySelector("#tw-veh-anim .tw-va-stage");
+  var sprite=document.querySelector("#tw-veh-anim .tw-va-sprite");
+  var bgSrc=bg?bg.getAttribute("src"):"",vehSrc=sprite?sprite.getAttribute("src"):"";
+  /* camera: world pans/zooms, center vehicle departs toward the city */
+  if(bg){bg.style.animation="none";bg.style.transition="transform 1.6s cubic-bezier(.45,.02,.65,.4)";
+    bg.style.transform="scale(1.05)";
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      bg.style.transform="scale(1.24) translateX(-5.5%)";});});}
+  if(stage){stage.style.animation="none";stage.style.transformOrigin="50% 18%";
+    stage.style.transition="transform 1.6s cubic-bezier(.5,.02,.75,.45)";
+    var move=key==="plane"?"translateX(-50%) translate(34vw,-30vh) scale(.42) rotate(-6deg)"
+      :key==="car"?"translateX(-50%) translate(36vw,-9vh) scale(.48)"
+      :"translateX(-50%) translate(31vw,-6vh) scale(.52) rotate(-1.5deg)";
+    requestAnimationFrame(function(){requestAnimationFrame(function(){stage.style.transform=move;});});}
+  var t0=Date.now();
+  setTimeout(function(){
+    /* seamless cover clone at the current visual position, then start
+       (game loads behind the cover while the vehicle keeps departing) */
+    var cover=document.createElement("div");cover.id="tw206-cover";
+    var r=sprite?sprite.getBoundingClientRect():(stage?stage.getBoundingClientRect():null);
+    cover.innerHTML='<img class="bg" src="'+bgSrc+'"><div class="shade"></div><img class="veh" src="'+vehSrc+'">';
+    document.body.appendChild(cover);
+    var cbg=cover.querySelector(".bg"),cveh=cover.querySelector(".veh");
+    cbg.style.transform="scale(1.24) translateX(-5.5%)";
+    cbg.style.transition="transform 2s cubic-bezier(.4,.02,.7,.5)";
+    if(r){cveh.style.left=r.left+"px";cveh.style.top=r.top+"px";cveh.style.width=r.width+"px";}
+    cveh.style.transition="transform 2s cubic-bezier(.5,.02,.8,.5),opacity 1.7s ease";
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      cbg.style.transform="scale(1.38) translateX(-9%)";
+      cveh.style.transform=(key==="plane"?"translate(22vw,-20vh) scale(.45) rotate(-6deg)":"translate(24vw,-6vh) scale(.45)");
+      cveh.style.opacity="0";});});
+    window.__twDepartGo=1;
+    try{startBtn.click()}catch(e){}
+    setTimeout(function(){window.__twDepartGo=0},400);
+    var tries=0;
+    var poll=setInterval(function(){
+      tries++;
+      if((document.querySelector(".tw-city-sec")&&Date.now()-t0>2700)||tries>40){
+        clearInterval(poll);
+        setTimeout(function(){cover.classList.add("out");
+          setTimeout(function(){if(cover.parentElement)cover.parentElement.removeChild(cover);
+            departing=false;window.__twDeparting=0;lastSig="";render();},900);},350);
+      }},200);
+  },1250);
+}
+/* any start click (incl. original hidden button) uses the new departure */
+document.addEventListener("click",function(e){
+  if(departing||window.__twDepartGo)return;
+  var btn=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!btn||btn.disabled)return;
+  if(!btn.closest||!btn.closest(".tw-veh-screen"))return;
+  if(!/ခရီး စတင်|start journey/i.test(btn.textContent||""))return;
+  e.preventDefault();e.stopPropagation();depart();
+},true);
+setInterval(render,400);
+setTimeout(render,600);
+})();
+</script>
+<!--TW_FIX206_END-->
+
 
 
 </body>
